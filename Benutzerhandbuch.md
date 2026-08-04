@@ -19,7 +19,7 @@ Nach der Anmeldung bietet der Startbildschirm zwei Wege:
 - **Workspace anlegen** — du wirst **Inhaberin**. Wähle Name, Land (bestimmt die Standardwährung) und Zeitzone. Danach zeichnest du deinen Grundriss im Editor (§7).
 - **Workspace beitreten** — tippe die **Workspace-ID** ein, die man dir gegeben hat, oder wähle **QR-Code scannen** und richte die Kamera auf den Einladungs-QR an der Wand. Du trittst mit der Rolle bei, die die Einladung trägt (§2).
 
-Ein Konto kann mehreren Workspaces angehören; wechsle unter **Einstellungen → Profile** und **markiere eines mit dem Stern als Standard** — mit diesem Profil öffnet sich die App. Alles in der App bezieht sich auf den aktiven Workspace.
+Ein Konto kann mehreren Workspaces angehören; wechsle unter **Einstellungen → Profile** und **markiere eines mit dem Stern als Standard** — mit diesem Profil öffnet sich die App, auf jedem Gerät und selbst nach einer Neuinstallation (die Wahl ist im Konto gespeichert). Alles in der App bezieht sich auf den aktiven Workspace.
 
 **Alles bleibt live.** Was irgendjemand ändert — eine Buchung, ein neues Mitglied, eine Einstellung — wird binnen Sekunden auf jedes verbundene Gerät gepusht, auch auf das, das die Änderung gemacht hat. Kein Neustart, kein Ziehen zum Aktualisieren.
 
@@ -50,7 +50,7 @@ Der QR kodiert einen Link, der die vergebene Rolle nennt (`deskilo://join?role=�
 
 ## 3. Der Grundriss (Tab Plan)
 
-Der Plan zeigt die aktive Etage: Büros, Tische und Plätze, farbcodiert — **frei**, **reserviert**, **besetzt**, **meiner**, **gesperrt**. Er öffnet sich **sofort aus den letzten bekannten Daten** und aktualisiert sich im Hintergrund — bei wackeligem WLAN siehst du den letzten Stand statt eines leeren Bildschirms. Besetzte Plätze zeigen den Vornamen, ein **Check-Abzeichen**, wenn die Person eingecheckt ist, und einen **grünen Punkt**, wenn sie gerade in der App online ist.
+Der Plan zeigt die aktive Etage: Büros, Tische und Plätze, farbcodiert — **frei**, **reserviert**, **besetzt**, **meiner**, **gesperrt**. Er öffnet sich **sofort aus den letzten bekannten Daten** und aktualisiert sich im Hintergrund — bei wackeligem WLAN siehst du den letzten Stand statt eines leeren Bildschirms. Besetzte Plätze zeigen den Vornamen, ein **Check-Abzeichen**, wenn die Person eingecheckt ist, und einen **grünen Punkt**, wenn sie gerade in der App online ist. Ist ein **ganzer Tisch, Raum oder eine ganze Etage** reserviert, zeigt es der Raum selbst — farbige Tönung, kräftiger Rahmen und ein **Schloss-Chip mit dem Namen der Person** in der Mitte (ein Check-in-Glyph, sobald sie da ist); die Raumbeschriftung liest sich *Bureau 2 · Florian*. Alle sehen es, auf dem Plan, im Reservieren-Hub und am Kiosk.
 
 Der Plan kann wie dein echter Raum aussehen: Die Inhaberin kann ein **Foto des Raums als Etagen-Hintergrund** hinterlegen und frei **skalierbare Illustrationsbilder** (Pflanzen, Sofas…) auf dem Raster platzieren. Ein Regler für die **Tisch-Transparenz** in den Einstellungen lässt das Foto durch die gezeichneten Tische durchscheinen.
 
@@ -79,9 +79,11 @@ Buchen vom Plan aus:
 - **Woche** — ein Raster Platz × Tag für die ganze ISO-Woche; freie Halbtage auf einen Blick, Antippen bucht.
 - **Monat** — ein Verfügbarkeitskalender: freie Tische pro Tag über alle Etagen; ein Tag öffnet seine Tagesansicht.
 
+Der **Ebenen-Button am Etagenwähler** reserviert die **ganze Etage** — auf dem Plan-Tab wie hier im Hub. Inhaberinnen und Admins können sie immer für sich selbst buchen; andere Mitglieder brauchen das persönliche Recht (§7).
+
 **Ein Platz zur Zeit**: Du kannst je Zeitraum nur eine aktive Reservierung halten — anderswo buchen oder einchecken, während eine läuft, wird abgelehnt, und ein Check-in schließt einen früheren Check-in, dessen Buchung schon vorbei ist. Admins und Inhaberinnen können **übersteuern**: Ein Tipp auf einen belegten oder reservierten Platz bietet *Reservierung entfernen (übersteuern)* — die Reservierung wird entfernt und das Mitglied sowie alle Admins werden über den Ereignis-Feed benachrichtigt.
 
-Reservierungen folgen der **Granularitätsregel** des Workspace — Halbtage, ganze Tage oder freie Zeiten auf dem Minutenraster der Inhaberin. Sie respektieren **Öffnungstage** und **Schließtage** sowie die Buchungsregeln (Vorlauf, Maximaldauer, Stornofrist). Wiederkehrender Bedarf? Buche eine **Serie** (täglich, werktags, wöchentlich) — geschlossene Tage und Konflikte werden übersprungen und gemeldet.
+Reservierungen folgen der **Granularitätsregel** des Workspace — Halbtage, ganze Tage, echte Uhrzeiten (exakt von–bis, mit den Halb-/Ganztagsfenstern als Schnellwahl) oder freie Zeiten auf dem Minutenraster der Inhaberin. Halb- und Ganztage decken die konfigurierten **Arbeitszeiten** ab (Standard 8–17 Uhr, Halbtagsgrenze 12 Uhr). Sie respektieren **Öffnungstage** und **Schließtage** sowie die Buchungsregeln (Vorlauf, Maximaldauer, Stornofrist). Wiederkehrender Bedarf? Buche eine **Serie** (täglich, werktags, wöchentlich) — geschlossene Tage und Konflikte werden übersprungen und gemeldet.
 
 Der Tab **Kalender** zeigt deine Buchungen pro Monat — deine Tage **rot**, die der anderen **blau**, heute umkreist — mit Tages-Zeitstrahl. Im Querformat nutzen Kalender und Zeitstrahl das geteilte Layout.
 
@@ -102,12 +104,15 @@ Sieh, wer zu deiner Community gehört:
 - Jede Karte zeigt **Foto** (oder Initiale), **Rolle**, **eigenen Status** („bis Freitag in Berlin…"), einen **Online/zuletzt-gesehen**-Indikator und einen **Reservierungs-Chip**: eingecheckter Platz, jetzt reserviert, oder die nächste Buchung.
 - Antippen öffnet das **Detailblatt** — inklusive kommender Reservierungen.
 - **Wische** über ein Mitglied, um es per **WhatsApp** anzuschreiben; der **Gruppen-Button** öffnet die WhatsApp-Gruppe der Community (von der Inhaberin hinterlegt).
+- **Benachrichtigung senden** (in der Detailkarte und auf den Mitgliederkarten von *Mitglieder & Pläne*): eine kurze Notiz an ein anderes Mitglied — zugestellt als Push und als Benachrichtigung mit deinem Namen und deiner Nachricht. Der volle Text bleibt unter **Ereignisse → Nachrichten** lesbar, für Empfänger wie Absender (der Push selbst trägt aus Datenschutzgründen keinen Inhalt). Admins haben ein Megafon **Alle Admins benachrichtigen** in der Kopfzeile, das alle Admins inkl. Inhaber erreicht. Schaltbar über die Funktion *Mitglieder-Benachrichtigungen*.
 - Eigenes Foto, Status und Telefon-Sichtbarkeit stellst du unter **Einstellungen** ein.
 - Admins und Inhaberinnen sehen zusätzlich die **E-Mail** jedes Mitglieds unter dem Namen — normale Mitglieder nicht: Der Kontaktkanal von Mitglied zu Mitglied bleibt die freiwillig geteilte WhatsApp-Nummer.
 
 ## 6. Ereignisse & Bestätigungen (Glocken-Symbol)
 
 Der Ereignis-Feed ist die Prüfspur deines Workspace: Reservierungen erstellt/geändert/storniert, Zahlungen erfasst, Ausgaben eingereicht, Extra-Tage-Anfragen, Rollenwechsel. Mitglieder sehen ihre eigenen Ereignisse; Admins und Inhaberinnen alle.
+
+**Nachrichten:** Die Glocke sammelt auch deine Mitglieder-Benachrichtigungen (§5) — empfangene und gesendete, mit **vollem Text**, neueste zuerst. **Wische nach rechts**, um dem Absender zu antworten, **nach links**, um zu löschen (eine empfangene Alle-Admins-Rundnachricht lässt sich nicht löschen — sie verschwände für alle Admins). Ungelesene Nachrichten zählen auf der Glocke und dem App-Icon, bis du diesen Bildschirm öffnest.
 
 **Das Bestätigungsprotokoll:** Wann immer ein Admin etwas *für jemand anderen* tut — einen Platz für dich bucht, deine Zahlung erfasst — bleibt es **offen, bis du bestätigst**. Offene Punkte sind oben angeheftet, mit Annehmen/Ablehnen, und du wirst benachrichtigt. Eigene Aktionen auf dich selbst brauchen nie eine Bestätigung.
 
@@ -127,7 +132,7 @@ Die gesamte Administration liegt unter **Einstellungen → Administration**. Ein
 
 - **Editor** (App-Leiste): Zeichne deinen Raum auf einem Raster — Etagen, Büros, Tische, Plätze (mit Ausrichtung, Stuhltyp und Ausstattung), Platzsperren für Wartung. Füge pro Etage ein **Hintergrundfoto** und verschieb- und skalierbare **Illustrationsbilder** hinzu. Löschen mit künftigen Reservierungen erzwingt erst deren Auflösung.
 - **Workspace-ID & QR**: deine rollengebundenen Einladungen (§2). Die generierte ID lässt sich durch eine merkbare ersetzen (4–20 Buchstaben/Ziffern), kopieren, und der QR als PNG teilen.
-- **Verfügbarkeit**: Öffnungstage, Schließtage und die Granularität — freie Start-/Endzeiten, ein Minutenraster (5/15/30/60), Halbtage oder nur ganze Tage.
+- **Verfügbarkeit**: Öffnungstage, Schließtage, die Granularität — freie Start-/Endzeiten, ein Minutenraster (5/15/30/60), Halbtage, nur ganze Tage oder echte Uhrzeiten — und die **Arbeitszeiten** (Tagesbeginn, Halbtagsgrenze, Tagesende; bei echten Uhrzeiten auch, wie viele Stunden als halber und ganzer Tag gelten).
 - **Funktionen**: Ganze Module pro Workspace ein-/ausschalten — Kalender, Ereignisse, Geld, Services, PDF-Export, Serienbuchung, Buchen für andere, Push, Platzsperren durch Admins, Zubehör-Aufpreise, **Online-Zahlungen**, **Rechnungen**, **Büro- & Etagen-Reservierungen**, **Kiosk-Modus**, **RFID-/NFC-Badges**, **Mitgliederverzeichnis**, **WhatsApp-Integration**, **Raum-QR-Codes**, **Mit-Inhaberinnen**, **Datenexport**, **Auto-Check-in/out**. Ein ausgeschaltetes Modul entfernt *alle* seine Bildschirme und Buttons für jedes Mitglied.
 
   Die Liste ist **hierarchisch**: Eine Funktion, die eine andere benötigt, steht eingerückt darunter mit dem Hinweis *Benötigt…* und ist ausgegraut, solange ihr Elternteil aus ist — *Geld* trägt Services, Zubehör-Aufpreise, Online-Zahlungen und Rechnungen; *Büro- & Etagen-Reservierungen* tragen das Zuweisungsrecht der Admins; *Kiosk-Modus* trägt die RFID-/NFC-Badges; *Mitgliederverzeichnis* trägt die WhatsApp-Integration. Ein ausgeschaltetes Elternteil nimmt seinen ganzen Teilbaum aus der App; die gespeicherte Wahl des Kindes kommt unangetastet zurück, sobald das Elternteil wiederkehrt.
@@ -156,7 +161,7 @@ Die gesamte Administration liegt unter **Einstellungen → Administration**. Ein
 
 Vier Schritte machen aus „scanne den Code auf dem Tisch" den täglichen Buchungsablauf (§4):
 
-1. Markiere im **Editor** ein Büro oder eine Etage als **Als Ganzes reservierbar** und gib einen **Preis je Halbtag** an (das Eigenschaftsblatt des Büros / das Etagen-Menü).
+1. Markiere im **Editor** ein Büro oder eine Etage als **Als Ganzes reservierbar** und gib einen **Preis je Halbtag** an — das Eigenschaftsblatt des Büros, oder bei einer Etage das **Ebenen-Symbol direkt auf ihrer Zeile** (der Untertitel der Zeile nennt den aktuellen Buchungsstatus).
 2. Aktiviere **Büro- & Etagen-Reservierungen** unter **Funktionen** (standardmäßig aus).
 3. Gib jedem berechtigten Mitglied **„Darf ein ganzes Büro oder eine Etage reservieren"** — Inhaberinnen und Admins setzen es im Verwaltungsblatt des Mitglieds, nie für sich selbst.
 4. Drucke die Karten: **Workspace-Einstellungen → Raum-QR-Codes (PDF)** — ein QR im Kreditkartenformat je **Platz, Tisch, Büro und Etage**, zehn pro A4-Seite, gespeichert in Downloads. Ausschneiden und jede Karte auf ihren Raum kleben.
@@ -268,7 +273,8 @@ Aussteller öffnen **Geld → Rechnungen** und landen auf einem Hub mit drei Tab
 
 - **Zu berechnen** — jedes Mitglied, dessen Vormonat abrechenbare Daten und noch keine Rechnung hat, samt Monatssumme: pro Mitglied ausstellen (mit Vorschau der abgeleiteten Positionen) oder **Alle berechnen** in einem Durchgang — eine Bestätigung nennt vorher Anzahl, Monat und Gesamtbetrag. **Eine aktive Rechnung pro Mitglied und Monat** — ein Monat wird erst wieder berechenbar, nachdem seine Rechnung storniert wurde. Das Ausstellungsblatt öffnet auf dem **abgeschlossenen Monat** (dem, dessen Zahlen sich nicht mehr ändern); wählt man den laufenden, warnt es, denn ein Monat lässt sich nur einmal abrechnen.
 - **Offen** — ausgestellte Rechnungen, die auf Begleichung warten, älteste zuerst; was länger als 30 Tage wartet, wird rot — auf der Karte wie im Übersichtsstreifen. **Tippe eine Karte an, um die Rechnung zu lesen**; die Schaltflächen handeln: **Zahlungserinnerung senden** (erfasst die Erinnerung und teilt das PDF mit einer Nachricht — die Karte zeigt *Erinnert ×N*), **Als fehlerhaft markieren** (storniert die Rechnung zur Korrektur: Sie wandert durchgestrichen ins Archiv, und eine **Ersatzrechnung** leitet denselben Monat aus den korrigierten Daten neu ab und verweist auf das Original) und **Als bezahlt markieren**.
-- **Archiv** — geschlossene Rechnungen, bezahlt oder storniert, filterbar nach Mitglied und Monat und sortierbar; unter den Filtern steht, wie viele Rechnungen passen, und **Filter zurücksetzen** holt das ganze Archiv zurück. Jede Zeile trägt Status, Monat und Betrag, mit **PDF herunterladen** direkt dort. **Tippe eine Zeile an, um die Rechnung zu öffnen** — Positionen, Saldo, Empfänger, Stand, welche Rechnung sie ersetzt oder durch welche sie ersetzt wurde, die Zahlung, die sie geschlossen hat, die gesendeten Erinnerungen, ihre Signatur — und jede noch erlaubte Aktion im Klartext: PDF teilen, **E-Rechnung (XML)** exportieren, erinnern, als bezahlt markieren, als fehlerhaft markieren, Ersatzrechnung ausstellen.
+- **Rechnungs-PDF-Vorlage** (Inhaber, Stift-Symbol in der Rechnungs-Kopfzeile) — Einleitung (über dem Empfängerblock) und Fußtext (Zahlungsbedingungen, Pflichtangaben) für jedes Rechnungs-PDF, mit Platzhaltern wie `{{member}}`, `{{number}}`, `{{period}}` oder `{{total}}`. Das E-Rechnungs-XML bleibt unangetastet.
+- **Archiv** — geschlossene Rechnungen, filterbar nach Mitglied und Monat und sortierbar; stornierte Rechnungen sind **standardmäßig ausgeblendet** — der Chip *Stornierte anzeigen* holt die Korrekturkette zurück; unter den Filtern steht, wie viele Rechnungen passen, und **Filter zurücksetzen** holt das ganze Archiv zurück. Jede Zeile trägt Status, Monat und Betrag, mit **PDF herunterladen** direkt dort. **Tippe eine Zeile an, um die Rechnung zu öffnen** — Positionen, Saldo, Empfänger, Stand, welche Rechnung sie ersetzt oder durch welche sie ersetzt wurde, die Zahlung, die sie geschlossen hat, die gesendeten Erinnerungen, ihre Signatur — und jede noch erlaubte Aktion im Klartext: PDF teilen, **E-Rechnung (XML)** exportieren, erinnern, als bezahlt markieren, als fehlerhaft markieren, Ersatzrechnung ausstellen.
 
 **Als bezahlt markieren heißt: eine echte Zahlung zuordnen.** Der Dialog listet die registrierten Zahlungen des Mitglieds — erfasste Überweisungen und bestätigte Online-Zahlungen — und du ordnest die Rechnung einer davon zu; es gibt keinen Betrag einzutippen. **Mehr** gezahlt? Erstelle eine **Gutschrift über den Überschuss** (eine Gutschrift auf dem Konto des Mitglieds) oder akzeptiere erzwungen mit einer Pflichtnotiz. **Weniger** gezahlt? Akzeptiere mit einer Pflichtnotiz. Alle mit Rechnungszugriff werden über bezahlte Rechnungen benachrichtigt, und die Inhaberin kann eine Validierungsregel **Rechnungszahlung** (§6) darauf legen: Die Zuordnung wartet dann auf das Quorum — eine Ablehnung öffnet die Rechnung wieder.
 
@@ -333,7 +339,7 @@ Deine Identität existiert nur für den Moment der Operation: die Berechtigung g
 
 ## 10. Benachrichtigungen
 
-Check-in-Erinnerungen, offene Bestätigungen, Ausgaben-Entscheide — und wenn ein Admin **eine deiner Reservierungen entfernt** (Übersteuern), werden du und die Admins benachrichtigt. Zustellung ist lokal zuerst; Server-Pushes kommen auf Android, iPhone/iPad, im Browser und auf macOS ohne Zusatz-App an (Firebase Cloud Messaging) — *Einstellungen → Erweitert* zeigt, ob Push auf diesem Gerät aktiv ist. Das App-Icon zeigt die Zahl deiner offenen Bestätigungen — auf Android, iPhone/iPad, im macOS-Dock, in der Windows-Taskleiste und in installierten Web-Apps. Push-Inhalte tragen nie Namen oder Zeiten; der Text entsteht lokal in der App.
+Check-in-Erinnerungen, offene Bestätigungen, Ausgaben-Entscheide — und wenn ein Admin **eine deiner Reservierungen entfernt** (Übersteuern), werden du und die Admins benachrichtigt. Zustellung ist lokal zuerst; Server-Pushes kommen auf Android, iPhone/iPad, im Browser und auf macOS ohne Zusatz-App an (Firebase Cloud Messaging) — *Einstellungen → Erweitert* zeigt, ob Push auf diesem Gerät aktiv ist. Das App-Icon zeigt deine offenen Bestätigungen **plus deine ungelesenen Nachrichten** — auf Android, iPhone/iPad, im macOS-Dock, in der Windows-Taskleiste und in installierten Web-Apps. Mitglieder-Nachrichten werden **einmal pro Gerät mit Absender und vollem Text** angekündigt — auch was ankam, während die App geschlossen war, direkt beim nächsten Öffnen. Push-Inhalte tragen nie Namen oder Zeiten; der Text entsteht lokal in der App.
 
 ## 11. Datenschutz
 

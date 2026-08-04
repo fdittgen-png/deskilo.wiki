@@ -19,7 +19,7 @@ After signing in you land on the welcome screen with two paths:
 - **Create a workspace** — you become its **owner**. Pick a name, country (drives the default currency), and time zone. You'll then draw your floor plan in the editor (§7).
 - **Join a workspace** — type the **workspace ID** someone shared with you, or tap **Scan QR code** and point the camera at the invite QR pinned to your space's wall. You join with the role the invite carries (§2).
 
-One account can belong to several workspaces; switch between them in **Settings → Profiles**, and **star one as your default** — that's the profile the app opens with. Everything in the app is scoped to the active workspace.
+One account can belong to several workspaces; switch between them in **Settings → Profiles**, and **star one as your default** — that's the profile the app opens with, on every device and even after a reinstall (the choice is stored with your account). Everything in the app is scoped to the active workspace.
 
 **Everything stays live.** Whatever anyone changes — a booking, a new member, a setting — is pushed to every connected device within seconds, including the one that made the change. No restart, no pull-to-refresh.
 
@@ -50,7 +50,7 @@ The QR encodes a link that names the role it grants (`deskilo://join?role=…`).
 
 ## 3. The floor plan (Plan tab)
 
-The plan shows the active level of your space: offices, desks, and seats, color-coded — **free**, **reserved**, **occupied**, **mine**, **blocked**. It opens **instantly from the last known data** and refreshes in the background — on flaky Wi-Fi you still see the most recent state instead of a blank screen. Occupied seats show who's there by first name, a **check badge** when they are checked in, and a **green dot** when they are online in the app right now.
+The plan shows the active level of your space: offices, desks, and seats, color-coded — **free**, **reserved**, **occupied**, **mine**, **blocked**. It opens **instantly from the last known data** and refreshes in the background — on flaky Wi-Fi you still see the most recent state instead of a blank screen. Occupied seats show who's there by first name, a **check badge** when they are checked in, and a **green dot** when they are online in the app right now. When a **whole table, room or floor** is reserved, the space itself says so — a coloured wash, a strong border, and a **lock chip with the occupant's name** in the middle (a checked-in glyph once they're there); the room's label reads *Bureau 2 · Florian*. Every user sees it, on the plan, in the Reserve hub and on the kiosk.
 
 The plan can look like your real space: the owner can put a **photo of the room as the level background** and place freely **resizable illustration images** (plants, sofas…) on the grid. A **desk transparency** slider in the workspace settings lets the photo show through the drawn desks.
 
@@ -79,9 +79,11 @@ Open the **Reserve** hub (center button). A date strip picks the day; the window
 - **Week** — a seat × day grid for the whole ISO week; find a free half-day at a glance and tap it to book.
 - **Month** — an availability calendar: free desks per day across all floors; tap a day to drop into its Day view.
 
+The **layers button on the floor switcher** reserves the **whole level** — on the Plan tab and here in the hub alike. Owners and admins can always book it for themselves; other members need the personal right (§7).
+
 **One place at a time**: you can hold only one active reservation per time window — booking or checking in somewhere else while one is running is refused, and checking in closes any earlier check-in whose booking already ended. Admins and owners can **overrule**: tapping an occupied or reserved seat offers *Remove reservation (overrule)* — the reservation is removed and the member and all admins are notified through the events feed.
 
-Reservations follow the workspace **granularity rule** — half-days, full days, or free start/end times on the owner's slot grid. They respect the **open weekdays** and **closure days**, and the booking rules (advance horizon, max duration, cancellation deadline). Repeating needs? Book a **series** (daily, weekdays, weekly) — closed days and conflicts are skipped and reported.
+Reservations follow the workspace **granularity rule** — half-days, full days, real hours (exact from–to times with the half/full-day windows as shortcuts), or free start/end times on the owner's slot grid. Half and full days cover the workspace's configured **working hours** (default 8:00–17:00 with the half-day boundary at 12:00). They respect the **open weekdays** and **closure days**, and the booking rules (advance horizon, max duration, cancellation deadline). Repeating needs? Book a **series** (daily, weekdays, weekly) — closed days and conflicts are skipped and reported.
 
 The **Calendar** tab shows your own bookings by month — your days are marked **red**, other members' **blue**, today is ringed — with a timeline view per day. In landscape both the calendar and the timeline use the split layout.
 
@@ -102,12 +104,15 @@ See who's part of your community:
 - Each member card shows their **photo** (or initial), **role**, **custom status** ("in Berlin till Friday…"), an **online / last-seen** indicator, and a **reservation chip**: checked-in seat, reserved now, or next upcoming reservation.
 - Tap a member for their **detail sheet** — including their upcoming reservations.
 - **Swipe** a member to message them on **WhatsApp**; the **group button** opens your community's WhatsApp group (set by the owner).
+- **Send notification** (in the detail sheet, and on the member sheets of *Members & plans*): a short in-app note to another member — delivered as a push and a notification with your name and message. The full text is always readable under **Events → Messages**, for the recipient and the sender (the push itself carries no content, by privacy design). Admins get a **Notify all admins** megaphone in the header that reaches every admin including the owner. Toggleable via the *Member notifications* feature.
 - Set your own photo, status, and phone visibility in **Settings**.
 - Admins and owners additionally see each member's **email** under the name — plain members don't: member-to-member contact stays the opt-in WhatsApp number.
 
 ## 6. Events & confirmations (bell icon)
 
 The events feed is the audit trail of your workspace: reservations created/changed/cancelled, payments recorded, expenses submitted, extra-days requests, role changes. Members see their own events; admins and owners see everyone's.
+
+**Messages:** the bell also collects your member notifications (§5) — received and sent, with their **full text**, newest first. **Swipe right** on a message to reply to its sender, **swipe left** to delete it (a received all-admins broadcast can't be deleted — it would vanish for every admin). Unread messages count on the bell and on the app icon until you open this screen.
 
 **The confirmation protocol:** whenever an admin does something *for somebody else* — books a seat for you, records your payment — it stays **pending until you confirm**. Pending items are pinned on top with accept/reject buttons and you get a notification. Actions you take on yourself never need confirmation.
 
@@ -127,7 +132,7 @@ All administration lives under **Settings → Administration**. One rule to know
 
 - **Editor** (app bar): draw your space on a grid — add levels, outline offices, place desks, stamp seats (with orientation, chair type, and amenities), block seats for maintenance. Add a **background photo** per level and **illustration images** you can move and resize. Deleting anything with future reservations makes you resolve them first.
 - **Workspace ID & QR**: your role-bound invites (§2). You can replace the generated workspace ID with a memorable one (4–20 letters/digits), copy it, or share the QR as a PNG.
-- **Availability**: open weekdays, closure days, and the booking granularity — free start/end times, a minute grid (5/15/30/60), half-days, or full days only.
+- **Availability**: open weekdays, closure days, the booking granularity — free start/end times, a minute grid (5/15/30/60), half-days, full days only, or real hours — and the **working hours** (day start, half-day boundary, day end; under real hours also how many hours bill as a half and a full day).
 - **Features**: switch whole modules on or off per workspace — calendar, events, money, services, PDF export, series booking, booking for others, push, seat blocking by admins, accessory supplements, **online payments**, **invoicing**, **office & level reservations**, **kiosk mode**, **RFID/NFC badges**, **members directory**, **WhatsApp integration**, **space QR codes**, **co-owners**, **data export**, **auto check-in/out**. Switching a module off removes *all* of its screens and buttons for every member.
 
   The list is **hierarchical**: a feature that needs another sits indented under it with a *Requires…* note, and is greyed out while its parent is off — *Money* carries services, accessory supplements, online payments and invoicing; *Office & level reservations* carries the admin assignment right; *Kiosk mode* carries RFID/NFC badges; *Members directory* carries the WhatsApp integration. Switching a parent off takes its whole subtree out of the app; the child's stored choice comes back untouched when the parent returns.
@@ -156,7 +161,7 @@ All administration lives under **Settings → Administration**. One rule to know
 
 Four steps turn "scan the code on the desk" into the daily booking flow (§4):
 
-1. In the **editor**, mark an office or a level **Bookable as a whole** and give it a **price per half-day** (the office property sheet / the level menu).
+1. In the **editor**, mark an office or a level **Bookable as a whole** and give it a **price per half-day** — the office property sheet, or for a level the **layers icon right on its row** (the row's subtitle states its current booking status).
 2. Enable **Office & level reservations** in **Features** (off by default).
 3. Grant each entitled member **"May reserve a whole office or level"** — owners and admins set it in the member's management sheet, never for themselves.
 4. Print the cards: **Workspace settings → Space QR codes (PDF)** — one credit-card QR per **seat, desk, office and level**, ten per A4 page, saved to Downloads. Cut them out and stick each card on its space.
@@ -268,7 +273,8 @@ Issuers open **Money → Invoices** and land on a three-tab hub under a live sum
 
 - **To invoice** — every member whose previous month has billable data and no invoice yet, with what the month adds up to: issue per member (with a preview of the derived positions) or **Invoice all** in one sweep — which asks for confirmation first, naming the count, the month and the total. **One active invoice per member and month** — a month only becomes invoiceable again after its invoice was cancelled. The issue sheet opens on the **completed month** (the moment its numbers stop moving); pick the running month instead and it warns you, because that month can only be invoiced once.
 - **Open** — issued invoices awaiting settlement, oldest first; anything waiting longer than 30 days turns red, in the card and in the summary strip. **Tap a card to read the invoice**; the buttons act on it: **Send a reminder** (records the reminder and shares the PDF with a message — the card shows *Reminded ×N*), **Mark as erroneous** (cancels the invoice for correction: it moves to the archive struck through, and a **replacement** re-derives the same month from the corrected data, referencing the original), and **Mark as paid**.
-- **Archive** — closed invoices, paid or cancelled, filterable by member and month and sortable; the bar under the filters says how many invoices match and **Clear filters** brings the whole archive back. Each row carries its status, its month and its amount, with **Download PDF** right there. **Tap a row to open the invoice** — positions, balance, who it was billed to, where it stands, which invoice it replaces or was replaced by, the payment that closed it, the reminders sent, its signature — and every action it still allows, spelled out: share the PDF, export the **e-invoice (XML)**, remind, mark as paid, mark erroneous, issue a replacement.
+- **Invoice PDF template** (owner, pencil icon in the Invoices header) — write an intro (above the billed-to block) and a footer (payment terms, legal mentions) rendered on every invoice PDF, with placeholders like `{{member}}`, `{{number}}`, `{{period}}` or `{{total}}`. The e-invoice XML is never touched.
+- **Archive** — closed invoices, filterable by member and month and sortable; cancelled invoices are **hidden by default** — the *Show cancelled* chip brings the correction trail back; the bar under the filters says how many invoices match and **Clear filters** brings the whole archive back. Each row carries its status, its month and its amount, with **Download PDF** right there. **Tap a row to open the invoice** — positions, balance, who it was billed to, where it stands, which invoice it replaces or was replaced by, the payment that closed it, the reminders sent, its signature — and every action it still allows, spelled out: share the PDF, export the **e-invoice (XML)**, remind, mark as paid, mark erroneous, issue a replacement.
 
 **Marking as paid means matching a real payment.** The dialog lists the member's registered payments — recorded transfers and confirmed online payments — and you map the invoice to one of them; there is no amount to type. Paid **more**? Create a **credit note** for the excess (a credit on the member's ledger) or force-accept with a mandatory note. Paid **less**? Accept it with a mandatory note. Everyone with invoicing access is notified of paid invoices, and the owner can put an **Invoice payment** validation rule (§6) on them: the match then waits for the quorum — a reject reopens the invoice.
 
@@ -333,7 +339,7 @@ Your identity exists only for the moment of the operation: the credential is sen
 
 ## 10. Notifications
 
-Check-in reminders, pending confirmations, expense decisions — and when an admin **removes one of your reservations** (overrule), you and the admins are notified. Delivery is local-first; server pushes arrive out of the box on Android, iPhone/iPad, the browser and macOS (Firebase Cloud Messaging) — *Settings → Advanced* shows whether push is active on this device. The app-icon badge shows your pending-confirmations count — on Android, iPhone/iPad, the macOS Dock, the Windows taskbar, and installed web apps. Pushed payloads never carry names or times; the app builds the notification text locally.
+Check-in reminders, pending confirmations, expense decisions — and when an admin **removes one of your reservations** (overrule), you and the admins are notified. Delivery is local-first; server pushes arrive out of the box on Android, iPhone/iPad, the browser and macOS (Firebase Cloud Messaging) — *Settings → Advanced* shows whether push is active on this device. The app-icon badge shows your pending-confirmations count **plus your unread messages** — on Android, iPhone/iPad, the macOS Dock, the Windows taskbar, and installed web apps. Member messages are announced **once per device with the sender and the full text** — including anything sent while the app was closed, announced the moment you next open it. Pushed payloads never carry names or times; the app builds the notification text locally.
 
 ## 11. Privacy
 

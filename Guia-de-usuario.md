@@ -19,7 +19,7 @@ Tras iniciar sesión, la pantalla de bienvenida ofrece dos caminos:
 - **Crear un espacio de trabajo** — te conviertes en su **propietario**. Elige nombre, país (determina la moneda por defecto) y zona horaria. Después dibujarás tu plano en el editor (§7).
 - **Unirse a un espacio** — escribe el **ID del espacio** que te compartieron, o toca **Escanear código QR** y apunta la cámara al QR de invitación colgado en la pared. Te unes con el rol que lleva la invitación (§2).
 
-Una cuenta puede pertenecer a varios espacios; cambia entre ellos en **Ajustes → Perfiles** y **marca uno con la estrella como predeterminado** — es el perfil con el que se abre la app. Todo en la app se refiere al espacio activo.
+Una cuenta puede pertenecer a varios espacios; cambia entre ellos en **Ajustes → Perfiles** y **marca uno con la estrella como predeterminado** — es el perfil con el que se abre la app, en cualquier dispositivo e incluso tras reinstalar (la elección se guarda con tu cuenta). Todo en la app se refiere al espacio activo.
 
 **Todo se mantiene en vivo.** Lo que cualquiera cambie — una reserva, un miembro nuevo, un ajuste — se envía en segundos a cada dispositivo conectado, incluido el que hizo el cambio. Sin reiniciar, sin tirar para actualizar.
 
@@ -50,7 +50,7 @@ El QR codifica un enlace que nombra el rol otorgado (`deskilo://join?role=…`).
 
 ## 3. El plano (pestaña Plano)
 
-El plano muestra la planta activa de tu espacio: oficinas, mesas y asientos, con código de colores — **libre**, **reservado**, **ocupado**, **mío**, **bloqueado**. Se abre **al instante con los últimos datos conocidos** y se actualiza en segundo plano — con un Wi-Fi inestable sigues viendo el estado más reciente en lugar de una pantalla vacía. Los asientos ocupados muestran el nombre de pila de quien está, una **insignia de registro** cuando ha hecho check-in, y un **punto verde** cuando está en línea en la app.
+El plano muestra la planta activa de tu espacio: oficinas, mesas y asientos, con código de colores — **libre**, **reservado**, **ocupado**, **mío**, **bloqueado**. Se abre **al instante con los últimos datos conocidos** y se actualiza en segundo plano — con un Wi-Fi inestable sigues viendo el estado más reciente en lugar de una pantalla vacía. Los asientos ocupados muestran el nombre de pila de quien está, una **insignia de registro** cuando ha hecho check-in, y un **punto verde** cuando está en línea en la app. Cuando una **mesa, sala o planta entera** está reservada, el propio espacio lo dice — un lavado de color, un borde marcado y una **ficha con candado y el nombre del ocupante** en el centro (un glifo de registro cuando ya está allí); la etiqueta de la sala se lee *Bureau 2 · Florian*. Lo ven todos los usuarios, en el plano, en el hub Reservar y en el quiosco.
 
 El plano puede parecerse a tu espacio real: el propietario puede poner una **foto de la sala como fondo de la planta** y colocar **imágenes de ilustración redimensionables** (plantas, sofás…) sobre la cuadrícula. Un control de **transparencia de mesas** en los ajustes deja ver la foto a través de las mesas dibujadas.
 
@@ -79,9 +79,11 @@ Abre el hub **Reservar** (botón central). Una banda de fechas elige el día; lo
 - **Semana** — una cuadrícula asiento × día de toda la semana ISO; encuentra una media jornada libre de un vistazo y tócala para reservar.
 - **Mes** — un calendario de disponibilidad: mesas libres por día en todas las plantas; toca un día para entrar en su vista Día.
 
+El **botón de capas del selector de planta** reserva la **planta entera** — en la pestaña Plano y aquí en el hub. Propietarios y admins siempre pueden reservarla para sí mismos; los demás miembros necesitan el derecho personal (§7).
+
 **Un sitio a la vez**: solo puedes mantener una reserva activa por periodo — reservar o registrarte en otro sitio mientras corre otra se rechaza, y un registro cierra cualquier registro anterior cuya reserva ya terminó. Los admins y propietarios pueden **anular**: tocar un puesto ocupado o reservado ofrece *Quitar la reserva (anular)* — la reserva se elimina y el miembro y todos los admins son notificados por el feed de eventos.
 
-Las reservas siguen la **regla de granularidad** del espacio — medias jornadas, días completos u horas libres sobre la rejilla de minutos del propietario. Respetan los **días de apertura** y los **días de cierre**, y las reglas de reserva (horizonte, duración máxima, plazo de cancelación). ¿Necesidad recurrente? Reserva una **serie** (diaria, laborables, semanal) — los días cerrados y conflictos se saltan y se informan.
+Las reservas siguen la **regla de granularidad** del espacio — medias jornadas, días completos, horas reales (de–a exacto, con las ventanas de media/jornada como atajos) u horas libres sobre la rejilla de minutos del propietario. Las medias jornadas y jornadas cubren el **horario laboral** configurado (por defecto 8:00–17:00, límite de media jornada a las 12:00). Respetan los **días de apertura** y los **días de cierre**, y las reglas de reserva (horizonte, duración máxima, plazo de cancelación). ¿Necesidad recurrente? Reserva una **serie** (diaria, laborables, semanal) — los días cerrados y conflictos se saltan y se informan.
 
 La pestaña **Calendario** muestra tus reservas por mes — tus días en **rojo**, los de otros en **azul**, hoy rodeado — con cronología por día. En horizontal, calendario y cronología usan el diseño dividido.
 
@@ -102,12 +104,15 @@ Mira quién forma tu comunidad:
 - Cada tarjeta muestra su **foto** (o inicial), **rol**, **estado personalizado** («en Berlín hasta el viernes…»), un indicador **en línea / visto por última vez**, y un **chip de reserva**: asiento registrado, reservado ahora, o próxima reserva.
 - Toca un miembro para su **ficha de detalle** — con sus próximas reservas.
 - **Desliza** un miembro para escribirle por **WhatsApp**; el **botón de grupo** abre el grupo de WhatsApp de la comunidad (definido por el propietario).
+- **Enviar notificación** (en la ficha de detalle y en las fichas de *Miembros y planes*): una nota corta a otro miembro — entregada como push y como notificación con tu nombre y tu mensaje. El texto completo queda legible en **Eventos → Mensajes**, para el destinatario y el remitente (el push en sí no transporta contenido, por diseño de privacidad). Los admins tienen un megáfono **Notificar a todos los admins** en la cabecera que llega a todos los admins, incluido el propietario. Conmutable con la función *Notificaciones entre miembros*.
 - Define tu foto, estado y visibilidad del teléfono en **Ajustes**.
 - Los admins y propietarios ven además el **correo** de cada miembro bajo el nombre — los miembros normales no: el canal de contacto entre miembros sigue siendo el número de WhatsApp compartido voluntariamente.
 
 ## 6. Eventos y confirmaciones (icono de campana)
 
 El hilo de eventos es la pista de auditoría del espacio: reservas creadas/cambiadas/canceladas, pagos registrados, gastos presentados, solicitudes de días extra, cambios de rol. Los miembros ven sus propios eventos; admins y propietarios lo ven todo.
+
+**Mensajes:** la campana también reúne tus notificaciones entre miembros (§5) — recibidas y enviadas, con su **texto completo**, las más recientes primero. **Desliza a la derecha** un mensaje para responder a su remitente, **a la izquierda** para borrarlo (una difusión recibida a todos los admins no se puede borrar — desaparecería para todos). Los mensajes sin leer cuentan en la campana y en el icono de la app hasta que abres esta pantalla.
 
 **El protocolo de confirmación:** cuando un admin hace algo *por otra persona* — te reserva un asiento, registra tu pago — queda **pendiente hasta que confirmes**. Lo pendiente se fija arriba con botones de aceptar/rechazar y recibes una notificación. Lo que haces sobre ti mismo nunca requiere confirmación.
 
@@ -127,7 +132,7 @@ Toda la administración vive en **Ajustes → Administración**. Una regla que c
 
 - **Editor** (barra de la app): dibuja tu espacio en una cuadrícula — plantas, oficinas, mesas, asientos (con orientación, tipo de silla y equipamiento), bloqueo de asientos por mantenimiento. Añade una **foto de fondo** por planta e **imágenes de ilustración** que puedes mover y redimensionar. Borrar algo con reservas futuras obliga a resolverlas antes.
 - **ID del espacio & QR**: tus invitaciones ligadas a rol (§2). Puedes sustituir el ID generado por uno memorable (4–20 letras/dígitos), copiarlo o compartir el QR como PNG.
-- **Disponibilidad**: días de apertura, días de cierre y la granularidad — horas de inicio y fin libres, una rejilla de minutos (5/15/30/60), medias jornadas o solo días completos.
+- **Disponibilidad**: días de apertura, días de cierre, la granularidad — horas de inicio y fin libres, una rejilla de minutos (5/15/30/60), medias jornadas, solo días completos u horas reales — y el **horario laboral** (inicio, límite de media jornada, fin; con horas reales, también cuántas horas cuentan como media jornada y jornada completa).
 - **Funciones**: activa o desactiva módulos enteros por espacio — calendario, eventos, dinero, servicios, exportación PDF, series, reservar por otros, push, bloqueo de asientos por admins, suplementos de accesorios, **pagos en línea**, **facturas**, **reservas de oficina y planta**, **modo quiosco**, **credenciales RFID/NFC**, **directorio de miembros**, **integración con WhatsApp**, **códigos QR de espacios**, **copropietarios**, **exportación de datos**, **auto registro/salida**. Desactivar un módulo elimina *todas* sus pantallas y botones para todos los miembros.
 
   La lista es **jerárquica**: una función que necesita otra aparece indentada bajo ella con una nota *Requiere…*, y queda atenuada mientras su padre está desactivado — *Dinero* lleva los servicios, los suplementos de accesorios, los pagos en línea y las facturas; *Reservas de oficina y planta* lleva el derecho de asignación por admins; *Modo quiosco* lleva las credenciales RFID/NFC; *Directorio de miembros* lleva la integración con WhatsApp. Desactivar un padre saca todo su subárbol de la app; la elección guardada del hijo vuelve intacta cuando el padre regresa.
@@ -156,7 +161,7 @@ Toda la administración vive en **Ajustes → Administración**. Una regla que c
 
 Cuatro pasos convierten «escanear el código de la mesa» en el flujo de reserva diario (§4):
 
-1. En el **editor**, marca una oficina o una planta como **Reservable en su totalidad** y dale un **precio por media jornada** (la ficha de propiedades de la oficina / el menú de la planta).
+1. En el **editor**, marca una oficina o una planta como **Reservable en su totalidad** y dale un **precio por media jornada** — la ficha de propiedades de la oficina, o para una planta el **icono de capas directamente en su fila** (el subtítulo de la fila indica su estado de reserva).
 2. Activa **Reservas de oficina y planta** en **Funciones** (desactivada por defecto).
 3. Concede a cada miembro autorizado **«Puede reservar una oficina o planta entera»** — propietarios y admins lo fijan en la ficha de gestión del miembro, nunca para sí mismos.
 4. Imprime las tarjetas: **Ajustes del espacio → Códigos QR de espacios (PDF)** — un QR tamaño tarjeta de crédito por **puesto, mesa, oficina y planta**, diez por página A4, guardado en Descargas. Recórtalas y pega cada tarjeta en su espacio.
@@ -268,7 +273,8 @@ Quien emite abre **Dinero → Facturas** y llega a un hub de tres pestañas bajo
 
 - **Por facturar** — cada miembro cuyo mes anterior tiene datos facturables y aún sin factura, con el total del mes: emite por miembro (con vista previa de las posiciones derivadas) o **Facturar todo** de una pasada — una confirmación anuncia antes el número, el mes y el total. **Una factura activa por miembro y mes** — un mes solo vuelve a ser facturable cuando su factura fue anulada. La hoja de emisión abre en el **mes cerrado** (aquel cuyos números ya no se mueven); si eliges el mes en curso, avisa, porque un mes solo se factura una vez.
 - **Abiertas** — facturas emitidas a la espera de cobro, las más antiguas primero; lo que lleva más de 30 días esperando se pone en rojo, en la tarjeta y en la franja de resumen. **Toca una tarjeta para leer la factura**; los botones actúan sobre ella: **Enviar un recordatorio** (registra el recordatorio y comparte el PDF con un mensaje — la tarjeta muestra *Recordado ×N*), **Marcar como errónea** (anula la factura para corregirla: pasa al archivo tachada, y una **sustituta** vuelve a derivar el mismo mes desde los datos corregidos, referenciando la original) y **Marcar como pagada**.
-- **Archivo** — facturas cerradas, pagadas o anuladas, filtrables por miembro y mes y ordenables; bajo los filtros se indica cuántas facturas coinciden y **Borrar filtros** devuelve el archivo completo. Cada fila lleva su estado, su mes y su importe, con **Descargar PDF** ahí mismo. **Toca una fila para abrir la factura** — posiciones, saldo, a quién se facturó, en qué estado está, a qué factura sustituye o por cuál fue sustituida, el pago que la cerró, los recordatorios enviados, su firma — y cada acción que aún permite, con su nombre: compartir el PDF, exportar la **factura electrónica (XML)**, recordar, marcar como pagada, marcar como errónea, emitir una sustituta.
+- **Plantilla del PDF de factura** (propietario, icono de lápiz en la cabecera de Facturas) — escribe una introducción (sobre el bloque del destinatario) y un pie (condiciones de pago, menciones legales) que se renderizan en cada PDF, con marcadores como `{{member}}`, `{{number}}`, `{{period}}` o `{{total}}`. El XML de la factura electrónica nunca se toca.
+- **Archivo** — facturas cerradas, filtrables por miembro y mes y ordenables; las facturas anuladas están **ocultas por defecto** — el chip *Mostrar canceladas* recupera la cadena de corrección; bajo los filtros se indica cuántas facturas coinciden y **Borrar filtros** devuelve el archivo completo. Cada fila lleva su estado, su mes y su importe, con **Descargar PDF** ahí mismo. **Toca una fila para abrir la factura** — posiciones, saldo, a quién se facturó, en qué estado está, a qué factura sustituye o por cuál fue sustituida, el pago que la cerró, los recordatorios enviados, su firma — y cada acción que aún permite, con su nombre: compartir el PDF, exportar la **factura electrónica (XML)**, recordar, marcar como pagada, marcar como errónea, emitir una sustituta.
 
 **Marcar como pagada significa emparejar un pago real.** El diálogo lista los pagos registrados del miembro — transferencias anotadas y pagos en línea confirmados — y tú emparejas la factura con uno de ellos; no hay ningún importe que teclear. ¿Pagó **de más**? Crea una **nota de crédito** por el exceso (un abono en la cuenta del miembro) o fuerza la aceptación con una nota obligatoria. ¿Pagó **de menos**? Acéptalo con una nota obligatoria. Todos los que tienen acceso a la facturación reciben notificación de las facturas pagadas, y el propietario puede poner una regla de validación **Pago de factura** (§6): el emparejamiento espera entonces al quórum — un rechazo reabre la factura.
 
@@ -333,7 +339,7 @@ Tu identidad solo existe durante la operación: la credencial viaja una vez al s
 
 ## 10. Notificaciones
 
-Recordatorios de registro, confirmaciones pendientes, decisiones de gastos — y cuando un admin **elimina una de tus reservas** (anular), tú y los admins recibís aviso. La entrega es local primero; los push del servidor llegan sin instalar nada en Android, iPhone/iPad, navegador y macOS (Firebase Cloud Messaging) — *Ajustes → Avanzado* muestra si el push está activo en este dispositivo. El icono de la app muestra tus confirmaciones pendientes — en Android, iPhone/iPad, el Dock de macOS, la barra de tareas de Windows y las web apps instaladas. Los push nunca llevan nombres ni horas; la app compone el texto localmente.
+Recordatorios de registro, confirmaciones pendientes, decisiones de gastos — y cuando un admin **elimina una de tus reservas** (anular), tú y los admins recibís aviso. La entrega es local primero; los push del servidor llegan sin instalar nada en Android, iPhone/iPad, navegador y macOS (Firebase Cloud Messaging) — *Ajustes → Avanzado* muestra si el push está activo en este dispositivo. El icono de la app muestra tus confirmaciones pendientes **más tus mensajes sin leer** — en Android, iPhone/iPad, el Dock de macOS, la barra de tareas de Windows y las web apps instaladas. Los mensajes entre miembros se anuncian **una vez por dispositivo con el remitente y el texto completo** — incluido lo enviado con la app cerrada, anunciado en cuanto la vuelves a abrir. Los push nunca llevan nombres ni horas; la app compone el texto localmente.
 
 ## 11. Privacidad
 
