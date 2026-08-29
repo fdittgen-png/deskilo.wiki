@@ -123,8 +123,8 @@ All times below are workspace-local, and the examples assume the default working
 
 The last row of that table is the only one a granularity can rule out by shape; everything else about a window is decided by rules that apply **on every granularity alike**:
 
-- The future is open up to the **advance horizon** (default 90 days) and refused beyond it.
-- The **minimum and maximum duration** hold everywhere, not just on grids: with the default 30-minute minimum, a half-day walk-up started at 11:45 for the 12:00 boundary is refused as too short — arrive earlier or take the afternoon.
+- The future is open up to the **advance horizon** — 90 days unless the owner changes it (§8) — and refused beyond it.
+- The **minimum and maximum duration** hold everywhere, not just on grids. Both are owner-set (§8); with the default 30-minute minimum, a half-day walk-up started at 11:45 for the 12:00 boundary is refused as too short — arrive earlier or take the afternoon.
 - **A booking ends on the day it starts.** No window may cross midnight, whatever the granularity: an evening that runs on becomes tomorrow's booking, created tomorrow. The refusal reads *"a booking must end on the day it starts"*. The evening walk-up that runs to **local midnight** is still fine — midnight is that day's own end, not a crossing. Keeping every booking inside one day is what lets each day's occupancy, quota and bill be answered on that day alone.
 - A booking on a **day that already ended** (yesterday and earlier) is refused — *"lies entirely in the past"* — unless the owner switched **Allow past bookings** on. Booking this morning's window later the same day always works.
 - A **walk-up check-in must start today**: creating an already-checked-in booking for tomorrow is refused.
@@ -246,6 +246,14 @@ Your role-bound invites (§2): member invite = the workspace ID (replace it with
   - **Outside the opening hours** — one question, four mutually exclusive answers, the same on every granularity: *what may happen outside the working day?* **Off** — nothing: no booking ahead, no walk-up, and a booking spilling past the day's end (or starting before it opens) is refused too. **Spontaneous only** — the walk-up check-in stays possible at **either edge of the day**, the early arrival before opening as much as the evening overtime to midnight, while reserving ahead outside the hours is refused; this is where the old **Minute bookings within working hours** switch went, and workspaces that had it on read as this (that switch allowed only the evening walk-up — the mode is named for spontaneity, not for the evening, so the morning walk-in is allowed too). **Free** — allowed, never counted and never charged (pure presence information). **Charged** (the **default**) — counted like ordinary usage, except on a day where the member already holds a regular inside-hours booking, when the outside part rides free.
   - **Simultaneous reservations per member** — how many overlapping bookings one member may hold, check-ins included. **1** by default: one place at a time. An owner or admin can grant a single member a higher allowance in *Members & plans* (never for themselves), and that personal permission wins over this number.
 
+  Below them sits **Booking limits** — three numbers the server has always enforced and that the app can now set:
+
+  - **Advance booking horizon** — how many days ahead a booking may start (default **90**); beyond it the booking is refused by name.
+  - **Minimum duration** — the shortest booking accepted (default **30 minutes**), on every granularity. It is exactly why an 11:45 arrival for the 12:00 half-day boundary is refused as too short.
+  - **Maximum duration** — the longest accepted (default **24 hours**). Since a booking ends on the day it starts, a full day is the ceiling and the picker offers nothing above it.
+
+  Set a minimum above the maximum and the screen says so, because the server checks each bound on its own and would simply refuse every booking without explaining why.
+
   The two **auto-validation** switches — *admins delete without validation*, *owners delete without validation* — are not here: they live with the validation rules (§7), off by default, and reach reservation deletions only.
 
 ### Features
@@ -285,7 +293,7 @@ The workspace's own screen, top to bottom:
 - **Desk transparency** — the slider that lets a background photo show through drawn desks.
 - **Invoice PDF template** and **Reminder rules** — shortcuts to the report editor and the dunning configuration (§11).
 - **Exports** — *Export the space (XML)* (settings + floor plan, no personal data — back it up, template it, migrate an instance), *Export the configuration (PDF)* (a full snapshot: settings, members, plan), *Workspace report* (everything about the space through the report engine's « workspace » template), *Space QR codes (PDF)* (one credit-card QR per seat, desk, office and level, ten per A4), *Export the data (Excel)* (one workbook: reservations, payments, invoices, members, plan — one tab each), *Import the space (XML)* (restores settings and floor plan; replaces the current plan). Every export lands in your device's **Downloads** folder.
-- **The setup questionnaire** — <https://fdittgen-png.github.io/deskilo/setup.html>: a standalone page (Mac, PC or phone; answers save automatically in the browser) that walks a new owner through **every subject with predefined choices** — identity (country incl. Norway, currency, timezone), availability and granularity, the floor plan, all feature toggles (including VAT declarations), billing tiers and subscription levels, day packs, services and accessories, payment instructions, **legal identity and VAT** (organization type, regime, the country's usual rates — Switzerland's 3.8 % accommodation rate, Norway, the Canadian provinces, with the honest US sales-tax note —, invoice mentions, reminder rules), the role → permission matrix, the validation rule, and the members to invite. **Export the XML** and the app imports settings, accessories and floor plan directly (*Import the space (XML)*); the file's `<setup>` section carries everything else to finish the configuration. The page can also **reload** a previously exported file to continue editing.
+- **The setup wizard** (#723) — <https://fdittgen-png.github.io/deskilo/setup.html>: Since 2026-08-29 it is a **guided wizard**: steps in dependency order (identity → features → availability → plan → subscriptions → legal & VAT → services → payment → roles → members → review), each step asking only what your earlier answers make possible — no VAT rates when you are not registered, no e-invoice platform outside the EU, no package option for members while no package exists, no child feature while its parent is off. Every question says where it lives in the app and links to the section of this guide; a **Review** step lists what is complete, what is a choice to confirm and what blocks, each with a jump to fix it; *Show everything on one page* keeps the expert view. Then: a standalone page (Mac, PC or phone; answers save automatically in the browser) that walks a new owner through **every subject with predefined choices** — identity (country incl. Norway, currency, timezone, workspace language, desk transparency and the per-language invitation templates), availability — granularity, working hours, closure days and **all four booking policies** (past bookings, admin check-out, the outside-hours mode and the simultaneous-reservations number), plus the hour-to-half-day conversion under *real hours* —, the floor plan, **all 43 feature toggles** at their real defaults, billing tiers and subscription levels, day packs, services and accessories, payment instructions, **legal identity and VAT** (organization type, regime, the country's usual rates — Switzerland's 3.8 % accommodation rate, Norway, the Canadian provinces, with the honest US sales-tax note —, invoice mentions, reminder rules, the declaration period, and the e-invoicing endpoints including the customer's own delivery service), the role → permission matrix, the default validation rule **with a card per domain and the two auto-validation switches**, and the members to invite with their per-member settings (over-consumption policy, whole-space right, simultaneous allowance, reservation limit). **Export the XML** and the app imports settings, accessories and floor plan directly (*Import the space (XML)*); the file's `<setup>` section carries everything else to finish the configuration. The page can also **reload** a previously exported file to continue editing — including one written before a setting existed, which simply comes back with that setting at its default. One caution the page repeats: the exported file is plain text, so fill in a platform token only if you are answering privately; otherwise leave those blank and type them in the app, where they go straight to the server and never come back.
 - **Danger zone** — **Reset the workspace**: deletes all reservations, the accounting and the floor plan; keeps settings and members. Guarded by a typed confirmation.
 
 ### Space QR codes & whole-space reservations
@@ -376,7 +384,7 @@ Keep **test and live environments strictly apart**: every provider has separate 
 
 Physical cards let people check in with a tap — no phone needed.
 
-1. Open **Settings → RFID / NFC badges** (owner only). Switch **Enable NFC badge check-in** on, and read the **device status** line — it distinguishes *ready*, *NFC turned off in Android settings*, and *no NFC hardware* (iPads have none).
+1. Open **Settings → RFID / NFC badges** (owner only). Switch **Enable NFC badge check-in** on, and read the **device status** line — it distinguishes *ready*, *NFC turned off in Android settings*, and *no NFC hardware*. Android phones and tablets with NFC, and **iPhones**, can read a tag; iPads have no NFC hardware at all.
 2. Give each member a card: **Members & plans → the member → Badges → Register a card**, then hold their card to the device. Any card with a readable chip works (MIFARE, NTAG…). Members can also do it **themselves**: **Settings → My badge** mints their printable QR badge and registers their own card — no admin needed.
 3. Use them at a **kiosk** (§10): the member taps the card to reserve or check in. Revoke a lost card from the same Badges dialog; **swipe a revoked badge to the right to delete it** for good (after a confirmation).
 
@@ -425,6 +433,20 @@ Every report in the app — the bill, invoices, proformas, credit notes, your se
 
 **Reports speak the reader's language:** a document prints in the **member's** language when a template exists for it, otherwise in the **workspace language**, and failing both in the **language of the workspace's country** (§11 templates per language). Where that country has no single language, the app does not guess — it refuses and asks you to *set the workspace language first*.
 
+### 9c. The Payments face
+
+With **Finance faces** on (the default), the Finances tab reads as three faces under one **‹ month ›** chooser — the same idiom as the messenger's chats and alerts. Each face answers one question and carries its own help bubble.
+
+**What do I owe, what did I pay?** Your account (the real cross-month position), the **open positions** still awaiting validation, **payments & credits**, the **balance**, and — while something is owed — the **payment instructions** and **Pay online**. The actions: **Record a payment**, **Buy a package** (package plans), the **monthly payments report**.
+
+### 9d. The Consumption face
+
+**What did I use this month?** The **This month** card (days included, used, left), the **subscription** card, **consumed services**, **accessory and space supplements**, **day packages**. The actions that add to it: **Submit an expense**, **Request extra half-days**, **Add a consumption**.
+
+### 9e. The Invoices face
+
+**What was I invoiced?** The month's **invoice card** once the month is invoiced (§9a), then **every invoice issued to you**, newest first — tap one for the detail sheet with quick view, PDF and share — and **My conditions** (your financial agreement). Issuers find the **Invoices** button to the register (§11). Switch the faces off in Features → *Finance faces* to get the single column back.
+
 ## 10. Kiosk mode (wall tablet)
 
 Mount an Android tablet or iPad by the door and let people check in as they walk in:
@@ -439,7 +461,7 @@ Mount an Android tablet or iPad by the door and let people check in as they walk
 
 **What the wall deliberately cannot do.** Tap a seat someone else holds and the kiosk **names the holder and points you at your phone**: a wall device never sends a message on a member's behalf, because anyone standing in front of it could. The *Message them* action for a blocked space lives in the app (§4b). Everything the kiosk *does* offer is checked by the same server rules as the app — including the past-day guard, the walk-up-must-start-today guard and the same-day rule — so the wall refuses exactly what the plan refuses.
 
-Your identity exists only for the moment of the operation: the credential is sent **only for that operation** — once to identify you, once to carry out the action — and **nothing is stored**, on the tablet or anywhere else. The booking is made **in your name**, and you are "signed out" the instant it completes. (Per-operation Google sign-in is still on the roadmap; **iPads have no NFC**, so there the camera QR path is the way.)
+Your identity exists only for the moment of the operation: the credential is sent **only for that operation** — once to identify you, once to carry out the action — and **nothing is stored**, on the tablet or anywhere else. The booking is made **in your name**, and you are "signed out" the instant it completes. (Per-operation Google sign-in is still on the roadmap; **iPads have no NFC hardware**, so on an iPad the camera QR path is the way.)
 
 ## 11. Invoicing (owners & billing admins)
 
@@ -548,8 +570,10 @@ Check-in reminders, pending confirmations, expense decisions — and when an adm
 
 Minimal data: name, email, plan, bookings, ledger. You control your photo, your status and whether your phone number is visible in the directory; on the plan a seat of yours shows an initial, or your photo where the owner enabled member photos. Kiosk badges are stored only as hashes — a lost badge is revoked, not guessed. No tracking, no third-party analytics. Financial history is anonymized, not deleted, on account erasure (bookkeeping retention).
 
+**GDPR (#719).** EU-hosted data, no tracking or analytics, access limited by role and enforced on the server, and four rights you exercise yourself in **Settings → Privacy & data**: who can see my data, who accessed it (a server-written log), export my data (art. 20), leave with erasure (art. 17). Messages are readable only by the people in the conversation, whatever their role; invoices and payments only by you and holders of the finance permission.
+
 ## 15. Platforms
 
 Android (Google Play), iPhone/iPad, desktop — **macOS** (a DMG: drag DesKilo into Applications) and **Windows** (an MSI installer) built from every release — and the **browser**: the same app, nothing to install, at the address your workspace publishes. Your data follows your account, so a desk booked on a phone shows up in a browser tab a second later.
 
-The browser does more than you might expect: **Web NFC works** in Chromium browsers on Android over HTTPS, which is exactly how a chair tag gets configured from a phone browser. What it cannot do is scan a QR code with the camera the way the kiosk does. Everything else — plan, bookings, members, money, invoices, PDF downloads — is the same app. On first launch of the macOS DMG, right-click the app and choose *Open*: the build is not yet notarised by Apple, so a plain double-click gets a Gatekeeper warning.
+The browser does more than you might expect: **Web NFC works** in Chromium browsers on Android over HTTPS, which is one way a chair tag gets configured from a phone browser — the installed **Android and iPhone apps read tags directly**, so that is usually the easier route. What it cannot do is scan a QR code with the camera the way the kiosk does. Everything else — plan, bookings, members, money, invoices, PDF downloads — is the same app. On first launch of the macOS DMG, right-click the app and choose *Open*: the build is not yet notarised by Apple, so a plain double-click gets a Gatekeeper warning.
