@@ -1064,3 +1064,18 @@ L'account che gestisce l'installazione vede, in *Profili*, **tutti gli spazi** d
 ### Esportazioni contabili complete (#936)
 
 Il FEC e il file DATEV riportano ora, oltre a vendite e banca, un **giornale acquisti**: spese rimborsate ai soci e costi comuni ripartiti. Una **nota di credito** è registrata come vendita stornata (mancava). Il conto spese è chiesto all'esportazione come gli altri. Uno spazio di sviluppo produce un file contrassegnato **DEV**: non è la contabilità reale.
+
+### Sedi (#945)
+
+Uno spazio può avere **più indirizzi**. *Impostazioni → Sedi*: la sede predefinita porta l'indirizzo dello spazio; aggiungi una sede per ogni indirizzo in più (via, CAP, città, registrazione dell'unità locale) e assegnale i suoi piani. Ogni socio ha una **sede di riferimento** (pagina del socio): è l'indirizzo che porteranno i suoi documenti. Eliminare una sede riporta piani e soci alla sede predefinita.
+
+### Sedi sui documenti (#946)
+
+Con più sedi, una fattura porta **l'indirizzo e la registrazione della sede di riferimento** del socio come venditore (la sede predefinita mantiene l'indirizzo dello spazio), indica la sede sotto l'intestazione e — quando si stampa il dettaglio delle presenze — elenca le **altre sedi** in cui il socio ha lavorato nel mese. La fattura elettronica segue lo stesso indirizzo.
+### Numeri per sede (#948)
+
+In Francia la partita IVA e l'esenzione appartengono all'entità giuridica; ogni unità locale ha il proprio **SIRET**, che la sede porta. Una sede che è un'**entità giuridica distinta** può portare inoltre la propria partita IVA e la propria dicitura di esenzione — i documenti emessi in quella sede le riprendono. Di solito è il segno di uno spazio separato; la schermata lo ricorda.
+
+### Gruppi IVA (#947)
+
+Ogni aliquota porta ora il **gruppo fiscale** di ciò che tassa: ordinaria, intermedia, ridotta, super-ridotta, zero, esente, non soggetta, **cauzione** (fuori IVA) o **con accise** (birra, liquori, bevande zuccherate: accise nel prezzo, IVA ordinaria). *Impostazioni → IVA* mostra cosa rientra in ogni gruppo nel tuo paese e la dicitura di esenzione che implica. Un'associazione non soggetta mantiene la categoria O. Una cauzione accanto a righe tassate non può uscire come fattura elettronica (EN 16931): l'app lo segnala e la emetti a parte.

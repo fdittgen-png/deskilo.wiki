@@ -1064,3 +1064,18 @@ Le compte qui exploite l'installation voit, dans *Profils*, **tous les espaces**
 ### Exports comptables complets (#936)
 
 Le FEC et le fichier DATEV portent désormais, en plus des ventes et de la banque, un **journal d'achats** : les frais remboursés aux adhérents et les dépenses communes réparties. Un **avoir** y est comptabilisé comme une vente extournée (il en était absent). Le compte de charges est demandé à l'export comme les autres. Un espace de développement produit un fichier marqué **DEV** : ce n'est pas la comptabilité réelle.
+
+### Sites (#945)
+
+Un espace peut avoir **plusieurs adresses**. *Réglages → Sites* : le site par défaut porte l'adresse de l'espace ; ajoutez un site par adresse supplémentaire (rue, code postal, ville, SIRET de l'établissement) et rattachez-y ses étages. Chaque adhérent a un **site de rattachement** (page de l'adhérent) : c'est l'adresse que porteront ses documents. Supprimer un site renvoie ses étages et ses adhérents au site par défaut.
+
+### Sites sur les documents (#946)
+
+Avec plusieurs sites, une facture porte **l'adresse et le SIRET du site de rattachement** de l'adhérent côté vendeur (le site par défaut garde l'adresse de l'espace), nomme le site sous l'en-tête, et — quand le détail des passages est imprimé — indique les **autres sites** où l'adhérent a travaillé dans le mois. La facture électronique suit la même adresse.
+### Numéros par site (#948)
+
+En France, le numéro de TVA et l'exonération appartiennent à l'entité juridique ; chaque établissement a son **SIRET**, que le site porte. Un site qui est une **entité juridique distincte** peut en plus porter son propre numéro de TVA et sa propre mention d'exonération — les documents émis à ce site les reprennent. C'est en général le signe qu'il s'agit d'un espace séparé ; l'écran le rappelle.
+
+### Groupes de TVA (#947)
+
+Chaque taux porte désormais le **groupe fiscal** de ce qu'il taxe : normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, **consigne** (hors champ de la TVA) ou **produit à accises** (bière, spiritueux, sodas : accises dans le prix, TVA au taux normal). *Réglages → TVA* montre ce qui relève de chaque groupe dans votre pays et la mention d'exonération qu'un groupe implique. Une association non assujettie garde ses documents en catégorie O. Une consigne à côté de lignes taxées ne peut pas partir en facture électronique (norme EN 16931) : l'app le signale et vous l'émettez à part.

@@ -1064,3 +1064,18 @@ La cuenta que opera la instalación ve, en *Perfiles*, **todos los espacios** de
 ### Exportaciones contables completas (#936)
 
 El FEC y el archivo DATEV incluyen ahora, junto a ventas y banco, un **diario de compras**: gastos reembolsados a los socios y costes comunes repartidos. Un **abono** se contabiliza como venta revertida (faltaba). La cuenta de gastos se pide al exportar como las demás. Un espacio de desarrollo produce un archivo marcado **DEV**: no es la contabilidad real.
+
+### Sedes (#945)
+
+Un espacio puede tener **varias direcciones**. *Ajustes → Sedes*: la sede por defecto lleva la dirección del espacio; añada una sede por cada dirección adicional (calle, código postal, ciudad, registro del establecimiento) y asígnele sus plantas. Cada socio tiene una **sede de referencia** (página del socio): es la dirección que llevarán sus documentos. Eliminar una sede devuelve sus plantas y socios a la sede por defecto.
+
+### Sedes en los documentos (#946)
+
+Con varias sedes, una factura lleva **la dirección y el registro de la sede de referencia** del socio como vendedor (la sede por defecto conserva la dirección del espacio), nombra la sede bajo el encabezado y — cuando se imprime el detalle de asistencia — indica las **otras sedes** donde el socio trabajó en el mes. La factura electrónica sigue la misma dirección.
+### Números por sede (#948)
+
+En Francia el número de IVA y la exención pertenecen a la entidad jurídica; cada establecimiento tiene su **SIRET**, que la sede lleva. Una sede que es una **entidad jurídica distinta** puede llevar además su propio número de IVA y su mención de exención — los documentos emitidos en esa sede los toman. Suele ser señal de un espacio aparte; la pantalla lo recuerda.
+
+### Grupos de IVA (#947)
+
+Cada tipo lleva ahora el **grupo fiscal** de lo que grava: general, intermedio, reducido, superreducido, cero, exento, no sujeto, **envase retornable** (fuera del IVA) o **con impuestos especiales** (cerveza, licores, bebidas azucaradas: impuesto dentro del precio, IVA general). *Ajustes → IVA* muestra qué entra en cada grupo en su país y la mención de exención que implica. Una asociación no sujeta mantiene la categoría O. Un envase junto a líneas gravadas no puede salir como factura electrónica (EN 16931): la app lo avisa y se emite aparte.

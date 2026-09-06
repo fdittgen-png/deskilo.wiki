@@ -1043,3 +1043,18 @@ Das Konto, das die Installation betreibt, sieht unter *Profile* **alle Arbeitsbe
 ### Vollständige Buchhaltungsexporte (#936)
 
 FEC und DATEV-Datei führen neben Verkauf und Bank nun ein **Einkaufsjournal**: an Mitglieder erstattete Auslagen und umgelegte gemeinsame Kosten. Eine **Gutschrift** wird als stornierter Verkauf gebucht (sie fehlte). Das Aufwandskonto wird beim Export abgefragt wie die anderen. Ein Entwicklungs-Arbeitsbereich erzeugt eine mit **DEV** markierte Datei: das ist nicht die echte Buchhaltung.
+
+### Standorte (#945)
+
+Ein Arbeitsbereich kann **mehrere Adressen** haben. *Einstellungen → Standorte*: der Standard-Standort trägt die Adresse des Arbeitsbereichs; fügen Sie je weiterer Adresse einen Standort hinzu (Straße, PLZ, Ort, Registrierung der Betriebsstätte) und ordnen Sie ihm seine Ebenen zu. Jedes Mitglied hat einen **Heimatstandort** (Mitgliedsseite): diese Adresse tragen seine Belege. Das Löschen eines Standorts gibt Ebenen und Mitglieder an den Standard-Standort zurück.
+
+### Standorte auf Belegen (#946)
+
+Mit mehreren Standorten trägt eine Rechnung **Adresse und Registrierung des Heimatstandorts** des Mitglieds auf der Verkäuferseite (der Standard-Standort behält die Adresse des Arbeitsbereichs), nennt den Standort unter der Kopfzeile und führt — wenn die Anwesenheitsdetails gedruckt werden — die **anderen Standorte** auf, an denen das Mitglied im Monat gearbeitet hat. Die E-Rechnung folgt derselben Adresse.
+### Nummern je Standort (#948)
+
+In Frankreich gehören USt-Nummer und Befreiung zur juristischen Person; jede Betriebsstätte hat ihre eigene **SIRET**, die der Standort trägt. Ein Standort, der eine **eigene juristische Person** ist, kann zusätzlich eigene USt-Nummer und Befreiungsvermerk tragen — Belege an diesem Standort übernehmen sie. Das ist meist das Zeichen für einen eigenen Arbeitsbereich; der Bildschirm sagt es.
+
+### USt-Gruppen (#947)
+
+Jeder Satz trägt jetzt die **steuerliche Gruppe** dessen, was er besteuert: Regel-, Zwischen-, ermäßigter, stark ermäßigter, Null-Satz, steuerfrei, nicht steuerbar, **Pfand** (in Deutschland mit der Ware besteuert, andernorts außerhalb der USt) oder **verbrauchsteuerpflichtig** (Bier, Spirituosen, Zuckergetränke: Verbrauchsteuer im Preis, Regelsatz). *Einstellungen → USt* zeigt, was in Ihrem Land in welche Gruppe fällt. Ein nicht steuerbarer Verein behält Kategorie O. Ein nicht steuerbares Pfand neben besteuerten Zeilen kann nicht als E-Rechnung gehen (EN 16931): die App sagt es, Sie stellen es gesondert.
