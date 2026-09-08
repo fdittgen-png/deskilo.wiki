@@ -387,6 +387,75 @@ Vos invitations liées au rôle (§2) : invitation membre = l'ID de l'espace (re
 
   Les deux interrupteurs d'**auto-validation** — *les admins suppriment sans validation*, *les propriétaires suppriment sans validation* — ne sont pas ici : ils vivent avec les règles de validation (§7), coupés par défaut, et ne touchent que les suppressions de réservation.
 
+<!-- anchor: user.workspace.availability.open-weekdays -->
+#### Jours d'ouverture
+
+Quels jours de la semaine l'espace est ouvert. Une réservation qui
+touche un jour fermé est refusée avec ce motif, et le plan dessine la
+journée comme fermée plutôt que vide.
+
+<!-- anchor: user.workspace.availability.granularity -->
+#### Granularité
+
+Ce que peut être une réservation : une **demi-journée**, une **journée
+entière**, ou un **créneau** sur une grille de N minutes. Une
+réservation qui ne tombe pas sur la grille est refusée et le pas lui est
+annoncé, pour que personne n'ait à le deviner.
+
+<!-- anchor: user.workspace.availability.working-hours -->
+#### Heures de travail
+
+Le début et la fin de la journée de travail. Avec la granularité, elles
+décident de ce qu'est une demi-journée — l'unité dans laquelle comptent
+toute allocation, tout quota et toute ligne de facture.
+
+<!-- anchor: user.workspace.availability.closure-days -->
+#### Jours de fermeture
+
+Des dates où l'espace est fermé quel que soit le jour de la semaine :
+jours fériés, une semaine en août, une journée pour le plombier. Une
+réservation qui en touche une est refusée et le dit.
+
+<!-- anchor: user.workspace.availability.policies -->
+#### Règles de réservation
+
+Les règles que le serveur applique sur tous les chemins de création —
+l'application, un QR scanné, la borne murale — pour qu'une règle écrite
+une fois les lie tous les trois.
+
+<!-- anchor: user.workspace.availability.allow-past -->
+#### Autoriser les réservations passées
+
+Désactivé, une réservation entièrement dans le passé est refusée.
+Activé, elle est permise. Une réservation rétroactive **du jour même**
+reste légale dans les deux cas : qui s'est installé à neuf heures doit
+pouvoir le dire à dix.
+
+<!-- anchor: user.workspace.availability.admin-checkout -->
+#### Les administrateurs peuvent clôturer
+
+Permet à un administrateur de mettre fin à la présence de quelqu'un
+d'autre. Utile quand un membre part sans se déclarer sorti et que la
+place resterait occupée jusqu'à la fin de la journée.
+
+<!-- anchor: user.workspace.availability.outside-hours -->
+#### En dehors des heures d'ouverture
+
+Quatre réponses, chacune avec sa phrase de refus : **interdit**,
+**arrivée spontanée seulement** (un pointage sur place est possible,
+réserver à l'avance non), **libre**, ou **facturé** (autorisé et
+compté). Une réservation qui ne fait que déborder est traitée comme
+extérieure sous les modes stricts ; la facturation ne compte que celle
+qui est *entièrement* dehors.
+
+<!-- anchor: user.workspace.availability.limits -->
+#### Limites de réservation
+
+L'horizon d'ouverture (jusqu'où l'on peut réserver à l'avance), la durée
+minimale et maximale d'une réservation, et combien de réservations
+simultanées un membre peut détenir. Chaque refus nomme la limite et sa
+valeur : le message est la règle.
+
 ### Fonctionnalités
 
 <p><img src="images/features-tree.jpg" width="240"></p>
@@ -436,6 +505,90 @@ Touchez un membre pour sa **feuille de gestion** — chaque action par membre au
 <p><img src="images/billing-packages.jpg" width="240"></p>
 
 *Forfaits de jours : un nombre de jours pour un prix, chacun avec son interrupteur d'activation.*
+
+<!-- anchor: user.money.billing.fee-bands -->
+#### Tranches tarifaires
+
+L'échelle de prix derrière les abonnements en pourcentage. Chaque
+tranche couvre une portion de l'échelle et dit ce que coûte un mois à
+l'intérieur. Le tarif d'un membre choisit une tranche ; la tranche
+décide du forfait et du prix du dépassement, jamais l'inverse.
+
+<!-- anchor: user.money.billing.band-to -->
+#### Jusqu'à %
+
+Le haut de la tranche. La suivante commence là où celle-ci finit :
+l'échelle n'a ni trou ni recouvrement, et un pourcentage tombe toujours
+dans exactement une tranche.
+
+<!-- anchor: user.money.billing.band-fee -->
+#### Forfait mensuel
+
+Ce que coûte un mois dans cette tranche, que l'allocation soit
+consommée ou non. Il porte son propre groupe de TVA : le taux suit le
+catalogue au lieu d'être saisi ici.
+
+<!-- anchor: user.money.billing.band-overage -->
+#### Dépassement
+
+Le prix d'une demi-journée au-delà de l'allocation. Laissez-le vide et
+les demi-journées supplémentaires sont refusées au lieu d'être
+facturées ; renseignez-le et elles sont facturées à ce prix sur la même
+facture.
+
+<!-- anchor: user.money.billing.levels -->
+#### Niveaux d'abonnement
+
+Les pourcentages qu'un membre peut choisir — les puces qu'il voit au
+moment de prendre un tarif. Ajoutez vos propres valeurs à côté des
+habituels 25 · 50 · 75 · 100.
+
+<!-- anchor: user.money.billing.level-value -->
+#### Valeur du niveau
+
+Un pourcentage, de 1 à 100. C'est une part des demi-journées ouvrées du
+mois : l'allocation suit donc le calendrier au lieu d'un nombre de
+jours figé.
+
+<!-- anchor: user.money.billing.custom-level -->
+#### Autoriser une valeur négociée
+
+Permet à un administrateur de fixer, pour un membre, un pourcentage qui
+n'est pas dans la liste. Désactivé par défaut : une valeur que personne
+d'autre ne voit est une valeur que personne d'autre ne peut vérifier.
+
+<!-- anchor: user.money.billing.packages -->
+#### Forfaits journaliers
+
+Un nombre de jours vendu à un prix, acheté quand les jours sont
+nécessaires plutôt qu'abonné au mois. Chaque forfait a son propre
+interrupteur : on peut cesser d'en vendre un sans le faire disparaître
+des factures qui le portent.
+
+<!-- anchor: user.money.billing.package-new -->
+#### Nouveau forfait
+
+Nom, jours et prix, puis ajouter. Un forfait devient achetable dès
+qu'il est actif.
+
+<!-- anchor: user.money.billing.package-name -->
+#### Nom du forfait
+
+Ce qu'un membre voit à la vente et ce que dit la ligne de facture.
+Renommez-le et seuls les documents futurs changent : une facture émise
+garde le nom sous lequel elle a été vendue.
+
+<!-- anchor: user.money.billing.package-days -->
+#### Jours du forfait
+
+Combien de jours le forfait accorde. Ils se consomment à l'usage et
+n'expirent pas avec le mois.
+
+<!-- anchor: user.money.billing.package-price -->
+#### Prix du forfait
+
+Le prix du forfait entier, avec son propre groupe de TVA. La ligne de
+facture montre le prix et le taux qui s'appliquait le jour de la vente.
 
 ### Services et Accessoires
 

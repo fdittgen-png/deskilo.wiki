@@ -387,6 +387,73 @@ Tus invitaciones ligadas a rol (§2): invitación de miembro = el propio ID del 
 
   Los dos interruptores de **autovalidación** — *los admins eliminan sin validación*, *los propietarios eliminan sin validación* — no están aquí: viven con las reglas de validación (§7), desactivados por defecto, y solo alcanzan a las eliminaciones de reserva.
 
+<!-- anchor: user.workspace.availability.open-weekdays -->
+#### Días de apertura
+
+Qué días de la semana está abierto el espacio. Una reserva que toca un
+día cerrado se rechaza con ese motivo, y el plano dibuja la jornada como
+cerrada en vez de vacía.
+
+<!-- anchor: user.workspace.availability.granularity -->
+#### Granularidad
+
+Qué puede ser una reserva: **media jornada**, **jornada completa** o un
+**tramo** en una rejilla de N minutos. Una reserva que no cae en la
+rejilla se rechaza y se le indica el paso, para que nadie tenga que
+adivinarlo.
+
+<!-- anchor: user.workspace.availability.working-hours -->
+#### Horario laboral
+
+El principio y el final de la jornada. Junto con la granularidad deciden
+qué es media jornada — la unidad en la que cuentan toda asignación, toda
+cuota y toda línea de factura.
+
+<!-- anchor: user.workspace.availability.closure-days -->
+#### Días de cierre
+
+Fechas en que el espacio está cerrado sea cual sea el día de la semana:
+festivos, una semana en agosto, un día para el fontanero. Una reserva
+que toca una se rechaza y lo dice.
+
+<!-- anchor: user.workspace.availability.policies -->
+#### Reglas de reserva
+
+Las reglas que el servidor aplica en todos los caminos de creación —
+la app, un QR escaneado, el quiosco de pared — para que una regla
+escrita una vez los ate a los tres.
+
+<!-- anchor: user.workspace.availability.allow-past -->
+#### Permitir reservas pasadas
+
+Desactivado, una reserva enteramente en el pasado se rechaza. Activado,
+se permite. Una reserva retroactiva **del mismo día** es legal en ambos
+casos: quien se sentó a las nueve debe poder decirlo a las diez.
+
+<!-- anchor: user.workspace.availability.admin-checkout -->
+#### Los administradores pueden cerrar la presencia
+
+Permite a un administrador terminar la presencia de otra persona. Útil
+cuando un miembro se va sin cerrar y la plaza quedaría ocupada hasta el
+final del día.
+
+<!-- anchor: user.workspace.availability.outside-hours -->
+#### Fuera del horario de apertura
+
+Cuatro respuestas, cada una con su frase de rechazo: **no** (rechazado),
+**solo presencia espontánea** (registrarse en el sitio sí, reservar por
+adelantado no), **libre** o **cobrado** (permitido y contado). Una
+reserva que solo se desborda se trata como exterior en los modos
+estrictos; la facturación solo cuenta la que queda *enteramente* fuera.
+
+<!-- anchor: user.workspace.availability.limits -->
+#### Límites de reserva
+
+El horizonte de apertura (hasta dónde se puede reservar por
+adelantado), la duración mínima y máxima de una reserva, y cuántas
+reservas solapadas puede tener un miembro. Cada rechazo nombra el límite
+y su valor: el mensaje es la regla.
+
 ### Funciones
 
 <p><img src="images/features-tree.jpg" width="240"></p>
@@ -436,6 +503,89 @@ Toca un miembro para abrir su **ficha de gestión** — cada acción por miembro
 <p><img src="images/billing-packages.jpg" width="240"></p>
 
 *Paquetes de días: un número de días por un precio, cada uno con su propio interruptor.*
+
+<!-- anchor: user.money.billing.fee-bands -->
+#### Tramos de tarifa
+
+La escalera de precios detrás de las suscripciones por porcentaje. Cada
+tramo cubre un trozo de la escala y dice lo que cuesta un mes dentro de
+él. La tarifa de un miembro elige un tramo; el tramo decide la cuota y
+el precio del exceso, nunca al revés.
+
+<!-- anchor: user.money.billing.band-to -->
+#### Hasta %
+
+El techo del tramo. El siguiente empieza donde termina este: la
+escalera no tiene huecos ni solapes, y un porcentaje cae siempre en
+exactamente un tramo.
+
+<!-- anchor: user.money.billing.band-fee -->
+#### Cuota mensual
+
+Lo que cuesta un mes en este tramo, se use o no la asignación. Lleva su
+propio grupo de IVA: el tipo sigue al catálogo en vez de escribirse
+aquí.
+
+<!-- anchor: user.money.billing.band-overage -->
+#### Exceso
+
+El precio de media jornada por encima de la asignación. Déjelo vacío y
+las medias jornadas de más se rechazan en lugar de cobrarse; rellénelo
+y se facturan a este precio en la misma factura.
+
+<!-- anchor: user.money.billing.levels -->
+#### Niveles de suscripción
+
+Qué porcentajes puede elegir un miembro — los chips que ve al tomar una
+tarifa. Añada sus propios valores junto a los habituales 25 · 50 · 75 ·
+100.
+
+<!-- anchor: user.money.billing.level-value -->
+#### Valor del nivel
+
+Un porcentaje, de 1 a 100. Es una parte de las medias jornadas
+laborables del mes, y por eso la asignación sigue al calendario en
+lugar de a un número fijo de días.
+
+<!-- anchor: user.money.billing.custom-level -->
+#### Permitir un valor negociado
+
+Deja que un administrador fije, para un miembro, un porcentaje que no
+está en la lista. Desactivado por defecto: un valor que nadie más ve es
+un valor que nadie más puede comprobar.
+
+<!-- anchor: user.money.billing.packages -->
+#### Paquetes de días
+
+Un número de días vendido a un precio, comprado cuando hacen falta en
+vez de suscrito al mes. Cada paquete tiene su propio interruptor: uno
+antiguo puede dejar de venderse sin desaparecer de las facturas que lo
+llevan.
+
+<!-- anchor: user.money.billing.package-new -->
+#### Nuevo paquete
+
+Nombre, días y precio, y añadir. Un paquete se puede comprar en cuanto
+está activo.
+
+<!-- anchor: user.money.billing.package-name -->
+#### Nombre del paquete
+
+Lo que un miembro ve en la venta y lo que dice la línea de factura.
+Cámbielo y solo cambian los documentos futuros: una factura emitida
+conserva el nombre con el que se vendió.
+
+<!-- anchor: user.money.billing.package-days -->
+#### Días del paquete
+
+Cuántos días concede el paquete. Se gastan según se usan y no caducan
+con el mes.
+
+<!-- anchor: user.money.billing.package-price -->
+#### Precio del paquete
+
+El precio del paquete entero, con su propio grupo de IVA. La línea de
+factura muestra el precio y el tipo que se aplicaba el día de la venta.
 
 ### Servicios y Accesorios
 

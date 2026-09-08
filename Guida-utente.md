@@ -387,6 +387,75 @@ I tuoi inviti legati ai ruoli (§2): invito membro = l'ID dello spazio (sostitui
 
   I due interruttori di **auto-validazione** — *gli admin eliminano senza validazione*, *i proprietari eliminano senza validazione* — non stanno qui: vivono con le regole di validazione (§7), disattivati per impostazione predefinita, e arrivano soltanto alle eliminazioni di prenotazione.
 
+<!-- anchor: user.workspace.availability.open-weekdays -->
+#### Giorni di apertura
+
+In quali giorni della settimana lo spazio è aperto. Una prenotazione che
+tocca un giorno chiuso viene rifiutata con quel motivo, e la piantina
+disegna la giornata come chiusa anziché vuota.
+
+<!-- anchor: user.workspace.availability.granularity -->
+#### Granularità
+
+Cosa può essere una prenotazione: **mezza giornata**, **giornata
+intera** o uno **slot** su una griglia di N minuti. Una prenotazione che
+non cade sulla griglia viene rifiutata e le viene detto il passo, così
+nessuno deve indovinarlo.
+
+<!-- anchor: user.workspace.availability.working-hours -->
+#### Orario di lavoro
+
+L'inizio e la fine della giornata lavorativa. Insieme alla granularità
+decidono cos'è una mezza giornata — l'unità in cui contano ogni
+assegnazione, ogni quota e ogni riga di fattura.
+
+<!-- anchor: user.workspace.availability.closure-days -->
+#### Giorni di chiusura
+
+Date in cui lo spazio è chiuso qualunque sia il giorno della settimana:
+festività, una settimana ad agosto, un giorno per l'idraulico. Una
+prenotazione che ne tocca una viene rifiutata e lo dice.
+
+<!-- anchor: user.workspace.availability.policies -->
+#### Regole di prenotazione
+
+Le regole che il server applica su ogni percorso di creazione — l'app,
+un QR scansionato, il chiosco a muro — così che una regola scritta una
+volta li leghi tutti e tre.
+
+<!-- anchor: user.workspace.availability.allow-past -->
+#### Consentire prenotazioni passate
+
+Spento, una prenotazione interamente nel passato viene rifiutata.
+Acceso, è permessa. Una prenotazione retroattiva **dello stesso giorno**
+resta lecita in entrambi i casi: chi si è seduto alle nove deve poterlo
+dire alle dieci.
+
+<!-- anchor: user.workspace.availability.admin-checkout -->
+#### Gli amministratori possono chiudere la presenza
+
+Permette a un amministratore di terminare la presenza di un'altra
+persona. Utile quando un membro se ne va senza chiudere e il posto
+resterebbe occupato fino a fine giornata.
+
+<!-- anchor: user.workspace.availability.outside-hours -->
+#### Fuori dall'orario di apertura
+
+Quattro risposte, ciascuna con la propria frase di rifiuto: **no**
+(rifiutato), **solo presenza spontanea** (registrarsi sul posto sì,
+prenotare in anticipo no), **libero** o **addebitato** (permesso e
+contato). Una prenotazione che sconfina soltanto è trattata come
+esterna nei modi severi; la fatturazione conta solo quella *interamente*
+fuori.
+
+<!-- anchor: user.workspace.availability.limits -->
+#### Limiti di prenotazione
+
+L'orizzonte di apertura (quanto in anticipo si può prenotare), la durata
+minima e massima di una prenotazione, e quante prenotazioni sovrapposte
+un membro può tenere. Ogni rifiuto nomina il limite e il suo valore: il
+messaggio è la regola.
+
 ### Funzionalità
 
 <p><img src="images/features-tree.jpg" width="240"></p>
@@ -436,6 +505,91 @@ Tocca un membro per aprire la sua **scheda di gestione** — ogni azione per mem
 <p><img src="images/billing-packages.jpg" width="240"></p>
 
 *I pacchetti di giorni: un numero di giorni a un prezzo, ognuno con il proprio interruttore di attivazione.*
+
+<!-- anchor: user.money.billing.fee-bands -->
+#### Fasce tariffarie
+
+La scala dei prezzi dietro gli abbonamenti a percentuale. Ogni fascia
+copre un tratto della scala e dice quanto costa un mese al suo interno.
+La tariffa di un membro sceglie una fascia; la fascia decide il canone
+e il prezzo dell'eccedenza, mai il contrario.
+
+<!-- anchor: user.money.billing.band-to -->
+#### Fino a %
+
+Il tetto della fascia. La successiva comincia dove questa finisce: la
+scala non ha buchi né sovrapposizioni, e una percentuale cade sempre in
+esattamente una fascia.
+
+<!-- anchor: user.money.billing.band-fee -->
+#### Canone mensile
+
+Quanto costa un mese in questa fascia, che l'assegnazione sia usata o
+no. Porta il proprio gruppo IVA: l'aliquota segue il catalogo invece di
+essere digitata qui.
+
+<!-- anchor: user.money.billing.band-overage -->
+#### Eccedenza
+
+Il prezzo di una mezza giornata oltre l'assegnazione. Lascialo vuoto e
+le mezze giornate in più vengono rifiutate anziché addebitate;
+compilalo e vengono fatturate a questo prezzo sulla stessa fattura.
+
+<!-- anchor: user.money.billing.levels -->
+#### Livelli di abbonamento
+
+Quali percentuali un membro può scegliere — i chip che vede quando
+prende una tariffa. Aggiungi i tuoi valori accanto ai soliti 25 · 50 ·
+75 · 100.
+
+<!-- anchor: user.money.billing.level-value -->
+#### Valore del livello
+
+Una percentuale, da 1 a 100. È una quota delle mezze giornate
+lavorative del mese: per questo l'assegnazione segue il calendario e
+non un numero fisso di giorni.
+
+<!-- anchor: user.money.billing.custom-level -->
+#### Consentire un valore negoziato
+
+Permette a un amministratore di fissare, per un membro, una percentuale
+che non è in elenco. Disattivato per impostazione predefinita: un
+valore che nessun altro vede è un valore che nessun altro può
+verificare.
+
+<!-- anchor: user.money.billing.packages -->
+#### Pacchetti giornalieri
+
+Un numero di giorni venduto a un prezzo, comprato quando i giorni
+servono anziché sottoscritto al mese. Ogni pacchetto ha il suo
+interruttore: uno vecchio può smettere di essere venduto senza sparire
+dalle fatture che lo portano.
+
+<!-- anchor: user.money.billing.package-new -->
+#### Nuovo pacchetto
+
+Nome, giorni e prezzo, poi aggiungi. Un pacchetto è acquistabile appena
+è attivo.
+
+<!-- anchor: user.money.billing.package-name -->
+#### Nome del pacchetto
+
+Ciò che un membro vede in vendita e ciò che dice la riga di fattura.
+Rinominalo e cambiano solo i documenti futuri: una fattura emessa
+mantiene il nome con cui è stata venduta.
+
+<!-- anchor: user.money.billing.package-days -->
+#### Giorni del pacchetto
+
+Quanti giorni concede il pacchetto. Si consumano con l'uso e non
+scadono con il mese.
+
+<!-- anchor: user.money.billing.package-price -->
+#### Prezzo del pacchetto
+
+Il prezzo dell'intero pacchetto, con il proprio gruppo IVA. La riga di
+fattura mostra il prezzo e l'aliquota in vigore il giorno della
+vendita.
 
 ### Servizi e Accessori
 

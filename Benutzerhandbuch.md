@@ -385,6 +385,74 @@ Die rollengebundenen Einladungen (§2): Mitglieder-Einladung = die Workspace-ID 
 
   Die beiden **Auto-Validierungs**-Schalter — *Admins löschen ohne Validierung*, *Inhaber löschen ohne Validierung* — stehen nicht hier: sie leben bei den Validierungsregeln (§7), standardmäßig aus, und reichen nur an Reservierungslöschungen.
 
+<!-- anchor: user.workspace.availability.open-weekdays -->
+#### Öffnungstage
+
+An welchen Wochentagen der Raum überhaupt offen ist. Eine Buchung, die
+einen geschlossenen Tag berührt, wird mit diesem Grund abgelehnt, und
+der Plan zeichnet den Tag als geschlossen statt als leer.
+
+<!-- anchor: user.workspace.availability.granularity -->
+#### Granularität
+
+Was eine Buchung sein darf: ein **halber Tag**, ein **ganzer Tag** oder
+ein **Slot** auf einem Raster von N Minuten. Eine Buchung, die nicht auf
+dem Raster liegt, wird abgelehnt und bekommt die Schrittweite genannt,
+damit sie niemand raten muss.
+
+<!-- anchor: user.workspace.availability.working-hours -->
+#### Arbeitszeiten
+
+Anfang und Ende des Arbeitstages. Zusammen mit der Granularität
+entscheiden sie, was ein halber Tag ist — die Einheit, in der jedes
+Kontingent, jede Quote und jede Rechnungszeile zählt.
+
+<!-- anchor: user.workspace.availability.closure-days -->
+#### Schließtage
+
+Daten, an denen der Raum unabhängig vom Wochentag zu ist: Feiertage,
+eine Woche im August, ein Tag für die Klempnerin. Eine Buchung, die
+einen berührt, wird abgelehnt und sagt es.
+
+<!-- anchor: user.workspace.availability.policies -->
+#### Buchungsregeln
+
+Die Regeln, die der Server auf jedem Erstellungsweg durchsetzt — App,
+gescannter QR, Wandkiosk — damit eine einmal geschriebene Regel alle
+drei bindet.
+
+<!-- anchor: user.workspace.availability.allow-past -->
+#### Vergangene Buchungen erlauben
+
+Aus wird eine Buchung, die ganz in der Vergangenheit liegt, abgelehnt.
+An ist sie erlaubt. Eine rückwirkende Buchung **am selben Tag** bleibt
+in beiden Fällen zulässig: wer sich um neun hingesetzt hat, soll das um
+zehn noch sagen dürfen.
+
+<!-- anchor: user.workspace.availability.admin-checkout -->
+#### Administratorinnen dürfen auschecken
+
+Erlaubt einer Administratorin, die Anwesenheit einer anderen Person zu
+beenden. Nützlich, wenn ein Mitglied ohne Auschecken geht und der Platz
+sonst bis Tagesende belegt bliebe.
+
+<!-- anchor: user.workspace.availability.outside-hours -->
+#### Außerhalb der Öffnungszeiten
+
+Vier Antworten, jede mit eigenem Ablehnungssatz: **aus** (abgelehnt),
+**nur spontan** (ein spontanes Einchecken geht, im Voraus buchen
+nicht), **frei** oder **berechnet** (erlaubt und gezählt). Eine Buchung,
+die nur überlappt, gilt unter den strengen Modi als außerhalb; die
+Abrechnung zählt nur eine Buchung, die *ganz* draußen liegt.
+
+<!-- anchor: user.workspace.availability.limits -->
+#### Buchungsgrenzen
+
+Der Vorlaufhorizont (wie weit im Voraus gebucht werden kann), die
+minimale und maximale Dauer einer Buchung, und wie viele zeitlich
+überlappende Buchungen ein Mitglied halten darf. Jede Ablehnung nennt
+die Grenze und ihren Wert: die Meldung ist die Regel.
+
 ### Funktionen
 
 <p><img src="images/features-tree.jpg" width="240"></p>
@@ -434,6 +502,89 @@ Ein Mitglied antippen öffnet sein **Verwaltungsblatt** — jede Mitglieds-Aktio
 <p><img src="images/billing-packages.jpg" width="240"></p>
 
 *Tagespakete: Tage für einen Preis, je mit eigenem Aktivierungs-Schalter.*
+
+<!-- anchor: user.money.billing.fee-bands -->
+#### Preisstufen
+
+Die Preisleiter hinter den prozentualen Abonnements. Jede Stufe deckt
+einen Abschnitt der Skala ab und sagt, was ein Monat darin kostet. Der
+Tarif eines Mitglieds wählt eine Stufe; die Stufe entscheidet über
+Grundpreis und Überschreitungspreis, nie umgekehrt.
+
+<!-- anchor: user.money.billing.band-to -->
+#### Bis %
+
+Die Obergrenze der Stufe. Die nächste beginnt, wo diese endet: die
+Leiter hat weder Lücke noch Überlappung, und ein Prozentsatz fällt
+immer in genau eine Stufe.
+
+<!-- anchor: user.money.billing.band-fee -->
+#### Monatlicher Grundpreis
+
+Was ein Monat in dieser Stufe kostet, ob das Kontingent genutzt wird
+oder nicht. Er trägt seine eigene MwSt-Gruppe: der Satz folgt dem
+Katalog, statt hier eingetippt zu werden.
+
+<!-- anchor: user.money.billing.band-overage -->
+#### Überschreitung
+
+Der Preis eines halben Tages über dem Kontingent. Leer gelassen werden
+zusätzliche Halbtage abgelehnt statt berechnet; gesetzt werden sie zu
+diesem Preis auf derselben Rechnung abgerechnet.
+
+<!-- anchor: user.money.billing.levels -->
+#### Abo-Stufen
+
+Welche Prozentsätze ein Mitglied wählen darf — die Chips, die es beim
+Tarif sieht. Ergänze eigene Werte neben den üblichen 25 · 50 · 75 ·
+100.
+
+<!-- anchor: user.money.billing.level-value -->
+#### Wert der Stufe
+
+Ein Prozentsatz von 1 bis 100. Er ist ein Anteil der Arbeitshalbtage
+des Monats — deshalb folgt das Kontingent dem Kalender und nicht einer
+festen Tageszahl.
+
+<!-- anchor: user.money.billing.custom-level -->
+#### Ausgehandelten Wert erlauben
+
+Lässt eine Administratorin für ein Mitglied einen Prozentsatz setzen,
+der nicht in der Liste steht. Standardmäßig aus: ein Wert, den sonst
+niemand sieht, ist ein Wert, den sonst niemand prüfen kann.
+
+<!-- anchor: user.money.billing.packages -->
+#### Tagespakete
+
+Eine Anzahl Tage zu einem Preis, gekauft wenn die Tage gebraucht
+werden, statt monatlich abonniert. Jedes Paket hat seinen eigenen
+Schalter: ein altes kann aufhören verkauft zu werden, ohne aus den
+Rechnungen zu verschwinden, die es tragen.
+
+<!-- anchor: user.money.billing.package-new -->
+#### Neues Paket
+
+Name, Tage und Preis, dann hinzufügen. Ein Paket ist kaufbar, sobald es
+aktiv ist.
+
+<!-- anchor: user.money.billing.package-name -->
+#### Paketname
+
+Was ein Mitglied im Verkauf sieht und was die Rechnungszeile sagt.
+Benenne es um, und nur künftige Dokumente ändern sich: eine
+ausgestellte Rechnung behält den Namen, unter dem verkauft wurde.
+
+<!-- anchor: user.money.billing.package-days -->
+#### Tage des Pakets
+
+Wie viele Tage das Paket gewährt. Sie werden bei Nutzung verbraucht und
+verfallen nicht mit dem Monat.
+
+<!-- anchor: user.money.billing.package-price -->
+#### Preis des Pakets
+
+Der Preis des ganzen Pakets, mit eigener MwSt-Gruppe. Die
+Rechnungszeile zeigt den Preis und den Satz, der am Verkaufstag galt.
 
 ### Services und Zubehör
 

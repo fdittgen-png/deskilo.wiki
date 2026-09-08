@@ -387,6 +387,71 @@ Your role-bound invites (§2): member invite = the workspace ID (replace it with
 
   The two **auto-validation** switches — *admins delete without validation*, *owners delete without validation* — are not here: they live with the validation rules (§7), off by default, and reach reservation deletions only.
 
+<!-- anchor: user.workspace.availability.open-weekdays -->
+#### Open weekdays
+
+Which days of the week the space is open at all. A booking that touches
+a closed weekday is refused with that reason, and the plan draws the day
+as shut rather than empty.
+
+<!-- anchor: user.workspace.availability.granularity -->
+#### Granularity
+
+What a booking may be: a **half day**, a **full day**, or a **slot** on
+a grid of N minutes. A booking that does not sit on the grid is refused
+and told the step, so nobody has to guess it.
+
+<!-- anchor: user.workspace.availability.working-hours -->
+#### Working hours
+
+The start and end of the working day. With the granularity, they decide
+what a half-day is — which is the unit every allowance, every quota and
+every invoice line counts in.
+
+<!-- anchor: user.workspace.availability.closure-days -->
+#### Closure days
+
+Dates the space is shut regardless of the weekday: holidays, a week in
+August, a day for the plumber. A booking touching one is refused and
+says so.
+
+<!-- anchor: user.workspace.availability.policies -->
+#### Booking policies
+
+The rules the server enforces on every creation path — the app, a
+scanned QR, the wall kiosk — so a rule written once binds all three.
+
+<!-- anchor: user.workspace.availability.allow-past -->
+#### Allow past bookings
+
+Off, a booking lying entirely in the past is refused. On, it is allowed.
+A **same-day** retroactive booking is legal either way: someone who sat
+down at nine should be able to say so at ten.
+
+<!-- anchor: user.workspace.availability.admin-checkout -->
+#### Administrators may check out
+
+Lets an administrator end someone else's presence. Useful when a member
+leaves without checking out and the seat would otherwise stay occupied
+until the day ends.
+
+<!-- anchor: user.workspace.availability.outside-hours -->
+#### Outside the opening hours
+
+Four answers, each with its own refusal sentence: **off** (refused),
+**walk-up only** (a spontaneous check-in is possible, booking ahead is
+not), **free**, or **charged** (allowed and counted). A booking that
+merely spills over the edge is treated as outside under the strict
+modes; billing counts only a booking lying *entirely* outside.
+
+<!-- anchor: user.workspace.availability.limits -->
+#### Booking limits
+
+The advance horizon (how far ahead booking opens), the minimum and
+maximum duration of one booking, and how many bookings a member may hold
+that overlap in time. Each refusal names the limit and its value, so the
+message is the rule.
+
 ### Features
 
 <p><img src="images/features-tree.jpg" width="240"></p>
@@ -436,6 +501,89 @@ Tap a member to open their **management sheet** — every per-member action in o
 <p><img src="images/billing-packages.jpg" width="240"></p>
 
 *Day packages: a number of days for a price, each with its own enable toggle.*
+
+<!-- anchor: user.money.billing.fee-bands -->
+#### Fee bands
+
+The price ladder behind percentage subscriptions. Each band covers a
+stretch of the percentage scale and says what a month inside it costs.
+A member's tariff picks a band; the band decides the fee and the
+overage price, never the other way round.
+
+<!-- anchor: user.money.billing.band-to -->
+#### Up to %
+
+The top of the band. The next band starts where this one ends, so the
+ladder has no gaps and no overlaps — a percentage always lands in
+exactly one band.
+
+<!-- anchor: user.money.billing.band-fee -->
+#### Monthly fee
+
+What a month in this band costs, whether or not the allowance is used.
+It carries its own VAT group, so the rate follows the catalogue rather
+than being typed here.
+
+<!-- anchor: user.money.billing.band-overage -->
+#### Overage
+
+The price of one half-day past the allowance. Leave it empty and extra
+half-days are refused instead of charged; set it and they are billed at
+this price on the same invoice.
+
+<!-- anchor: user.money.billing.levels -->
+#### Subscription levels
+
+Which percentages a member may choose — the chips a member sees when
+picking a tariff. Add your own values beside the usual 25 · 50 · 75 ·
+100.
+
+<!-- anchor: user.money.billing.level-value -->
+#### Level value
+
+One percentage, 1 to 100. It is a share of the working half-days in a
+month, which is what makes the allowance follow the calendar instead of
+a fixed number of days.
+
+<!-- anchor: user.money.billing.custom-level -->
+#### Allow a negotiated value
+
+Lets an administrator set a percentage that is not on the list, for one
+member. Off by default: a value nobody else can see is a value nobody
+else can check.
+
+<!-- anchor: user.money.billing.packages -->
+#### Day packages
+
+A number of days sold for one price, bought when the days are needed
+rather than subscribed to monthly. Each package has its own enable
+toggle, so an old one can stop being sold without disappearing from the
+invoices that carry it.
+
+<!-- anchor: user.money.billing.package-new -->
+#### New package
+
+Name, days and price, then add. A package becomes buyable as soon as it
+is active.
+
+<!-- anchor: user.money.billing.package-name -->
+#### Package name
+
+What a member sees in the shop and what the invoice line says. Rename
+it and only future documents change: an issued invoice keeps the name
+it was sold under.
+
+<!-- anchor: user.money.billing.package-days -->
+#### Package days
+
+How many days the package grants. They are spent as they are used and
+they do not expire with the month.
+
+<!-- anchor: user.money.billing.package-price -->
+#### Package price
+
+The price of the whole package, with its own VAT group. The invoice
+line shows the price and the rate that applied on the day it was sold.
 
 ### Services and Accessories
 
