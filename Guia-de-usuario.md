@@ -239,6 +239,15 @@ La misma acción *escribir al titular* está en la pestaña **Plano** cuando toc
 
 **Aprobaciones.** Donde el propietario puso una regla de validación sobre las **reservas de espacios enteros** (§7), la reserva bloquea el espacio inmediatamente y espera el quórum — un rechazo la cancela; sin regla, sin paso de aprobación. Las solicitudes de eliminación siguen el mismo marco. **Nadie valida su propio evento** — con una excepción que el propietario activa deliberadamente: en las reglas de validación (§7), dos interruptores independientes permiten a los **admins** y/o a los **propietarios** resolver al instante *sus propias* solicitudes de **eliminación de reserva**, sin esperar a un validador. Ambos están **desactivados por defecto**, alcanzan únicamente a las eliminaciones de reservas, y una eliminación resuelta automáticamente queda marcada como tal en el hilo de eventos — siempre distinguible de una revisada por otra persona.
 
+<!-- anchor: user.reservations.booking-sheet -->
+#### La hoja de reserva
+
+Lo que se abre al tocar una plaza libre: la ventana, si se registra
+ahora, y para un administrador, para quién es. La hoja solo propone —
+cada regla la comprueba el servidor al confirmar, de modo que una plaza
+ocupada un segundo antes se rechaza aquí en vez de reservarse dos
+veces.
+
 ## 5. Calendario (pestaña Calendario)
 
 El mes de un vistazo, con dos alcances y dos formas:
@@ -302,6 +311,68 @@ El propietario afina esto por **dominio** en **Ajustes → Reglas de validación
 
 *La cara Eventos de Mensajes: chips por tipo, No leídos / Leídos, y Agrupar por Tipo · Fecha · Miembro.*
 
+<!-- anchor: user.validation.overview -->
+### Reglas de validación, dominio por dominio
+
+Cada tipo de acto — una adhesión, una reserva eliminada, una factura
+dada de baja, medias jornadas extra concedidas — tiene su regla que dice
+si un humano debe decidir antes de que surta efecto, y quién. Una
+decisión es siempre un evento: quién decidió, cuándo y sobre qué. Nada
+se valida en silencio.
+
+<!-- anchor: user.validation.required-count -->
+### Validaciones requeridas
+
+Cuántas personas deben confirmar antes de que el acto pase. Una es el
+caso corriente; dos, para el dinero. Ponerla por encima del número de
+personas que *pueden* validar se rechaza: una regla que nadie puede
+satisfacer bloquea el acto para siempre.
+
+<!-- anchor: user.validation.who-may -->
+### Quién puede validar
+
+O bien **cualquier administrador**, o bien una lista nombrada que usted
+elige. Una lista nombrada sobrevive a que alguien se vuelva
+administrador más tarde — ser administrador no le añade en silencio a
+una lista que alguien eligió a propósito.
+
+<!-- anchor: user.validation.owner-required -->
+### Se requiere un propietario
+
+Al menos una de las confirmaciones debe venir de un propietario, diga lo
+que diga el número. Para donde el visto bueno de un administrador solo
+no deba bastar.
+
+<!-- anchor: user.validation.owner-self -->
+### Un propietario puede confirmar su propia solicitud
+
+Desactivado, la solicitud de un propietario espera igualmente a otra
+persona. Activado, es suya. Este interruptor decide si un espacio de una
+sola persona funciona.
+
+<!-- anchor: user.validation.sequential -->
+### Una tras otra
+
+Las confirmaciones se recogen en el orden de la lista y no en cualquier
+orden. Más lento, y la forma correcta cuando el segundo lector debe ver
+la decisión del primero.
+
+<!-- anchor: user.validation.auto-validate-owner -->
+### Validar de oficio la solicitud de un propietario
+
+La solicitud se registra **ya resuelta** en vez de levantarse y luego
+confirmarse — así nadie recibe aviso de una cuestión cerrada. El evento
+sigue existiendo, marcado como decidido por el sistema, de modo que el
+rastro de auditoría queda entero.
+
+<!-- anchor: user.validation.auto-validate-admin -->
+### Validar de oficio la solicitud de un administrador
+
+Lo mismo para los administradores, y deliberadamente **independiente**
+del interruptor de propietario: todo propietario lleva también el rol de
+administrador, así que un único interruptor no habría podido expresar
+«propietarios sí, administradores no».
+
 ## 8. Para propietarios: editor y ajustes
 
 Toda la administración vive en **Ajustes → Administración** — *Espacio de coworking* (los ajustes del espacio), *Miembros y planes*, *Disponibilidad*, *Gestión de roles*, *Facturación e informes* (el hub de facturación con el editor de informes y las reglas de recordatorio en su cabecera), *Instrucciones de pago*, *Pagos en línea*, *Credenciales RFID / NFC*, *Servicios*, *Accesorios*, *Facturación*, *Funciones*, *Reglas de validación* e *ID del espacio y QR*, en el orden en que la pantalla los lista (algunas ligadas a su función: *Accesorios*, *Pagos en línea*, *Credenciales RFID / NFC*…). Una regla que conviene conocer: **la entrada de ajustes de una función solo aparece mientras esa función está activada** — desactiva *Pagos en línea* en **Funciones** y su pantalla de configuración desaparece con ella (y vuelve al reactivarla). La entrada **Funciones** siempre está presente, así que siempre puedes volver a activar un módulo.
@@ -338,6 +409,15 @@ Tus invitaciones ligadas a rol (§2): invitación de miembro = el propio ID del 
 <p><img src="images/workspace-id-qr.jpg" width="240"></p>
 
 *ID del espacio y QR: la invitación de miembro (QR + ID — copiar, cambiar, compartir como PNG, invitar a alguien) y la pestaña de invitación admin.*
+
+<!-- anchor: user.workspace.code -->
+#### El identificador del espacio
+
+De cuatro a veinte letras o dígitos, único en todo DesKilo. Es a la vez
+el nombre legible del espacio y la **invitación de entrada**: quien lo
+tenga puede pedir unirse, y cada adhesión sigue esperando la
+confirmación de un administrador. Cambiarlo detiene el anterior al
+instante — vuelva a imprimir el QR.
 
 ### Disponibilidad
 
@@ -470,6 +550,17 @@ La lista es **jerárquica**: una función que necesita otra aparece indentada ba
 
 </details>
 
+<!-- anchor: user.features.switch -->
+#### Un interruptor de funcionalidad
+
+Cada funcionalidad es un interruptor. Actívelo y aparecen **todas** sus
+superficies — la casilla, la pestaña, el botón, el enlace profundo;
+desactívelo y no queda ninguna, ni siquiera una URL guardada. Lo que un
+interruptor nunca deshace es la aritmética ya aplicada: una factura
+emitida con la funcionalidad activa conserva lo que dice. Algunos
+interruptores necesitan otro antes, y el que espera a su padre lo dice
+en vez de fallar en silencio.
+
 ### Miembros y planes
 
 Toca un miembro para abrir su **ficha de gestión** — cada acción por miembro en un solo lugar: **Enviar el acuerdo financiero** (§11d), **Mensajes**, **Añadir un servicio** (servicio, cantidad, mes de facturación → *enviar a confirmación*), **Suscripción** (su porcentaje), **Cuando se acaban los días** (la política de exceso, §9), **Límite de reservas** (cuántas reservas **abiertas** puede mantener el miembro en total, caigan cuando caigan), **Reservas simultáneas** (cuántas reservas pueden **solaparse en el tiempo** — el cupo personal que prevalece sobre el número del espacio, §4b; son dos topes distintos, así que lee las etiquetas), **Puede reservar una mesa, oficina o planta entera**, **Credenciales** (§10), **Nombrar admin** (validado, §7), **Copropiedad**, **Convertir en quiosco** — o **Revertir quiosco a miembro** en una cuenta de dispositivo —, **Aprobar membresía** o **Rechazar membresía** cuando está pendiente, y **Pausar la membresía**. Cada fila muestra el **correo** del miembro bajo el nombre.
@@ -489,6 +580,66 @@ Toca un miembro para abrir su **ficha de gestión** — cada acción por miembro
 <p><img src="images/member-subscription.jpg" width="240"> <img src="images/member-reservation-limit.jpg" width="240"></p>
 
 *El diálogo de suscripción (el porcentaje del miembro) y el diálogo de límite de reservas (el tope de reservas abiertas).*
+
+<!-- anchor: user.members.subscription -->
+#### La suscripción de un miembro
+
+El porcentaje de las medias jornadas laborables del mes al que el miembro
+tiene derecho. Elige el tramo de tarifa, y el tramo decide lo que cuesta
+el mes. Un valor negociado fuera de la lista solo es posible donde el
+espacio lo permite.
+
+<!-- anchor: user.members.overage-policy -->
+#### Cuando se acaban los días
+
+Qué pasa más allá de la asignación, para este miembro: rechazar más
+reservas, cobrarlas al precio de exceso, o dejarle comprar un paquete de
+días. Hasta que fije algo aquí, se aplica el valor por defecto del
+espacio.
+
+<!-- anchor: user.members.reservation-limit -->
+#### Límite de reservas
+
+Cuántas reservas **abiertas** puede tener este miembro en total. Acota el
+tamaño del pendiente, y es cosa distinta del límite de simultaneidad de
+abajo.
+
+<!-- anchor: user.members.simultaneous -->
+#### Reservas simultáneas
+
+Cuántas reservas puede tener este miembro que **se solapen en el
+tiempo**. Una por defecto, y es lo que impide que alguien tenga dos
+plazas para la misma tarde. La suya propia nunca puede fijarla.
+
+<!-- anchor: user.members.vat-treatment -->
+#### Tratamiento de IVA
+
+Qué hace la contraparte con el impuesto: nacional, empresa
+intracomunitaria que se autorrepercute, consumidor intracomunitario, o
+exportación. Se deduce del país y del número de IVA del miembro, y queda
+congelado en cada documento al emitirlo.
+
+<!-- anchor: user.members.negotiation -->
+#### Negociación de precio
+
+Un precio acordado con este miembro y distinto del catálogo. Se registra
+como negociación en vez de escribirse sobre la tarifa: el documento dice
+lo acordado y el catálogo sigue siendo cierto.
+
+<!-- anchor: user.members.co-ownership -->
+#### Copropiedad
+
+Eleva a un miembro a copropietario. Un copropietario tiene los permisos
+de un propietario y cuenta como tal allí donde una regla pide uno —
+incluida la regla de que el último propietario activo no puede
+retirarse.
+
+<!-- anchor: user.members.actions -->
+#### Las acciones sobre un miembro
+
+Todo lo que un administrador puede hacer por un miembro — suscripción,
+exceso, acuerdo, pausa, límites, credenciales, rol — reunido en una sola
+hoja, para que nada haya que buscarlo en otra pantalla.
 
 ### Facturación
 
@@ -587,6 +738,13 @@ con el mes.
 El precio del paquete entero, con su propio grupo de IVA. La línea de
 factura muestra el precio y el tipo que se aplicaba el día de la venta.
 
+<!-- anchor: user.money.billing.schedule -->
+#### Calendario de facturación
+
+Cuándo se factura el mes. La línea de suscripción se emite **antes** del
+mes que cubre y las líneas de consumo la siguen: por eso una factura
+puede nombrar un mes que aún no ha ocurrido.
+
 ### Servicios y Accesorios
 
 Los catálogos detrás del §9 — extras definidos por el propietario (taquillas, impresión…, cada uno con un precio y un tipo de IVA opcional) y equipamiento por puesto con suplementos opcionales por media jornada. Ambos son listas simples con un botón **+**.
@@ -600,6 +758,34 @@ Los catálogos detrás del §9 — extras definidos por el propietario (taquilla
 *El catálogo de accesorios y el editor de un accesorio — el suplemento se factura por media jornada reservada.*
 
 **Stock (#731).** Un servicio nacido de un suministro muestra *N en stock* / *Agotado*; un consumo mayor que el estante se rechaza.
+
+<!-- anchor: user.money.services.overview -->
+#### Un servicio
+
+Todo lo que se vende y no es una plaza: una hora de sala de reuniones,
+un paquete de impresión, una taquilla, una suscripción de café. Un
+servicio puede ponerlo en factura un administrador o adjuntarse a un
+paquete.
+
+<!-- anchor: user.money.services.name -->
+#### Nombre del servicio
+
+Lo que dice la línea de factura. Cambiarlo solo afecta a los documentos
+futuros: una factura emitida conserva el nombre con el que se vendió.
+
+<!-- anchor: user.money.services.price -->
+#### Precio del servicio
+
+El precio de una unidad, con su propio grupo de IVA — el tipo sigue al
+catálogo en vez de escribirse aquí, de modo que un cambio de tipo nunca
+vuelve sobre un documento ya emitido.
+
+<!-- anchor: user.money.services.active -->
+#### Activo
+
+Si el servicio todavía puede venderse. Desactivarlo detiene las ventas
+nuevas y deja intactas todas las facturas que lo llevan: es lo que se
+quiere para algo descatalogado, no para algo equivocado.
 
 ### Ajustes del espacio (Espacio de coworking)
 
@@ -638,6 +824,103 @@ La pantalla propia del espacio, de arriba abajo:
 
 </details>
 
+<!-- anchor: user.workspace.settings.country -->
+#### País
+
+Donde está establecida la organización. Decide la moneda por defecto, el
+catálogo de tipos de IVA que se le ofrece, y la fórmula legal que imprime
+un vendedor exento o no sujeto cuando usted no escribe ninguna.
+
+<!-- anchor: user.workspace.settings.currency-timezone -->
+#### Moneda y zona horaria
+
+La moneda en que se expresan todos los precios y documentos, y la zona en
+que corre el reloj del espacio. **La zona no es cosmética**: una jornada
+laboral, un límite de media jornada y un día de cierre se cuentan en
+ella, de modo que un miembro en el extranjero ve el día del espacio y no
+el suyo.
+
+<!-- anchor: user.workspace.settings.language -->
+#### Idioma del espacio
+
+El idioma que habla el espacio por defecto. Las invitaciones se escriben
+en él, y un documento vuelve a él cuando quien lo lee no tiene idioma
+propio.
+
+<!-- anchor: user.workspace.settings.address -->
+#### Dirección del membrete
+
+La dirección en texto libre que imprime un documento en papel. Es
+distinta de la **dirección estructurada** de la identidad legal, que es
+lo que lleva la factura electrónica — una máquina no sabe partir una
+línea de forma fiable, y quien lee una carta prefiere la línea.
+
+<!-- anchor: user.workspace.settings.whatsapp-group -->
+#### Grupo de WhatsApp
+
+El grupo donde puede publicarse un aviso. Opcional, y sin efecto en lo
+demás: sin él, un mensaje se queda en la bandeja de la app.
+
+<!-- anchor: user.workspace.settings.invitation-message -->
+#### Mensaje de invitación
+
+El texto que lleva una invitación, por idioma. Escríbalo una vez y todas
+las invitaciones en ese idioma lo usan; el código y el enlace los añade
+la app, así que nunca pegue uno en el texto.
+
+<!-- anchor: user.workspace.settings.desk-transparency -->
+#### Transparencia de las mesas
+
+Cuánto se transparenta la imagen de fondo bajo una mesa del plano. Súbala
+cuando el plano está trazado sobre una fotografía y el mobiliario
+importa; bájela cuando importan más las plazas que la sala.
+
+<!-- anchor: user.workspace.export.space-xml -->
+#### Exportar el espacio (XML)
+
+El espacio entero en un archivo: el plano y — con *Configuración en el
+archivo del espacio* activado — tarifas, tipos de IVA, la identidad legal
+y todas las menciones de factura, reglas de reserva y validación, roles,
+reglas de recordatorio, diseños de documentos, sedes, días de cierre y
+enlaces de documentos. **Nunca en el archivo:** el código de invitación,
+las credenciales de factura electrónica y de pago, los miembros, las
+reservas, las facturas y los pagos.
+
+<!-- anchor: user.workspace.export.space-import -->
+#### Importar el espacio (XML)
+
+Aplica ese archivo aquí. La sección de configuración se aplica incluso a
+un espacio que ya tiene reservas; solo el plano en sí se rechaza cuando
+existen reservas, y la importación lo dice en vez de fallar en silencio.
+
+<!-- anchor: user.workspace.export.config-pdf -->
+#### Exportar la configuración (PDF)
+
+Todos los parámetros del espacio como un documento legible, firmable, que
+entregar a un contable. Es una instantánea, no una copia de seguridad —
+el XML es el archivo que se vuelve a importar.
+
+<!-- anchor: user.workspace.export.workspace-report -->
+#### Informe del espacio
+
+El espacio mismo como documento: sedes, plantas, plazas, tarifas y las
+reglas vigentes. Útil como anexo a un arrendamiento o a un expediente de
+seguro.
+
+<!-- anchor: user.workspace.export.space-qr -->
+#### Códigos QR de las plazas (PDF)
+
+Una hoja imprimible de códigos QR, uno por plaza. Péguelos en las mesas y
+un miembro puede reservar o registrarse escaneando la plaza ante la que
+está.
+
+<!-- anchor: user.workspace.export.excel -->
+#### Exportar los datos (Excel)
+
+Los datos de explotación — miembros, reservas, consumo, facturas, pagos —
+como hoja de cálculo, para el análisis que la app no hace. Es una
+exportación, no una transferencia: nada la vuelve a leer.
+
 ### Códigos QR de espacios y reservas de espacios enteros
 
 Cuatro pasos convierten «escanear el código de la mesa» en el flujo de reserva diario (§4a):
@@ -671,6 +954,15 @@ Una matriz central decide **qué rol tiene qué permiso** — gestionar roles, g
 <p><img src="images/roles-matrix.jpg" width="240"></p>
 
 *Gestión de roles: la tarjeta del propietario bloqueada, la del copropietario con todo concedido por defecto — las tarjetas de admin y miembro siguen con los mismos once permisos.*
+
+<!-- anchor: user.roles.matrix -->
+#### La matriz de roles
+
+Los roles a un lado, los permisos al otro. Cada casilla es un
+interruptor, salvo las que un propietario tiene siempre. Un permiso se
+pide al servidor por una sola función: quitar una casilla lo quita en
+todas partes a la vez — la pantalla oculta el botón, y la llamada de
+detrás lo rechaza igualmente.
 
 ### Configurar los pagos en línea
 
@@ -730,6 +1022,30 @@ Mantén **los entornos de prueba y de producción estrictamente separados**: cad
 | **Adyen** | Empresas y omnicanal, una API para casi cualquier método | No integrado — sería un nuevo proveedor en DesKilo (las contribuciones son bienvenidas). |
 | **Braintree** | UI drop-in para móvil y web (propiedad de PayPal) | No integrado — la integración directa de DesKilo con PayPal ya cubre ese terreno. |
 
+<!-- anchor: user.money.payments.provider -->
+#### El proveedor de pago
+
+Qué servicio cobra — PayPal, Stripe, Mollie o Wero a través de Mollie.
+Una sonda informa de qué proveedores están listos y qué campos faltan
+todavía: se entera aquí en lugar de por un pago fallido.
+
+<!-- anchor: user.money.payments.credentials -->
+#### Credenciales del proveedor
+
+Las claves que le entregó el proveedor. Son de **solo escritura**: puede
+sustituir un campo o borrar un proveedor, pero los valores no vuelven a
+mostrarse, ni a usted ni a ningún cliente — la pantalla solo relee los
+nombres de las claves. Deje un campo vacío para conservar lo guardado.
+Viven en el espacio y nunca entran en un archivo de espacio ni en un
+despliegue.
+
+<!-- anchor: user.money.payments.methods -->
+#### Formas de pago
+
+Qué formas de pagar acepta el espacio y cómo se llama cada una en un
+documento — transferencia, tarjeta, efectivo, cheque. La etiqueta es lo
+que imprimen una factura y un recibo.
+
 ### Configurar las credenciales RFID / NFC
 
 Las tarjetas físicas permiten registrarse con un toque — sin teléfono.
@@ -783,6 +1099,14 @@ Tu cuenta responde *qué debo, qué me deben* — y *cuánto puedo reservar aún
 - **Documentos** — **Facturas** (las tuyas siempre están legibles aquí: posiciones, saldo, estado — y para quien emite, el hub de facturación, §11), **Mis condiciones** (que produce el documento titulado *Acuerdo financiero*) y el **informe mensual de pagos**, en autoservicio (§11).
 
 Finanzas tiene **cuatro vistas** arriba — **Extracto · Pagos · Facturas · Documentos** (§9c–9f) — que comparten el selector **‹ mes ›** y el botón **PDF**; el escudo, la campana y la rueda están en la barra de la app como en todas partes.
+
+<!-- anchor: user.badges.nfc -->
+#### Registro con credencial NFC
+
+Activa acercar una tarjeta en vez de escanear un QR. El UID de la
+tarjeta se guarda como **hash**, nunca tal cual: una credencial puede
+revocarse pero jamás volver a leerse desde DesKilo. Solo Android; en
+otros sistemas la credencial QR hace lo mismo.
 
 ### 9a. Una vez facturado el mes, decide la factura
 
@@ -851,6 +1175,61 @@ Cada informe de la app — la factura mensual, las facturas, los proformas, las 
 - Confirmada **a un importe distinto**, una breve **explicación es obligatoria**; el gasto pasa entonces la validación normal de gastos. Confirmado → añadido; **rechazado → vuelve a ti**, y puedes cambiar el importe y/o la descripción y reenviarlo.
 
 La lista de tus programaciones (estado, regla, próximo vencimiento) y el formulario *Programar un gasto recurrente* viven tras **Finanzas → Pagos → Gastos programados**; terminar una es un toque. Función *Gastos programados* (bajo la pestaña Finanzas).
+
+<!-- anchor: user.money.expenses.schedule -->
+#### Un gasto programado
+
+Un coste que vuelve — la conexión a internet, la limpieza, el alquiler.
+Lo describe una vez y la app levanta cada vencimiento en su día, sin que
+nadie tenga que recordarlo. Cada vencimiento sigue pasando por la
+validación que pide el dominio de gastos: programar crea la solicitud,
+no la aprueba.
+
+<!-- anchor: user.money.expenses.what -->
+#### Qué
+
+El nombre que lleva cada vencimiento. Es lo que dicen la línea de cuenta
+y la solicitud de validación: escríbalo como querría leerlo seis meses
+después.
+
+<!-- anchor: user.money.expenses.amount -->
+#### Importe
+
+Lo que cuesta un vencimiento. Cambiarlo solo afecta a los vencimientos
+aún no levantados; los que ya están en la cuenta conservan el importe
+con el que se levantaron.
+
+<!-- anchor: user.money.expenses.description -->
+#### Descripción
+
+El texto más largo, para quien valida. Opcional, y el lugar para un
+número de contrato o una referencia de proveedor.
+
+<!-- anchor: user.money.expenses.starts-on -->
+#### Primer vencimiento
+
+La fecha en que vence el primero. Todos los siguientes se cuentan desde
+ahí: moverlo mueve toda la serie.
+
+<!-- anchor: user.money.expenses.every -->
+#### Cada
+
+El intervalo entre dos vencimientos — cada mes, cada trimestre, cada
+año. Con el primer vencimiento decide todas las fechas que la serie
+tendrá jamás.
+
+<!-- anchor: user.money.expenses.times -->
+#### Número de veces
+
+Cuántos vencimientos levantar. Déjelo vacío para una serie que no se
+detiene, y use *Hasta* cuando el final sea una fecha y no un número.
+
+<!-- anchor: user.money.expenses.ends-on -->
+#### Hasta
+
+La fecha después de la cual no se levanta nada más. Opcional: sin ella
+la serie corre hasta que usted la pare, lo que va bien para un alquiler
+y mal para un pago en doce plazos.
 
 ### 9i. El informe de consumo
 
@@ -1076,6 +1455,60 @@ La acción **Factura electrónica (XML)** abre una hoja que responde a esto para
 
 DesKilo sigue sin transmitir nada por cuenta propia: produce el documento y lo entrega a la plataforma que elegiste. Los calendarios de obligatoriedad siguen moviéndose: consulta a tu propia administración tributaria antes del plazo que te afecte.
 
+<!-- anchor: user.money.einvoice.overview -->
+#### La plataforma de factura electrónica
+
+Adónde se transmite una factura estructurada, y con qué credenciales. Un
+documento puede ir a **dos destinos a la vez**: la plataforma que exige
+su país y el servicio propio del cliente. Cualquiera puede quedar
+vacío. Las credenciales viven en el espacio y nunca entran en un archivo
+de espacio ni en un despliegue: una exportación que envíe a un colega
+lleva la configuración, no las claves.
+
+<!-- anchor: user.money.einvoice.endpoint -->
+#### URL de envío
+
+La dirección a la que se envía la factura. Cópiela de la documentación
+de la plataforma — una barra final o un segmento de versión que falta es
+el motivo habitual de una transmisión que falla sin nada útil que leer.
+
+<!-- anchor: user.money.einvoice.token -->
+#### Token o credencial
+
+El secreto que le identifica ante la plataforma. Una vez guardado no se
+muestra nunca más, ni siquiera a usted: la pantalla dice *definido* y
+nada más. Vuelva a escribirlo para sustituirlo, déjelo vacío para
+conservarlo.
+
+<!-- anchor: user.money.einvoice.auth-header -->
+#### Cabecera de autenticación
+
+La cabecera HTTP en la que viaja el token — `Authorization` en la
+mayoría de plataformas, un nombre propio del proveedor en algunas. Si la
+documentación muestra `Bearer <token>`, ponga aquí el nombre de la
+cabecera y el token desnudo arriba.
+
+<!-- anchor: user.money.einvoice.file-field -->
+#### Nombre del campo de archivo
+
+El nombre del campo de formulario multipart bajo el que se sube el
+documento. Las plataformas difieren (`file`, `invoice`, `document`), y
+equivocarse produce un rechazo que no nombra ningún campo.
+
+<!-- anchor: user.money.einvoice.uat -->
+#### URL y token de UAT
+
+El entorno de aceptación de la plataforma, donde una transmisión real
+puede ensayarse contra una validación real sin emitir nada. Rellénelos
+antes del primer envío real, no después.
+
+<!-- anchor: user.money.einvoice.dev -->
+#### URL y token de desarrollo
+
+El punto de acceso que usa un **espacio de desarrollo**. No puede
+alcanzar una plataforma gubernamental, y eso es lo que hace imposible
+confundir una factura de prueba con una real.
+
 ### 11c. El editor de informes — cada documento, cuatro modelos, cinco idiomas
 
 La **Plantilla del PDF de factura** (icono de lápiz en la cabecera de Facturas, o *Ajustes del espacio*) es una herramienta de informes por bandas para cada documento que imprime la app. Tres **bandas** de informe se renderizan en el PDF — cabecera, cuerpo (las líneas de la factura), pie — mientras que el XML de la factura electrónica nunca se toca.
@@ -1099,6 +1532,22 @@ Variables de plantilla (familia de facturas): `{{ number }}`, `{{ member }}`, `{
 
 *El modo Visual — Diseño edita las bandas etiquetadas sobre la verdadera página A4; Vista previa fusiona tus bandas sin guardar con datos reales a través del motor real.*
 
+<!-- anchor: user.money.reports.invoice-template -->
+#### La plantilla PDF de factura
+
+Con qué diseño se imprime una factura, y los textos que ese diseño
+lleva. Un diseño existe por tipo de documento y por idioma; quien no
+tiene idioma propio recibe el del espacio.
+
+<!-- anchor: user.money.reports.editor -->
+#### El editor de informes
+
+Donde se escribe el diseño de un documento. Dos entradas: las **bandas**
+— cabecera, cuerpo, continuación, pie, un signo por línea — y un
+**diseño posicionado** en XML para un documento que deba satisfacer un
+sobre con ventana o un formulario oficial. Un diseño gana a las bandas
+para el tipo en el que está puesto.
+
 ### 11d. La suite de informes y la biblioteca de documentos
 
 - **Acuerdo financiero** — cada precio vigente que se aplica a un miembro: suscripción, media jornada extra, servicios, paquetes, suplementos de accesorios y los precios de los espacios enteros, **mesas incluidas**. Propietarios y admins lo envían desde la ficha de acciones de un miembro; cada miembro puede ver/descargar/compartir el suyo en *Finanzas → Documentos*.
@@ -1110,9 +1559,57 @@ Variables de plantilla (familia de facturas): `{{ number }}`, `{{ member }}`, `{
 
 *La biblioteca de documentos, y añadir un documento: título, enlace, almacenamiento, categoría, visible por.*
 
+<!-- anchor: user.documents.title -->
+#### Título del documento
+
+Lo que muestra la biblioteca y por lo que busca un miembro. Es la única
+parte de una entrada que alguien lee: escríbala para él.
+
+<!-- anchor: user.documents.url -->
+#### Enlace
+
+La dirección `https://…` donde vive el documento. DesKilo guarda el
+enlace, no el archivo, por eso el documento conserva las reglas de acceso
+que impone su propio servicio.
+
+<!-- anchor: user.documents.provider -->
+#### Almacenado en
+
+Qué servicio lo tiene — un disco, un wiki, un servidor de archivos. Es
+una etiqueta para quien lee, no una conexión: no se descarga nada en su
+nombre.
+
+<!-- anchor: user.documents.category -->
+#### Categoría
+
+Cómo agrupa la biblioteca la entrada. Las categorías son suyas de
+inventar; la lista ofrece las que el espacio ya usa.
+
+<!-- anchor: user.documents.role -->
+#### Visible para
+
+Qué roles pueden ver la entrada. Lo aplica el servidor, no solo se
+oculta en la lista: un miembro sin el rol no recibe la fila.
+
 ### 11e. Recordatorios de pago automáticos
 
 Con **Recordatorios de pago automáticos** activado (Funciones, hijo de *Recordatorios de pago*) y el interruptor **Recordatorios automáticos** en las reglas de recordatorio (Facturas → Reglas de recordatorio), los niveles se aplican solos: cada mañana — y siempre que un propietario o admin abre Finanzas — una factura **abierta** cuyo plazo ha vencido (los *días hasta el primer recordatorio* desde su emisión, luego los *días entre recordatorios* tras el anterior) recibe su siguiente nivel. El miembro ve un aviso **Recordatorio de pago** en Eventos («Recordatorio 2: factura X — importe pendiente») y recibe una notificación; su vista Facturas lee *vencida hace N días*. Los niveles nunca superan el número configurado; una factura conciliada nunca se recuerda; con el interruptor apagado, recordar sigue siendo manual, una factura cada vez como antes.
+
+<!-- anchor: user.money.reminders.rules -->
+#### Reglas de recordatorio
+
+Cuántos recordatorios recibe una factura impagada, a qué plazo tras el
+vencimiento sale cada uno, y qué dice cada uno. Una vez al día las
+facturas abiertas vencidas pasan a su siguiente nivel; un nivel ya
+alcanzado no se reenvía nunca.
+
+<!-- anchor: user.money.reminders.automatic -->
+#### Recordatorios automáticos
+
+Desactivado, los recordatorios se envían a mano. Activado, una vez al día
+cada factura abierta vencida pasa a su siguiente nivel y envía lo que ese
+nivel dice. Un nivel ya alcanzado no se envía dos veces, así que
+activarlo no inunda a nadie con el atraso.
 
 ### 11f. Reagrupar facturas (liquidación)
 
@@ -1236,6 +1733,185 @@ La prueba dice qué parte está mal en lugar de limitarse a fallar: *no se pudo 
 **Los miembros no escriben nada de esto.** En cuanto el dispositivo del propietario está en el servidor de la comunidad, el **botón QR** de esa pantalla muestra un código; cada miembro lo escanea en su propio Ajustes → Servidor y aterriza en la misma instancia.
 
 Cambiar de servidor cierra tu sesión y surte efecto la próxima vez que abras la app — la sesión pertenecía al otro servidor. **Usar el servidor de la app** vuelve al predeterminado en cualquier momento.
+
+<!-- anchor: user.profile.settings.whatsapp -->
+### Su número de WhatsApp
+
+Visible para los miembros de sus espacios en el directorio, para que
+puedan localizarle sin salir de la app. Opcional, y borrarlo lo retira de
+todas partes a la vez.
+
+<!-- anchor: user.profile.settings.status -->
+### Su línea de estado
+
+Una línea corta junto a su nombre en el directorio — *En una llamada ·
+vuelvo a las 14:00*. Usted la pone y usted la borra; nadie más puede
+cambiarla.
+
+<!-- anchor: user.profile.settings.default-period -->
+### Periodo de reserva por defecto
+
+Qué mitad del día supone una reserva cuando usted no lo dice. Solo
+preselecciona: cada pantalla de reserva le deja elegir, y la granularidad
+del espacio decide qué son las mitades.
+
+<!-- anchor: user.profile.settings.personal-info -->
+### Información personal
+
+Nombre, apellidos, empresa, la dirección estructurada, teléfono y correo.
+Es lo que imprime un documento que le nombra como cliente: una factura
+con un simple nombre de pantalla significa que esta pantalla está vacía.
+
+<!-- anchor: user.profile.settings.address -->
+### Su dirección
+
+La dirección en texto libre impresa en sus facturas. Donde existe
+*Información personal*, la sustituye; el campo permanece para los
+espacios que no han cambiado.
+
+<!-- anchor: user.profile.settings.vat-id -->
+### Su número de IVA
+
+Rellénelo solo si se le factura como empresa. Es lo que decide si una
+factura transfronteriza se emite **sin impuesto** por inversión del
+sujeto pasivo — y la comprobación de factura electrónica se niega a
+enviar tal documento mientras falte.
+
+<!-- anchor: user.profile.settings.payment-terms -->
+### Sus condiciones de pago
+
+Las condiciones propias suyas, cuando un administrador ha negociado
+alguna. Vacío, se aplican las del espacio.
+
+<!-- anchor: user.profile.settings.restore-hints -->
+### Restaurar los consejos
+
+Devuelve todos los consejos de ayuda que haya ocultado. No se
+restablece nada más.
+
+<!-- anchor: user.profile.settings.badge -->
+### Su credencial
+
+La credencial QR o NFC que le identifica en la puerta y en el quiosco. La
+app guarda solo un hash: una credencial puede revocarse pero nunca
+leerse, por eso reemplazar una perdida significa emitir una nueva, no
+recuperar la antigua.
+
+<!-- anchor: user.profile.settings.badge-pin -->
+### El PIN de su credencial
+
+Un código corto que se pide junto a la credencial donde un espacio quiere
+dos factores. Protege las acciones que permite la credencial, no la
+credencial en sí.
+
+<!-- anchor: user.profile.settings.language -->
+### Idioma de la app
+
+El idioma de la app en **este dispositivo**, independiente del idioma del
+espacio y del de sus documentos. Déjelo en el ajuste del sistema y sigue
+al teléfono.
+
+<!-- anchor: user.profile.settings.theme -->
+### Tema
+
+Claro, oscuro o la mezcla de la marca — también por dispositivo. El
+ajuste del sistema sigue al interruptor claro/oscuro del teléfono.
+
+<!-- anchor: user.profile.settings.navigation -->
+### Estilo de navegación
+
+Si la app navega con una barra inferior o un raíl lateral. En pantalla
+ancha el raíl da más sitio al plano; en el teléfono la barra queda más a
+mano.
+
+<!-- anchor: user.profile.settings.demo-mode -->
+### Modo demostración
+
+Sustituye en pantalla los nombres y los importes por otros verosímiles,
+para enseñar un espacio a una visita sin enseñar los asuntos de nadie.
+Solo cambia lo que se ve: nada se toca en los datos, y nada de lo que
+haga se comporta distinto.
+
+<!-- anchor: user.profile.settings.front-camera -->
+### Cámara frontal para escanear
+
+Usa el objetivo delantero en vez del trasero. Para una tableta de pared
+cuya cámara trasera mira al muro.
+
+<!-- anchor: user.profile.profiles -->
+### Perfiles
+
+Una cuenta, varios espacios. El selector muestra cada espacio al que
+pertenece, una pareja desarrollo/producción como una sola tarjeta con dos
+chips, y cambiar se convierte en su valor por defecto — un reinicio abre
+donde lo dejó.
+
+<!-- anchor: user.profile.settings.regional-formats -->
+### Números y fechas
+
+Con qué convenciones se escriben números y fechas en **este
+dispositivo**. Separado del idioma de la app a propósito: alguien puede
+querer una app en inglés que escriba fechas españolas.
+
+<!-- anchor: user.profile.settings.clock -->
+### Reloj
+
+Doce o veinticuatro horas. Cambia cómo se escriben las horas, nunca lo
+que significan.
+
+<!-- anchor: user.profile.settings.device-zone -->
+### Mostrar las horas en mi zona
+
+Desactivado, las horas son las del espacio — lo que una reserva es en
+realidad. Activado, se convierten a donde usted está. Útil de viaje, y
+conviene volver a desactivarlo antes de comparar una pantalla con la de
+un colega.
+
+<!-- anchor: user.backend.server -->
+### Su propio servidor
+
+Con qué proyecto de Supabase habla esta app. Por defecto el de DesKilo;
+apúntela a un proyecto que aloje usted y la app es suya de principio a
+fin. Cambiarlo le desconecta, porque una cuenta existe en un servidor, no
+en la app.
+
+<!-- anchor: user.backend.how -->
+### Cómo alojar el suyo
+
+El paquete construye una segunda base a partir de cada migración en
+orden, las funciones edge, los buckets y la semilla. Es lo que hace que
+un DesKilo autoalojado sea idéntico al de referencia y no una
+bifurcación.
+
+<!-- anchor: user.privacy.visibility -->
+### Quién puede ver mis datos
+
+Qué puede leer de usted cada rol en cada uno de sus espacios. Es el
+enunciado de lo que el servidor aplica, no un juego de interruptores — la
+respuesta es la misma esté o no abierta esta pantalla.
+
+<!-- anchor: user.privacy.export -->
+### Exportar mis datos
+
+Todo lo que DesKilo guarda sobre usted, como archivo que se queda. Se
+produce a petición en vez de tenerse listo, así que dice lo que es cierto
+en el momento en que lo pide.
+
+<!-- anchor: user.privacy.erase -->
+### Borrar mis datos
+
+Le retira a usted y lo que es suyo. Lo que no puede borrarse es lo que la
+ley obliga al **espacio** a conservar: una factura emitida es un
+documento de la organización y permanece con la identidad de comprador
+con la que se emitió. La pantalla dice a qué espacios afecta antes de que
+ocurra nada.
+
+<!-- anchor: user.privacy.consent -->
+### Sus datos, sus derechos
+
+Qué se recoge, por qué, con qué base legal y cuánto tiempo se conserva.
+Un consentimiento pedido se registra con su fecha, así puede ver a qué
+accedió y cuándo.
 
 ## 13. Notificaciones
 

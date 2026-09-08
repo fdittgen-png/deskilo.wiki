@@ -239,6 +239,14 @@ The same *message the holder* action sits on the **plan** when you tap a seat so
 
 **Approvals.** Where the owner put a validation policy on **whole-space reservations** (§7), the booking blocks the space immediately and waits for the quorum — a reject cancels it; no policy, no approval step. Deletion requests ride the same framework. **Nobody validates their own event** — with one exception the owner switches on deliberately: in the validation rules (§7), two independent switches let **admins** and/or **owners** settle *their own* **reservation deletion** requests on the spot instead of waiting for a validator. Both are **off by default**, they reach reservation deletions and nothing else, and an auto-settled deletion is marked as such in the events feed — always distinguishable from a peer-reviewed one.
 
+<!-- anchor: user.reservations.booking-sheet -->
+#### The booking sheet
+
+What opens when you tap a free place: the window, whether you check in
+now, and for an administrator, who it is for. The sheet only proposes —
+every rule is checked by the server when you confirm, so a place that
+was taken a second ago is refused here rather than double-booked.
+
 ## 5. Calendar (Calendar tab)
 
 The month at a glance, with two scopes and two shapes:
@@ -302,6 +310,66 @@ The owner tunes this per **domain** in **Settings → Validation rules** — fou
 
 *The Events face of Messages: kind chips, Unread / Read, and Group by Type · Date · Member.*
 
+<!-- anchor: user.validation.overview -->
+### Validation rules, domain by domain
+
+Each kind of act — a member joining, a reservation being deleted, an
+invoice written off, extra half-days granted — has its own rule saying
+whether a human must decide before it takes effect, and who. A decision
+is always an event: who decided, when, and on what. Nothing is validated
+silently.
+
+<!-- anchor: user.validation.required-count -->
+### Required validations
+
+How many people must confirm before the act goes through. One is the
+common case; two is for money. Setting it higher than the number of
+people who *may* validate is refused, because a rule nobody can satisfy
+blocks the act forever.
+
+<!-- anchor: user.validation.who-may -->
+### Who may validate
+
+Either **any administrator**, or a named list you pick. A named list
+survives someone becoming an administrator later — being an admin does
+not silently add you to a list somebody chose deliberately.
+
+<!-- anchor: user.validation.owner-required -->
+### An owner is required
+
+At least one of the confirmations must come from an owner, whatever else
+the count says. Use it where an administrator's approval alone should
+not be enough.
+
+<!-- anchor: user.validation.owner-self -->
+### An owner may confirm their own request
+
+Off, an owner's own request still waits for somebody else. On, it is
+theirs to settle. This is the switch that decides whether a one-person
+space works at all.
+
+<!-- anchor: user.validation.sequential -->
+### One after another
+
+Confirmations are collected in the order of the list rather than in any
+order. Slower, and the right shape when the second reader is meant to
+see the first one's decision.
+
+<!-- anchor: user.validation.auto-validate-owner -->
+### Auto-validate an owner's own request
+
+The request is recorded **already settled** rather than raised and then
+confirmed — so nobody is pinged about a closed question. The event still
+exists, marked as decided by the system, so the audit trail is
+unbroken.
+
+<!-- anchor: user.validation.auto-validate-admin -->
+### Auto-validate an administrator's own request
+
+The same for administrators, and deliberately **independent** of the
+owner switch: every owner also carries the administrator role, so one
+switch could not have expressed "owners yes, admins no".
+
 ## 8. For owners: the editor & settings
 
 All administration lives under **Settings → Administration** — *Coworking space* (the workspace settings), *Members & plans*, *Availability*, *Role management*, *Billing & reports* (the invoicing hub with the report editor and reminder rules in its header), *Payment instructions*, *Online payments*, *RFID / NFC badges*, *Services*, *Accessories*, *Billing*, *Features*, *Validation rules* and *Workspace ID & QR*, in the order the screen lists them (some ride their feature: *Accessories*, *Online payments*, *RFID / NFC badges*…). One rule to know: **a feature's settings entry only appears while that feature is enabled** — switch *Online payments* off in **Features** and its configuration screen disappears with it (and comes back when you re-enable it). The **Features** entry itself is always there, so you can always switch a module back on.
@@ -338,6 +406,15 @@ Your role-bound invites (§2): member invite = the workspace ID (replace it with
 <p><img src="images/workspace-id-qr.jpg" width="240"></p>
 
 *Workspace ID & QR: the member invite (QR + ID — copy, change, share as PNG, invite someone) and the admin-invite tab.*
+
+<!-- anchor: user.workspace.code -->
+#### The workspace ID
+
+Four to twenty letters or digits, unique across DesKilo. It is both the
+human-readable name of the space and the **walk-in invite**: anyone with
+it can ask to join, and every join still waits for an administrator to
+confirm. Change it and the old one stops working immediately — print the
+QR again.
 
 ### Availability
 
@@ -468,6 +545,16 @@ The list is **hierarchical**: a feature that needs another sits indented under i
 
 </details>
 
+<!-- anchor: user.features.switch -->
+#### A feature switch
+
+Every functionality is one switch. Turn it on and **all** of its
+surfaces appear — the tile, the tab, the button, the deep link; turn it
+off and none of them remain, including a bookmarked URL. What a switch
+never undoes is arithmetic already applied: an invoice issued while a
+feature was on keeps what it says. Some switches need another switch
+first, and one waiting on its parent says so instead of failing quietly.
+
 ### Members & plans
 
 Tap a member to open their **management sheet** — every per-member action in one place: **Send the financial agreement** (§11d), **Messages**, **Add a service** (service, quantity, billing month → *submit for confirmation*), **Subscription** (their percentage), **When the days run out** (the over-consumption policy, §9), **Reservation limit** (how many **open** reservations the member may hold in total, whenever they fall), **Simultaneous reservations** (how many bookings may **overlap in time** — the personal allowance that overrides the workspace number, §4b; two different caps, so read the labels), **May reserve a whole desk, office or level**, **Badges** (§10), **Name admin** (validated, §7), **Co-ownership**, **Turn into a kiosk** — or **Revert the kiosk to a member** on a device account — **Approve** or **Reject** a pending membership, and **Pause the membership**. Each row shows the member's **email** under the name.
@@ -487,6 +574,64 @@ Tap a member to open their **management sheet** — every per-member action in o
 <p><img src="images/member-subscription.jpg" width="240"> <img src="images/member-reservation-limit.jpg" width="240"></p>
 
 *The subscription dialog (the member's percentage) and the reservation-limit dialog (the cap on open reservations).*
+
+<!-- anchor: user.members.subscription -->
+#### A member's subscription
+
+The percentage of the month's working half-days the member is entitled
+to. It picks the fee band, and the band decides what the month costs.
+A negotiated value off the list is possible only where the space allows
+one.
+
+<!-- anchor: user.members.overage-policy -->
+#### When days run out
+
+What happens past the allowance, for this member: refuse further
+bookings, charge them at the overage price, or let them buy a day
+package. The space's own default applies until you set one here.
+
+<!-- anchor: user.members.reservation-limit -->
+#### Reservation limit
+
+How many **open** reservations this member may hold in total. It bounds
+the size of the backlog, and is a different thing from the simultaneous
+limit below.
+
+<!-- anchor: user.members.simultaneous -->
+#### Simultaneous reservations
+
+How many bookings this member may hold that **overlap in time**. One is
+the default, and it is what stops a member holding two desks for the
+same afternoon. You can never set your own.
+
+<!-- anchor: user.members.vat-treatment -->
+#### VAT treatment
+
+What the counterparty makes of the tax: domestic, an intra-EU business
+that self-assesses under the reverse charge, an intra-EU consumer, or an
+export. It is decided from the member's country and VAT number, and it
+is frozen on each document at issue.
+
+<!-- anchor: user.members.negotiation -->
+#### Price negotiation
+
+A price agreed with this member that differs from the catalogue. It is
+recorded as a negotiation rather than typed over the tariff, so the
+document says what was agreed and the catalogue stays true.
+
+<!-- anchor: user.members.co-ownership -->
+#### Co-ownership
+
+Raises a member to co-owner. A co-owner has an owner's permissions and
+counts as an owner wherever a rule asks for one — including the rule
+that the last active owner can never be removed.
+
+<!-- anchor: user.members.actions -->
+#### The member's actions
+
+Everything an administrator can do for one member — subscription,
+overage, agreement, pause, limits, badges, role — gathered in one sheet
+so nothing has to be looked for on another screen.
 
 ### Billing
 
@@ -585,6 +730,13 @@ they do not expire with the month.
 The price of the whole package, with its own VAT group. The invoice
 line shows the price and the rate that applied on the day it was sold.
 
+<!-- anchor: user.money.billing.schedule -->
+#### Invoice schedule
+
+When the month is billed. The subscription line is issued **ahead** of
+the month it covers and the usage lines follow it, which is why an
+invoice can name a month that has not happened yet.
+
 ### Services and Accessories
 
 The catalogs behind §9 — owner-defined extras (lockers, printing…, each with a price and optional VAT rate) and per-seat equipment with optional per-half-day supplements. Both are plain lists with a **+** button.
@@ -598,6 +750,33 @@ The catalogs behind §9 — owner-defined extras (lockers, printing…, each wit
 *The accessories catalog and an accessory's editor — the supplement bills per reserved half-day.*
 
 **Stock (#731).** A service that came from a supply shows *N in stock* / *Out of stock*; a consumption larger than the shelf is refused.
+
+<!-- anchor: user.money.services.overview -->
+#### A service
+
+Anything sold that is not a seat: a meeting-room hour, a printing
+bundle, a locker, a coffee subscription. A service can be put on an
+invoice by an administrator or attached to a package.
+
+<!-- anchor: user.money.services.name -->
+#### Service name
+
+What the invoice line says. Rename it and only future documents change:
+an issued invoice keeps the name it was sold under.
+
+<!-- anchor: user.money.services.price -->
+#### Service price
+
+The price of one unit, with its own VAT group — the rate follows the
+catalogue rather than being typed here, so a rate change never reaches
+back into a document already issued.
+
+<!-- anchor: user.money.services.active -->
+#### Active
+
+Whether the service can still be sold. Switching it off stops new sales
+and leaves every invoice that carries it untouched, which is what you
+want for something discontinued rather than mistaken.
 
 ### Workspace settings (Coworking space)
 
@@ -636,6 +815,101 @@ The workspace's own screen, top to bottom:
 
 </details>
 
+<!-- anchor: user.workspace.settings.country -->
+#### Country
+
+Where the organisation is established. It decides the default currency,
+the VAT rate catalogue offered to you, and the statutory wording an
+exempt or out-of-scope seller prints when you write none yourself.
+
+<!-- anchor: user.workspace.settings.currency-timezone -->
+#### Currency and time zone
+
+The currency every price and document is expressed in, and the zone the
+space's own clock runs on. **The time zone is not cosmetic**: a working
+day, a half-day boundary and a closure day are all counted in it, so a
+member abroad sees the space's day rather than their own.
+
+<!-- anchor: user.workspace.settings.language -->
+#### Workspace language
+
+The language the space speaks by default. Invitations are written in it,
+and a document falls back to it when the reader has no language of their
+own.
+
+<!-- anchor: user.workspace.settings.address -->
+#### Letterhead address
+
+The free-text address a paper document prints. It is separate from the
+**structured address** on the legal identity, which is what an e-invoice
+carries — a machine cannot split one line reliably, and a person reading
+a letter would rather see the line.
+
+<!-- anchor: user.workspace.settings.whatsapp-group -->
+#### WhatsApp group
+
+The group a notice can be posted to. Optional, and it changes nothing
+else: without it a message stays in the app's own inbox.
+
+<!-- anchor: user.workspace.settings.invitation-message -->
+#### Invitation message
+
+The text an invitation carries, per language. Write it once and every
+invitation in that language uses it; the code and the link are added by
+the app, so never paste one into the text.
+
+<!-- anchor: user.workspace.settings.desk-transparency -->
+#### Desk transparency
+
+How much of the background image shows through a desk on the plan. Turn
+it up when the plan is drawn over a photograph and the furniture matters;
+down when the places matter more than the room.
+
+<!-- anchor: user.workspace.export.space-xml -->
+#### Export the space (XML)
+
+The whole space as one file: the floor plan, and — with *Configuration in
+the space file* on — tariffs, VAT rates, the legal identity and every
+invoice mention, booking and validation rules, roles, reminder rules, the
+document designs, sites, closure days and document links. **Never in the
+file:** the invite code, e-invoice and payment credentials, members,
+reservations, invoices and payments.
+
+<!-- anchor: user.workspace.export.space-import -->
+#### Import the space (XML)
+
+Applies that file here. The configuration section is applied even to a
+space that already has bookings; only the floor plan itself is refused
+once reservations exist, and the import says so rather than failing
+silently.
+
+<!-- anchor: user.workspace.export.config-pdf -->
+#### Export the configuration (PDF)
+
+Every parameter of the space as a document you can read, sign or hand to
+an accountant. It is a snapshot, not a backup — the XML is the file that
+can be imported back.
+
+<!-- anchor: user.workspace.export.workspace-report -->
+#### Workspace report
+
+The space itself as a document: sites, levels, places, tariffs and the
+rules in force. Useful as an annex to a lease or an insurance file.
+
+<!-- anchor: user.workspace.export.space-qr -->
+#### Space QR codes (PDF)
+
+One printable sheet of QR codes, one per place. Stick them on the desks
+and a member can book or check in by scanning the place they are standing
+at.
+
+<!-- anchor: user.workspace.export.excel -->
+#### Export the data (Excel)
+
+The operational data — members, reservations, usage, invoices, payments —
+as a spreadsheet, for the analysis the app does not do. It is an export,
+not a transfer: nothing reads it back.
+
 ### Space QR codes & whole-space reservations
 
 Four steps turn "scan the code on the desk" into the daily booking flow (§4a):
@@ -669,6 +943,14 @@ One central matrix decides **which role holds which permission** — manage role
 <p><img src="images/roles-matrix.jpg" width="240"></p>
 
 *Role management: the owner card locked, the co-owner card fully granted by default — the admin and member cards follow with the same eleven permissions.*
+
+<!-- anchor: user.roles.matrix -->
+#### The role matrix
+
+Roles down one side, permissions across. Every cell is a switch, except
+the ones an owner always holds. A permission is asked of the server
+through one function, so revoking a cell revokes it everywhere at once:
+the screen hides the control, and the call behind it refuses anyway.
 
 ### Setting up online payments
 
@@ -728,6 +1010,29 @@ Keep **test and live environments strictly apart**: every provider has separate 
 | **Adyen** | Enterprise & omnichannel, one API for nearly every method | Not integrated — would be a new provider in DesKilo (contributions welcome). |
 | **Braintree** | Mobile & web drop-in UI (PayPal-owned) | Not integrated — DesKilo's direct PayPal integration already covers that ground. |
 
+<!-- anchor: user.money.payments.provider -->
+#### The payment provider
+
+Which service takes the money — PayPal, Stripe, Mollie, or Wero through
+Mollie. A probe reports which providers are ready and which fields are
+still missing, so you learn it here rather than from a failed payment.
+
+<!-- anchor: user.money.payments.credentials -->
+#### Provider credentials
+
+The keys the provider issued you. They are **write-only**: you can
+replace a field or clear a provider, but the values are never shown
+again, not to you and not to any client — the screen reads back only the
+key names. Leave a field blank to keep what is stored. They live on the
+workspace and never enter a space file or a deployment.
+
+<!-- anchor: user.money.payments.methods -->
+#### Payment methods
+
+Which ways of paying the space accepts and what each one is called on a
+document — transfer, card, cash, cheque. The label is what an invoice
+and a receipt print.
+
 ### Setting up RFID / NFC badges
 
 Physical cards let people check in with a tap — no phone needed.
@@ -781,6 +1086,14 @@ Your ledger answers *what do I owe, what am I owed* — and *how much can I stil
 - **Documents** — **Invoices** (yours are always readable here: positions, balance, status — and for issuers the invoicing hub, §11), **My conditions** (which renders the document titled *Financial agreement*) and the **monthly payments report**, self-service (§11).
 
 Finances has **four faces** along the top — **Statement · Payments · Invoices · Documents** (§9c–9f) — sharing the **‹ month ›** chooser and the **PDF** button; the shield, the bell and the gear sit in the app bar as everywhere else.
+
+<!-- anchor: user.badges.nfc -->
+#### NFC badge check-in
+
+Turns on tapping a card instead of scanning a QR. The card's UID is
+stored as a **hash**, never as itself, so a badge can be revoked but
+never read back out of DesKilo. Android only; elsewhere the QR badge
+does the same job.
 
 ### 9a. Once the month is invoiced, the invoice decides
 
@@ -849,6 +1162,62 @@ Every report in the app — the bill, invoices, proformas, credit notes, your se
 - Confirm it **at a different amount** and a short **explanation is mandatory**; the expense then goes through the normal expense validation. Confirmed → added; **rejected → it comes back to you**, and you can change the amount and/or the description and resend it.
 
 The list of your schedules (state, rule, next due date) and the *Schedule a recurring expense* form live behind **Finances → Payments → Scheduled expenses**; ending a schedule is one tap there. Feature *Scheduled expenses* (under the Finances tab).
+
+<!-- anchor: user.money.expenses.schedule -->
+#### A scheduled expense
+
+A cost that comes back — the internet bill, the cleaner, the rent. You
+describe it once and the app raises each occurrence on its due day, so
+nobody has to remember it. Each occurrence still goes through whatever
+validation the expense domain asks for; scheduling creates the request,
+it does not approve it.
+
+<!-- anchor: user.money.expenses.what -->
+#### What
+
+The name every occurrence carries. It is what the ledger line and the
+validation request say, so write it the way you would want to read it
+six months later.
+
+<!-- anchor: user.money.expenses.amount -->
+#### Amount
+
+What one occurrence costs. Change it and only the occurrences not yet
+raised follow; the ones already in the ledger keep the amount they were
+raised with.
+
+<!-- anchor: user.money.expenses.description -->
+#### Description
+
+The longer text, for whoever validates it. Optional, and the place for a
+contract number or a supplier reference.
+
+<!-- anchor: user.money.expenses.starts-on -->
+#### First occurrence
+
+The date the first one falls due. Every later occurrence is counted from
+here, so moving it moves the whole series.
+
+<!-- anchor: user.money.expenses.every -->
+#### Every
+
+The interval between occurrences — every month, every three months,
+every year. With the first occurrence it decides every due date the
+series will ever have.
+
+<!-- anchor: user.money.expenses.times -->
+#### Number of times
+
+How many occurrences to raise. Leave it empty for a series that does not
+stop, and use *Until* instead when the end is a date rather than a
+count.
+
+<!-- anchor: user.money.expenses.ends-on -->
+#### Until
+
+The date after which nothing more is raised. Optional: without it the
+series runs until you stop it, which is usually right for rent and
+wrong for a twelve-month instalment.
 
 ### 9i. The consumption report
 
@@ -1074,6 +1443,59 @@ The **e-invoice (XML)** action opens a sheet that answers this for the workspace
 
 DesKilo still transmits nothing on its own account: it produces the document and hands it to the platform you chose. Mandate calendars keep moving: check your own tax administration before the deadline that concerns you.
 
+<!-- anchor: user.money.einvoice.overview -->
+#### The e-invoicing platform
+
+Where a structured invoice is transmitted, and with which credentials.
+A document can go to **two destinations at once**: the platform your
+country mandates, and the customer's own service. Either may be left
+off. Credentials live on the workspace and never enter a space file or
+a deployment, so an export you send to a colleague carries the
+configuration and not the keys.
+
+<!-- anchor: user.money.einvoice.endpoint -->
+#### Upload URL
+
+The address the invoice is posted to. Copy it from the platform's own
+documentation — a trailing slash or a missing version segment is the
+usual reason a transmission fails with nothing useful to read.
+
+<!-- anchor: user.money.einvoice.token -->
+#### Token or credential
+
+The secret that authenticates you to the platform. Once saved it is
+never shown again, not even to you: the screen says *set* and nothing
+more. Re-enter it to replace it, leave it blank to keep it.
+
+<!-- anchor: user.money.einvoice.auth-header -->
+#### Auth header
+
+The HTTP header the token travels in — `Authorization` for most
+platforms, a vendor-specific name for a few. If the platform's
+documentation shows `Bearer <token>`, put the header name here and the
+bare token above.
+
+<!-- anchor: user.money.einvoice.file-field -->
+#### File field name
+
+The name of the multipart form field the document is uploaded under.
+Platforms differ (`file`, `invoice`, `document`), and getting it wrong
+produces a rejection that names no field at all.
+
+<!-- anchor: user.money.einvoice.uat -->
+#### UAT endpoint and token
+
+The platform's acceptance environment, where a real transmission can be
+rehearsed against real validation without issuing anything. Fill these
+before the first live send, not after.
+
+<!-- anchor: user.money.einvoice.dev -->
+#### Dev endpoint and token
+
+The endpoint a **development workspace** uses. It cannot reach a
+government platform, which is what makes a test invoice impossible to
+mistake for a real one.
+
 ### 11c. The report editor — every document, four presets, five languages
 
 The **Invoice PDF template** (pencil icon in the Invoices header, or *Workspace settings*) is a banded reporting tool for every document the app prints. Three report **bands** render onto the PDF — header, body (the invoice lines), footer — while the e-invoice XML is never touched.
@@ -1097,6 +1519,21 @@ Template variables (invoice family): `{{ number }}`, `{{ member }}`, `{{ workspa
 
 *The Visual mode — Design edits labeled bands on the true A4 page; Preview merges your unsaved bands with live data through the real engine.*
 
+<!-- anchor: user.money.reports.invoice-template -->
+#### The invoice PDF template
+
+Which design an invoice is printed with, and the texts that design
+carries. A design is per document kind and per language; a reader with
+no language of their own gets the workspace's.
+
+<!-- anchor: user.money.reports.editor -->
+#### The report editor
+
+Where a document's design is written. Two ways in: **bands** — header,
+body, continuation, footer, one sign per line — and a **positioned
+layout** in XML for a document that must satisfy a window envelope or a
+national form. A layout wins over the bands for the kind it is set on.
+
 ### 11d. The report suite & the document library
 
 - **Financial agreement** — every standing price that applies to a member: subscription, extra half-day, services, packages, accessory supplements and the whole-space prices, **desks and tables included**. Owners/admins send it from a member's action sheet; every member can quick-view/download/share their own from *Finances → Documents*.
@@ -1108,9 +1545,57 @@ Template variables (invoice family): `{{ number }}`, `{{ member }}`, `{{ workspa
 
 *The document library, and adding a document: title, link, storage, category, visible by.*
 
+<!-- anchor: user.documents.title -->
+#### Document title
+
+What the library shows and what a member searches by. It is the only
+part of a document entry anybody reads, so write it for them.
+
+<!-- anchor: user.documents.url -->
+#### Link
+
+The `https://…` address the document lives at. DesKilo stores the link,
+not the file, which is why the document keeps whatever access rules its
+own service enforces.
+
+<!-- anchor: user.documents.provider -->
+#### Stored on
+
+Which service holds it — a drive, a wiki, a file server. It is a label
+for the reader, not a connection: nothing is fetched on your behalf.
+
+<!-- anchor: user.documents.category -->
+#### Category
+
+How the library groups the entry. Categories are yours to invent; the
+list offers what the space already uses.
+
+<!-- anchor: user.documents.role -->
+#### Visible to
+
+Which roles may see the entry at all. This is enforced by the server,
+not just hidden in the list — a member without the role does not receive
+the row.
+
 ### 11e. Automatic payment reminders
 
 With **Automatic payment reminders** on (Features, child of *Payment reminders*) and the switch **Automatic reminders** in the reminder rules (Invoices → Reminder rules), the dunning levels apply themselves: every morning — and whenever an owner or admin opens Finances — an **open** invoice whose waiting period has run (the *days until the first reminder* from its issue date, then the *days between reminders* after the previous one) gets its next level recorded. The member sees a **Payment reminder** alert in Événements ("Reminder 2: invoice X — amount still due") and receives a push; their Invoices face reads *overdue by N days*. Levels never exceed the configured count; a matched invoice is never reminded; switching the rule off leaves reminders a manual action, one tap per invoice as before.
+
+<!-- anchor: user.money.reminders.rules -->
+#### Reminder rules
+
+How many reminders an unpaid invoice gets, how long after the term each
+one goes, and what each one says. Once a day the open invoices past
+their term move to their next level; a level already reached is never
+re-sent.
+
+<!-- anchor: user.money.reminders.automatic -->
+#### Automatic reminders
+
+Off, reminders are sent by hand. On, once a day every open invoice past
+its term moves to its next level and sends what that level says. A level
+already reached is never sent twice, so turning this on does not flood
+anybody with the backlog.
 
 ### 11f. Regrouping invoices (settlement)
 
@@ -1218,6 +1703,180 @@ The test says which part is wrong rather than just failing: *could not reach tha
 **Members don't type any of this.** Once the owner's device is on the community's server, the **QR button** on that screen shows a code; every member scans it in their own Settings → Server and lands on the same instance.
 
 Switching signs you out and takes effect when the app is next opened — the session belonged to the other server. **Use the app's server** returns to the default at any time.
+
+<!-- anchor: user.profile.settings.whatsapp -->
+### Your WhatsApp number
+
+Shown to the members of your spaces in the directory, so someone can
+reach you without leaving the app. Optional, and clearing it removes it
+everywhere at once.
+
+<!-- anchor: user.profile.settings.status -->
+### Your status line
+
+One short line beside your name in the directory — *In a call · back at
+14:00*. It is yours to set and yours to clear; nobody else can change
+it.
+
+<!-- anchor: user.profile.settings.default-period -->
+### Default booking period
+
+Which half of the day a booking assumes when you do not say. It only
+pre-selects: every booking screen still lets you choose, and the space's
+granularity decides what the halves are.
+
+<!-- anchor: user.profile.settings.personal-info -->
+### Personal information
+
+First name, family name, company, the structured address, telephone and
+e-mail. This is what a document naming you as the buyer prints, which is
+why an invoice with a bare display name means this screen is empty.
+
+<!-- anchor: user.profile.settings.address -->
+### Your address
+
+The free-text address printed on your invoices. Where *Personal
+information* exists it supersedes this; the field stays for spaces that
+have not switched.
+
+<!-- anchor: user.profile.settings.vat-id -->
+### Your VAT number
+
+Fill it only if you are invoiced as a business. It is what decides
+whether a cross-border invoice is issued **without tax** under the
+reverse charge — and the e-invoice check refuses to send such a document
+until it is there.
+
+<!-- anchor: user.profile.settings.payment-terms -->
+### Your payment terms
+
+The terms that apply to you specifically, when an administrator has
+negotiated any. Empty means the space's own terms apply.
+
+<!-- anchor: user.profile.settings.restore-hints -->
+### Restore the hints
+
+Brings back every help hint you have dismissed. Nothing else is reset.
+
+<!-- anchor: user.profile.settings.badge -->
+### Your badge
+
+The QR or NFC badge that identifies you at the door and on the kiosk.
+The app stores only a hash of it: a badge can be revoked but never read
+back, which is why replacing a lost one means issuing a new badge rather
+than recovering the old.
+
+<!-- anchor: user.profile.settings.badge-pin -->
+### Your badge PIN
+
+A short code asked for beside the badge where a space wants two factors.
+It protects the actions a badge can take, not the badge itself.
+
+<!-- anchor: user.profile.settings.language -->
+### App language
+
+The language of the app on **this device**, independent of the space's
+own language and of the language your documents come in. Leave it on the
+system setting and it follows the phone.
+
+<!-- anchor: user.profile.settings.theme -->
+### Theme
+
+Light, dark, or the signature blend — again per device. The system
+setting follows the phone's own light and dark switch.
+
+<!-- anchor: user.profile.settings.navigation -->
+### Navigation style
+
+Whether the app navigates by a bottom bar or a side rail. On a wide
+screen the rail gives the plan more room; on a phone the bar is easier
+to reach.
+
+<!-- anchor: user.profile.settings.demo-mode -->
+### Demo mode
+
+Replaces the names and amounts on screen with plausible ones, so a space
+can be shown to a visitor without showing anybody's business. It changes
+the display only: nothing in the data is touched, and nothing you do
+while it is on behaves differently.
+
+<!-- anchor: user.profile.settings.front-camera -->
+### Front camera for scanning
+
+Uses the front lens instead of the back one. For a wall-mounted tablet
+whose back camera faces the wall.
+
+<!-- anchor: user.profile.profiles -->
+### Profiles
+
+One account, several spaces. The switcher shows each space you belong
+to, a development and production pair as one card with two chips, and
+switching becomes your default — a restart opens where you left.
+
+<!-- anchor: user.profile.settings.regional-formats -->
+### Numbers and dates
+
+Which conventions numbers and dates are written in on **this device**.
+Separate from the app's language on purpose: someone may want an English
+app writing French dates.
+
+<!-- anchor: user.profile.settings.clock -->
+### Clock
+
+Twelve or twenty-four hours. It changes how times are written, never
+what they mean.
+
+<!-- anchor: user.profile.settings.device-zone -->
+### Show times in my time zone
+
+Off, times are the space's own — which is what a booking actually is.
+On, they are converted to where you are. Useful when travelling, and
+worth turning back off before comparing a screen with a colleague's.
+
+<!-- anchor: user.backend.server -->
+### Your own server
+
+Which Supabase project this app talks to. The default is DesKilo's own;
+point it at a project you host and the app is yours end to end. Changing
+it signs you out, because an account exists on a server rather than in
+the app.
+
+<!-- anchor: user.backend.how -->
+### How to run your own
+
+The bundle builds a second database from every migration in order, the
+edge functions, the buckets and the seed. That is what makes a
+self-hosted DesKilo identical to the reference one rather than a fork of
+it.
+
+<!-- anchor: user.privacy.visibility -->
+### Who can see my data
+
+What each role in each of your spaces can read about you. It is a
+statement of what the server enforces, not a set of switches — the
+answer is the same whether or not this screen is open.
+
+<!-- anchor: user.privacy.export -->
+### Export my data
+
+Everything DesKilo holds about you, as a file you keep. It is produced
+on request rather than kept ready, so it says what is true at the moment
+you ask.
+
+<!-- anchor: user.privacy.erase -->
+### Erase my data
+
+Removes you and what is yours. What cannot be erased is what the law
+requires the **space** to keep: an issued invoice is a document of the
+organisation, and it stays with the buyer identity it was issued with.
+The screen says which spaces this affects before anything happens.
+
+<!-- anchor: user.privacy.consent -->
+### Your data, your rights
+
+What is collected, why, on what legal basis, and how long it is kept.
+Consent that is asked for is recorded with its date, so you can see what
+you agreed to and when.
 
 ## 13. Notifications
 

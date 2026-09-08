@@ -239,6 +239,15 @@ Dieselbe Aktion *dem Inhaber schreiben* liegt auf dem **Plan**, wenn du einen vo
 
 **Freigaben.** Wo die Inhaberin eine Validierungsregel auf **Ganzraum-Reservierungen** gelegt hat (§7), blockiert die Buchung den Raum sofort und wartet auf das Quorum — eine Ablehnung storniert sie; keine Regel, kein Freigabeschritt. Löschanträge fahren im selben Rahmen. **Niemand validiert das eigene Ereignis** — mit einer Ausnahme, die die Inhaberin bewusst einschaltet: in den Validierungsregeln (§7) lassen zwei unabhängige Schalter **Admins** und/oder **Inhaber** *ihre eigenen* Anträge auf **Reservierungslöschung** sofort erledigen, statt auf einen Validierer zu warten. Beide sind **standardmäßig aus**, sie reichen ausschließlich an Reservierungslöschungen, und eine automatisch erledigte Löschung ist im Ereignis-Feed als solche markiert — immer unterscheidbar von einer von anderen geprüften.
 
+<!-- anchor: user.reservations.booking-sheet -->
+#### Das Buchungsblatt
+
+Was sich öffnet, wenn du einen freien Platz antippst: das Fenster, ob du
+sofort eincheckst, und für eine Administratorin, für wen es ist. Das
+Blatt schlägt nur vor — jede Regel prüft der Server beim Bestätigen,
+sodass ein vor einer Sekunde vergebener Platz hier abgelehnt statt
+doppelt gebucht wird.
+
 ## 5. Kalender (Kalender-Tab)
 
 Der Monat auf einen Blick, mit zwei Reichweiten und zwei Formen:
@@ -300,6 +309,68 @@ Die Inhaberin justiert das je **Domäne** unter **Einstellungen → Validierungs
 
 *Die Ereignisse-Seite von Nachrichten: Art-Chips, Ungelesen / Gelesen und Gruppieren nach Typ · Datum · Mitglied.*
 
+<!-- anchor: user.validation.overview -->
+### Prüfregeln, Domäne für Domäne
+
+Jede Art von Handlung — ein Beitritt, eine gelöschte Reservierung, eine
+ausgebuchte Rechnung, gewährte Zusatz-Halbtage — hat ihre eigene Regel,
+die sagt, ob ein Mensch entscheiden muss, bevor sie wirkt, und wer. Eine
+Entscheidung ist immer ein Ereignis: wer, wann und worüber. Nichts wird
+still geprüft.
+
+<!-- anchor: user.validation.required-count -->
+### Erforderliche Bestätigungen
+
+Wie viele Personen bestätigen müssen, bevor die Handlung durchgeht. Eine
+ist der Normalfall; zwei bei Geld. Höher zu setzen als die Zahl derer,
+die bestätigen *dürfen*, wird abgelehnt: eine Regel, die niemand
+erfüllen kann, blockiert die Handlung für immer.
+
+<!-- anchor: user.validation.who-may -->
+### Wer bestätigen darf
+
+Entweder **jede Administratorin** oder eine benannte Liste, die du
+wählst. Eine benannte Liste überlebt es, wenn jemand später
+Administratorin wird — Administratorin zu sein fügt dich nicht still
+einer Liste hinzu, die jemand bewusst gewählt hat.
+
+<!-- anchor: user.validation.owner-required -->
+### Eine Eigentümerin ist erforderlich
+
+Mindestens eine der Bestätigungen muss von einer Eigentümerin kommen,
+was auch immer die Zahl sagt. Für die Fälle, in denen die Zustimmung
+einer Administratorin allein nicht reichen soll.
+
+<!-- anchor: user.validation.owner-self -->
+### Eine Eigentümerin darf die eigene Anfrage bestätigen
+
+Aus wartet die eigene Anfrage einer Eigentümerin trotzdem auf jemand
+anderen. An gehört sie ihr. Dieser Schalter entscheidet, ob ein Raum mit
+einer einzigen Person überhaupt funktioniert.
+
+<!-- anchor: user.validation.sequential -->
+### Eine nach der anderen
+
+Bestätigungen werden in der Reihenfolge der Liste gesammelt statt in
+beliebiger. Langsamer, und die richtige Form, wenn die zweite Person die
+Entscheidung der ersten sehen soll.
+
+<!-- anchor: user.validation.auto-validate-owner -->
+### Eigene Anfrage einer Eigentümerin automatisch bestätigen
+
+Die Anfrage wird **bereits erledigt** eingetragen statt erst gestellt
+und dann bestätigt — so wird niemand über eine geschlossene Frage
+benachrichtigt. Das Ereignis existiert weiterhin, als vom System
+entschieden markiert, sodass die Prüfspur ungebrochen bleibt.
+
+<!-- anchor: user.validation.auto-validate-admin -->
+### Eigene Anfrage einer Administratorin automatisch bestätigen
+
+Dasselbe für Administratorinnen, und bewusst **unabhängig** vom
+Eigentümer-Schalter: jede Eigentümerin trägt auch die
+Administratorenrolle, ein einziger Schalter hätte also nie „Eigentümer
+ja, Admins nein" ausdrücken können.
+
 ## 8. Für Inhaber: Editor & Einstellungen
 
 Alle Administration wohnt unter **Einstellungen → Administration** — *Workspace* (die Workspace-Einstellungen), *Mitglieder & Tarife*, *Verfügbarkeit*, *Rollenverwaltung*, *Abrechnung & Berichte* (der Rechnungs-Hub mit Berichtseditor und Mahnregeln in seiner Kopfzeile), *Zahlungshinweise*, *Online-Zahlungen*, *RFID / NFC-Badges*, *Leistungen*, *Zubehör*, *Abrechnung*, *Funktionen*, *Validierungsregeln* und *Workspace-ID & QR*, in der Reihenfolge des Bildschirms (einige hängen an ihrer Funktion: *Zubehör*, *Online-Zahlungen*, *RFID / NFC-Badges*…). Eine Regel: **der Einstellungs-Eintrag einer Funktion erscheint nur, solange sie aktiviert ist** — *Online-Zahlungen* in **Funktionen** aus, und ihr Konfigurationsbildschirm verschwindet (und kommt beim Reaktivieren zurück). **Funktionen** selbst ist immer da.
@@ -336,6 +407,15 @@ Die rollengebundenen Einladungen (§2): Mitglieder-Einladung = die Workspace-ID 
 <p><img src="images/workspace-id-qr.jpg" width="240"></p>
 
 *Workspace-ID & QR: die Mitgliedereinladung (QR + ID — kopieren, ändern, als PNG teilen, jemanden einladen) und der Admin-Einladungs-Tab.*
+
+<!-- anchor: user.workspace.code -->
+#### Die Raum-ID
+
+Vier bis zwanzig Buchstaben oder Ziffern, DesKilo-weit eindeutig. Sie ist
+zugleich der lesbare Name des Raums und die **Walk-in-Einladung**: wer
+sie hat, kann um Beitritt bitten, und jeder Beitritt wartet weiterhin auf
+die Bestätigung einer Administratorin. Änderst du sie, hört die alte
+sofort auf zu wirken — drucke den QR neu.
 
 ### Verfügbarkeit
 
@@ -469,6 +549,18 @@ Die Liste ist **hierarchisch**: eine Funktion, die eine andere braucht, sitzt ei
 
 </details>
 
+<!-- anchor: user.features.switch -->
+#### Ein Funktionsschalter
+
+Jede Funktionalität ist ein Schalter. Schalte ihn ein und **alle** ihre
+Oberflächen erscheinen — die Kachel, der Reiter, die Schaltfläche, der
+Deep Link; schalte ihn aus und keine bleibt, auch keine gemerkte URL.
+Was ein Schalter nie rückgängig macht, ist bereits angewandte
+Arithmetik: eine Rechnung, die bei eingeschalteter Funktion ausgestellt
+wurde, behält, was sie sagt. Manche Schalter brauchen erst einen
+anderen, und einer, der auf seinen übergeordneten wartet, sagt das,
+statt still zu scheitern.
+
 ### Mitglieder & Tarife
 
 Ein Mitglied antippen öffnet sein **Verwaltungsblatt** — jede Mitglieds-Aktion an einem Ort: **Finanzvereinbarung senden** (§11d), **Nachrichten**, **Service hinzufügen** (Service, Menge, Abrechnungsmonat → *zur Bestätigung einreichen*), **Abonnement** (der Prozentsatz), **Wenn die Tage aufgebraucht sind** (die Überziehungs-Politik, §9), **Reservierungslimit** (wie viele **offene** Reservierungen das Mitglied insgesamt halten darf, wann immer sie liegen), **Gleichzeitige Reservierungen** (wie viele Buchungen sich **zeitlich überschneiden** dürfen — das persönliche Kontingent, das die Zahl des Space sticht, §4b; zwei verschiedene Obergrenzen, also die Beschriftungen lesen), **Darf einen ganzen Tisch, ein Büro oder eine Etage reservieren**, **Badges** (§10), **Zum Admin ernennen** (validiert, §7), **Co-Inhaberschaft**, **Zum Kiosk-Gerät machen** — oder **Kiosk zu Mitglied zurücksetzen** auf einem Gerätekonto —, **Mitgliedschaft bestätigen** bzw. **Ablehnen** bei einem ausstehenden Beitritt, und **Mitgliedschaft pausieren**. Jede Zeile zeigt die **E-Mail** unter dem Namen.
@@ -488,6 +580,67 @@ Ein Mitglied antippen öffnet sein **Verwaltungsblatt** — jede Mitglieds-Aktio
 <p><img src="images/member-subscription.jpg" width="240"> <img src="images/member-reservation-limit.jpg" width="240"></p>
 
 *Der Abonnement-Dialog (der Prozentsatz des Mitglieds) und der Reservierungslimit-Dialog (die Obergrenze offener Reservierungen).*
+
+<!-- anchor: user.members.subscription -->
+#### Das Abonnement eines Mitglieds
+
+Der Prozentsatz der Arbeitshalbtage des Monats, auf den das Mitglied
+Anspruch hat. Er wählt die Preisstufe, und die Stufe entscheidet, was der
+Monat kostet. Ein ausgehandelter Wert außerhalb der Liste geht nur, wo
+der Raum ihn erlaubt.
+
+<!-- anchor: user.members.overage-policy -->
+#### Wenn die Tage aufgebraucht sind
+
+Was jenseits des Kontingents passiert, für dieses Mitglied: weitere
+Buchungen ablehnen, sie zum Überschreitungspreis berechnen, oder ein
+Tagespaket kaufen lassen. Bis du hier etwas setzt, gilt die Vorgabe des
+Raums.
+
+<!-- anchor: user.members.reservation-limit -->
+#### Reservierungsgrenze
+
+Wie viele **offene** Reservierungen dieses Mitglied insgesamt halten
+darf. Das begrenzt den Rückstau und ist etwas anderes als die
+Gleichzeitigkeitsgrenze darunter.
+
+<!-- anchor: user.members.simultaneous -->
+#### Gleichzeitige Reservierungen
+
+Wie viele Buchungen dieses Mitglied halten darf, die sich **zeitlich
+überlappen**. Standard ist eine, und sie verhindert, dass jemand zwei
+Plätze für denselben Nachmittag hält. Die eigene kannst du nie setzen.
+
+<!-- anchor: user.members.vat-treatment -->
+#### MwSt-Behandlung
+
+Was die Gegenseite aus der Steuer macht: Inland, innergemeinschaftliches
+Unternehmen mit Reverse-Charge, innergemeinschaftliche Verbraucherin
+oder Ausfuhr. Sie ergibt sich aus Land und USt-IdNr. des Mitglieds und
+wird bei Ausstellung auf jedem Dokument eingefroren.
+
+<!-- anchor: user.members.negotiation -->
+#### Preisverhandlung
+
+Ein mit diesem Mitglied vereinbarter Preis, der vom Katalog abweicht. Er
+wird als Verhandlung festgehalten statt über den Tarif getippt: das
+Dokument sagt, was vereinbart wurde, und der Katalog bleibt wahr.
+
+<!-- anchor: user.members.co-ownership -->
+#### Miteigentum
+
+Hebt ein Mitglied zur Miteigentümerin. Eine Miteigentümerin hat die
+Rechte einer Eigentümerin und zählt überall als eine, wo eine Regel eine
+verlangt — auch bei der Regel, dass die letzte aktive Eigentümerin nie
+entfernt werden kann.
+
+<!-- anchor: user.members.actions -->
+#### Die Handlungen an einem Mitglied
+
+Alles, was eine Administratorin für ein Mitglied tun kann — Abonnement,
+Überschreitung, Vereinbarung, Pause, Grenzen, Ausweise, Rolle — in einem
+Blatt gesammelt, damit nichts auf einem anderen Bildschirm gesucht werden
+muss.
 
 ### Abrechnung
 
@@ -586,6 +739,13 @@ verfallen nicht mit dem Monat.
 Der Preis des ganzen Pakets, mit eigener MwSt-Gruppe. Die
 Rechnungszeile zeigt den Preis und den Satz, der am Verkaufstag galt.
 
+<!-- anchor: user.money.billing.schedule -->
+#### Rechnungszeitplan
+
+Wann der Monat abgerechnet wird. Die Abo-Zeile wird **vor** dem Monat
+ausgestellt, den sie abdeckt, und die Nutzungszeilen folgen ihr —
+deshalb kann eine Rechnung einen Monat nennen, der noch nicht war.
+
 ### Services und Zubehör
 
 Die Kataloge hinter §9 — Extras der Inhaberin (Schließfächer, Druck…, je mit Preis und optionalem MwSt-Satz) und Platz-Ausstattung mit optionalen Halbtags-Aufpreisen. Zwei einfache Listen mit **+**.
@@ -599,6 +759,34 @@ Die Kataloge hinter §9 — Extras der Inhaberin (Schließfächer, Druck…, je 
 *Der Zubehörkatalog und der Editor eines Zubehörs — der Aufpreis berechnet sich je reserviertem Halbtag.*
 
 **Bestand (#731).** Eine Leistung aus einem Vorrat zeigt *N auf Lager* / *Ausverkauft*; ein Verbrauch über den Bestand hinaus wird abgelehnt.
+
+<!-- anchor: user.money.services.overview -->
+#### Eine Leistung
+
+Alles Verkaufte, das kein Platz ist: eine Stunde Besprechungsraum, ein
+Druckpaket, ein Schließfach, ein Kaffee-Abo. Eine Leistung kann von
+einer Administratorin auf eine Rechnung gesetzt oder an ein Paket
+gehängt werden.
+
+<!-- anchor: user.money.services.name -->
+#### Name der Leistung
+
+Was die Rechnungszeile sagt. Umbenennen ändert nur künftige Dokumente:
+eine ausgestellte Rechnung behält den Namen, unter dem verkauft wurde.
+
+<!-- anchor: user.money.services.price -->
+#### Preis der Leistung
+
+Der Preis einer Einheit, mit eigener MwSt-Gruppe — der Satz folgt dem
+Katalog statt hier getippt zu werden, sodass eine Satzänderung nie in
+ein bereits ausgestelltes Dokument zurückgreift.
+
+<!-- anchor: user.money.services.active -->
+#### Aktiv
+
+Ob die Leistung noch verkauft werden kann. Ausschalten stoppt neue
+Verkäufe und lässt jede Rechnung, die sie trägt, unberührt — genau das,
+was man für etwas Eingestelltes will, nicht für etwas Falsches.
 
 ### Workspace-Einstellungen (Coworking-Space)
 
@@ -637,6 +825,106 @@ Der Bildschirm des Space, von oben nach unten:
 
 </details>
 
+<!-- anchor: user.workspace.settings.country -->
+#### Land
+
+Wo die Organisation ansässig ist. Es entscheidet über die
+Standardwährung, den angebotenen MwSt-Satzkatalog und den gesetzlichen
+Wortlaut, den ein befreiter oder nicht steuerbarer Verkäufer druckt, wenn
+du selbst keinen schreibst.
+
+<!-- anchor: user.workspace.settings.currency-timezone -->
+#### Währung und Zeitzone
+
+Die Währung, in der jeder Preis und jedes Dokument ausgedrückt wird, und
+die Zone, in der die Uhr des Raums läuft. **Die Zeitzone ist nicht
+kosmetisch**: ein Arbeitstag, eine Halbtagsgrenze und ein Schließtag
+zählen in ihr, sodass ein Mitglied im Ausland den Tag des Raums sieht und
+nicht den eigenen.
+
+<!-- anchor: user.workspace.settings.language -->
+#### Sprache des Raums
+
+Die Sprache, die der Raum standardmäßig spricht. Einladungen werden darin
+geschrieben, und ein Dokument fällt darauf zurück, wenn die lesende
+Person keine eigene Sprache hat.
+
+<!-- anchor: user.workspace.settings.address -->
+#### Briefkopfanschrift
+
+Die frei geschriebene Anschrift, die ein Papierdokument druckt. Sie ist
+von der **strukturierten Anschrift** der rechtlichen Identität getrennt,
+die die E-Rechnung trägt — eine Maschine kann eine Zeile nicht
+zuverlässig zerlegen, und wer einen Brief liest, möchte lieber die Zeile.
+
+<!-- anchor: user.workspace.settings.whatsapp-group -->
+#### WhatsApp-Gruppe
+
+Die Gruppe, in der ein Hinweis veröffentlicht werden kann. Optional und
+ohne weitere Wirkung: ohne sie bleibt eine Nachricht im Posteingang der
+App.
+
+<!-- anchor: user.workspace.settings.invitation-message -->
+#### Einladungstext
+
+Der Text, den eine Einladung trägt, je Sprache. Einmal geschrieben nutzt
+ihn jede Einladung in dieser Sprache; Code und Link fügt die App hinzu —
+füge also nie selbst einen in den Text ein.
+
+<!-- anchor: user.workspace.settings.desk-transparency -->
+#### Transparenz der Tische
+
+Wie viel des Hintergrundbildes unter einem Tisch im Plan durchscheint.
+Höher, wenn der Plan über einer Fotografie liegt und die Möblierung
+zählt; niedriger, wenn die Plätze mehr zählen als der Raum.
+
+<!-- anchor: user.workspace.export.space-xml -->
+#### Raum exportieren (XML)
+
+Der ganze Raum als eine Datei: der Grundriss und — mit *Konfiguration in
+der Raumdatei* eingeschaltet — Tarife, MwSt-Sätze, die rechtliche
+Identität und alle Rechnungsangaben, Buchungs- und Prüfregeln, Rollen,
+Mahnregeln, Dokumentgestaltungen, Standorte, Schließtage und
+Dokumentlinks. **Nie in der Datei:** der Einladungscode, E-Rechnungs- und
+Zahlungszugangsdaten, Mitglieder, Reservierungen, Rechnungen und
+Zahlungen.
+
+<!-- anchor: user.workspace.export.space-import -->
+#### Raum importieren (XML)
+
+Wendet diese Datei hier an. Der Konfigurationsteil wird auch auf einen
+Raum angewandt, der bereits Buchungen hat; nur der Grundriss selbst wird
+abgelehnt, sobald Reservierungen existieren, und der Import sagt es,
+statt still zu scheitern.
+
+<!-- anchor: user.workspace.export.config-pdf -->
+#### Konfiguration exportieren (PDF)
+
+Jeder Parameter des Raums als lesbares, unterschreibbares Dokument, das
+man der Buchhaltung geben kann. Es ist eine Momentaufnahme, keine
+Sicherung — die XML-Datei ist die, die sich zurücklesen lässt.
+
+<!-- anchor: user.workspace.export.workspace-report -->
+#### Raumbericht
+
+Der Raum selbst als Dokument: Standorte, Etagen, Plätze, Tarife und die
+geltenden Regeln. Nützlich als Anlage zu einem Mietvertrag oder einer
+Versicherungsakte.
+
+<!-- anchor: user.workspace.export.space-qr -->
+#### Platz-QR-Codes (PDF)
+
+Ein druckbares Blatt mit QR-Codes, einer je Platz. Klebe sie auf die
+Tische, und ein Mitglied kann buchen oder einchecken, indem es den Platz
+scannt, an dem es steht.
+
+<!-- anchor: user.workspace.export.excel -->
+#### Daten exportieren (Excel)
+
+Die Betriebsdaten — Mitglieder, Reservierungen, Nutzung, Rechnungen,
+Zahlungen — als Tabelle, für die Auswertung, die die App nicht macht. Es
+ist ein Export, keine Übertragung: nichts liest ihn zurück.
+
 ### Raum-QR-Codes & Ganzraum-Reservierungen
 
 Vier Schritte machen „scann die Karte am Tisch" zum Alltag (§4a):
@@ -668,6 +956,15 @@ Eine zentrale Matrix entscheidet, **welche Rolle welche Berechtigung hält** —
 <p><img src="images/roles-matrix.jpg" width="240"></p>
 
 *Rollenverwaltung: die Inhaber-Karte gesperrt, die Mitinhaber-Karte standardmäßig voll gewährt — die Admin- und Mitglied-Karten folgen mit denselben elf Berechtigungen.*
+
+<!-- anchor: user.roles.matrix -->
+#### Die Rollenmatrix
+
+Rollen an der einen Seite, Berechtigungen an der anderen. Jede Zelle ist
+ein Schalter, außer denen, die eine Eigentümerin immer hat. Eine
+Berechtigung wird über eine einzige Funktion beim Server erfragt: eine
+Zelle zu entziehen entzieht sie überall zugleich — der Bildschirm
+versteckt die Schaltfläche, und der Aufruf dahinter lehnt ohnehin ab.
 
 ### Online-Zahlungen einrichten
 
@@ -709,6 +1006,30 @@ Startet eine Zahlung nicht: **Einstellungen → Erweitert → Entwicklermodus** 
 | **Klarna** | Später zahlen | Ebenso: in Stripe/Mollie einschalten. |
 | **Adyen** | Enterprise | Nicht integriert — wäre ein neuer Anbieter (Beiträge willkommen). |
 | **Braintree** | Drop-in (PayPal) | Nicht integriert — die direkte PayPal-Integration deckt das ab. |
+
+<!-- anchor: user.money.payments.provider -->
+#### Der Zahlungsanbieter
+
+Welcher Dienst kassiert — PayPal, Stripe, Mollie oder Wero über Mollie.
+Eine Sonde meldet, welche Anbieter bereit sind und welche Felder noch
+fehlen; du erfährst es hier statt aus einer fehlgeschlagenen Zahlung.
+
+<!-- anchor: user.money.payments.credentials -->
+#### Zugangsdaten des Anbieters
+
+Die Schlüssel, die der Anbieter dir ausgestellt hat. Sie sind **nur
+schreibbar**: du kannst ein Feld ersetzen oder einen Anbieter löschen,
+aber die Werte werden nie wieder angezeigt, weder dir noch irgendeinem
+Client — der Bildschirm liest nur die Schlüsselnamen zurück. Ein leeres
+Feld behält das Gespeicherte. Sie liegen auf dem Raum und gelangen nie in
+eine Raumdatei oder ein Deployment.
+
+<!-- anchor: user.money.payments.methods -->
+#### Zahlungsarten
+
+Welche Zahlungswege der Raum annimmt und wie jeder auf einem Dokument
+heißt — Überweisung, Karte, bar, Scheck. Die Bezeichnung ist das, was
+Rechnung und Quittung drucken.
 
 ### RFID/NFC-Badges einrichten
 
@@ -763,6 +1084,14 @@ Dein Konto beantwortet *was schulde ich, was schuldet man mir* — und *wie viel
 - **Dokumente** — **Rechnungen** (deine sind hier immer lesbar; für Aussteller der Rechnungs-Hub, §11), **Meine Konditionen** (rendert das Dokument mit dem Titel *Finanzvereinbarung*) und der **monatliche Zahlungsbericht**, Selbstbedienung (§11).
 
 Finanzen hat oben **vier Ansichten** — **Abrechnung · Zahlungen · Rechnungen · Dokumente** (§9c–9f) —, die sich den **‹ Monat ›**-Wähler und die **PDF**-Taste teilen; Schild, Glocke und Zahnrad sitzen wie überall in der App-Leiste.
+
+<!-- anchor: user.badges.nfc -->
+#### Einchecken per NFC-Ausweis
+
+Schaltet das Auflegen einer Karte statt des QR-Scans frei. Die UID der
+Karte wird als **Hash** gespeichert, nie als sie selbst: ein Ausweis
+kann widerrufen, aber nie wieder aus DesKilo ausgelesen werden. Nur
+Android; anderswo leistet der QR-Ausweis dasselbe.
 
 ### 9a. Sobald der Monat fakturiert ist, entscheidet die Rechnung
 
@@ -831,6 +1160,61 @@ Jeder Bericht der App — Abrechnung, Rechnungen, Proformas, Gutschriften, deine
 - **Zu einem anderen Betrag** bestätigt, ist eine kurze **Erklärung Pflicht**; die Ausgabe durchläuft dann die normale Ausgaben-Validierung. Bestätigt → hinzugefügt; **abgelehnt → sie kommt zu Ihnen zurück**, Betrag und/oder Beschreibung ändern und erneut senden.
 
 Die Liste Ihrer Pläne (Status, Regel, nächste Fälligkeit) und das Formular *Wiederkehrende Ausgabe planen* liegen hinter **Finanzen → Zahlungen → Geplante Ausgaben**; ein Plan endet dort mit einem Tipp. Funktion *Geplante Ausgaben* (unter dem Finanzen-Tab).
+
+<!-- anchor: user.money.expenses.schedule -->
+#### Eine geplante Ausgabe
+
+Eine Kosten, die wiederkehrt — der Internetanschluss, die Reinigung, die
+Miete. Du beschreibst sie einmal, und die App legt jede Fälligkeit an
+ihrem Tag an, sodass niemand daran denken muss. Jede Fälligkeit geht
+weiterhin durch die Prüfung, die die Ausgaben verlangen: das Planen legt
+die Anfrage an, es genehmigt sie nicht.
+
+<!-- anchor: user.money.expenses.what -->
+#### Was
+
+Der Name, den jede Fälligkeit trägt. Er steht auf der Kontozeile und in
+der Prüfanfrage — schreib ihn so, wie du ihn in sechs Monaten lesen
+möchtest.
+
+<!-- anchor: user.money.expenses.amount -->
+#### Betrag
+
+Was eine Fälligkeit kostet. Eine Änderung wirkt nur auf noch nicht
+angelegte Fälligkeiten; die bereits gebuchten behalten den Betrag, mit
+dem sie angelegt wurden.
+
+<!-- anchor: user.money.expenses.description -->
+#### Beschreibung
+
+Der längere Text für die prüfende Person. Optional, und der Platz für
+eine Vertragsnummer oder eine Lieferantenreferenz.
+
+<!-- anchor: user.money.expenses.starts-on -->
+#### Erste Fälligkeit
+
+Das Datum, an dem die erste fällig wird. Jede spätere zählt von hier —
+sie zu verschieben verschiebt die ganze Reihe.
+
+<!-- anchor: user.money.expenses.every -->
+#### Alle
+
+Der Abstand zwischen zwei Fälligkeiten — jeden Monat, jedes Quartal,
+jedes Jahr. Zusammen mit der ersten Fälligkeit legt er jedes
+Fälligkeitsdatum fest, das die Reihe je haben wird.
+
+<!-- anchor: user.money.expenses.times -->
+#### Anzahl
+
+Wie viele Fälligkeiten angelegt werden. Leer lassen für eine Reihe ohne
+Ende, und *Bis* nehmen, wenn das Ende ein Datum ist und keine Anzahl.
+
+<!-- anchor: user.money.expenses.ends-on -->
+#### Bis
+
+Das Datum, nach dem nichts mehr angelegt wird. Optional: ohne es läuft
+die Reihe, bis du sie stoppst — richtig für eine Miete, falsch für eine
+Ratenzahlung über zwölf Monate.
 
 ### 9i. Der Verbrauchsbericht
 
@@ -1056,6 +1440,62 @@ Die Aktion **E-Rechnung (XML)** öffnet ein Blatt, das es fürs Land des Space b
 
 DesKilo überträgt nichts auf eigene Rechnung: es produziert das Dokument und übergibt es deiner Plattform. Mandatskalender bewegen sich: prüfe deine Steuerverwaltung.
 
+<!-- anchor: user.money.einvoice.overview -->
+#### Die E-Rechnungs-Plattform
+
+Wohin eine strukturierte Rechnung übermittelt wird, und mit welchen
+Zugangsdaten. Ein Dokument kann an **zwei Ziele gleichzeitig** gehen: an
+die von deinem Land vorgeschriebene Plattform und an den eigenen Dienst
+der Kundin. Beides darf leer bleiben. Zugangsdaten liegen auf dem Raum
+und gelangen nie in eine Raumdatei oder ein Deployment: ein Export, den
+du weitergibst, trägt die Konfiguration, nicht die Schlüssel.
+
+<!-- anchor: user.money.einvoice.endpoint -->
+#### Upload-URL
+
+Die Adresse, an die die Rechnung gesendet wird. Übernimm sie aus der
+Dokumentation der Plattform — ein abschließender Schrägstrich oder ein
+fehlendes Versionssegment ist der übliche Grund für eine Übertragung,
+die ohne verwertbare Meldung scheitert.
+
+<!-- anchor: user.money.einvoice.token -->
+#### Token oder Zugangsdaten
+
+Das Geheimnis, das dich gegenüber der Plattform ausweist. Einmal
+gespeichert wird es nie wieder angezeigt, auch dir nicht: der Bildschirm
+sagt *gesetzt* und sonst nichts. Neu eingeben ersetzt es, leer lassen
+behält es.
+
+<!-- anchor: user.money.einvoice.auth-header -->
+#### Auth-Header
+
+Der HTTP-Header, in dem das Token reist — bei den meisten Plattformen
+`Authorization`, bei einigen ein herstellereigener Name. Zeigt die
+Dokumentation `Bearer <token>`, gehört der Headername hierhin und das
+nackte Token darüber.
+
+<!-- anchor: user.money.einvoice.file-field -->
+#### Name des Dateifelds
+
+Der Name des Multipart-Formularfelds, unter dem das Dokument
+hochgeladen wird. Die Plattformen unterscheiden sich (`file`, `invoice`,
+`document`), und ein falscher Name erzeugt eine Ablehnung, die gar kein
+Feld nennt.
+
+<!-- anchor: user.money.einvoice.uat -->
+#### UAT-URL und -Token
+
+Die Abnahmeumgebung der Plattform, in der eine echte Übertragung gegen
+echte Prüfung geprobt werden kann, ohne etwas auszustellen. Fülle sie
+vor dem ersten Echtversand aus, nicht danach.
+
+<!-- anchor: user.money.einvoice.dev -->
+#### Entwicklungs-URL und -Token
+
+Der Endpunkt, den ein **Entwicklungsraum** benutzt. Er kann keine
+staatliche Plattform erreichen — das ist es, was eine Testrechnung
+unverwechselbar macht.
+
 ### 11c. Der Report-Editor — jedes Dokument, vier Vorlagen, fünf Sprachen
 
 Die **Rechnungs-PDF-Vorlage** (Stift in der Kopfzeile, oder *Workspace-Einstellungen*) ist ein Banden-Reporting für jedes gedruckte Dokument. Drei **Banden** rendern aufs PDF — Kopf, Körper (die Rechnungszeilen), Fuß — das E-Rechnungs-XML bleibt unberührt.
@@ -1079,6 +1519,22 @@ Variablen (Rechnungsfamilie): `{{ number }}`, `{{ member }}`, `{{ workspace }}`,
 
 *Der visuelle Modus — Entwurf editiert beschriftete Bänder auf der echten A4-Seite; Vorschau mischt die ungespeicherten Bänder mit echten Daten durch die echte Engine.*
 
+<!-- anchor: user.money.reports.invoice-template -->
+#### Die Rechnungs-PDF-Vorlage
+
+Mit welcher Gestaltung eine Rechnung gedruckt wird, und die Texte, die
+diese Gestaltung trägt. Eine Gestaltung gibt es je Dokumentart und je
+Sprache; wer keine eigene Sprache hat, bekommt die des Raums.
+
+<!-- anchor: user.money.reports.editor -->
+#### Der Berichtseditor
+
+Wo die Gestaltung eines Dokuments geschrieben wird. Zwei Wege hinein:
+**Bänder** — Kopf, Körper, Fortsetzung, Fuß, ein Zeichen je Zeile — und
+ein **positioniertes Layout** in XML für ein Dokument, das einem
+Fensterumschlag oder einem amtlichen Formular genügen muss. Ein Layout
+gewinnt gegen die Bänder für die Art, auf der es gesetzt ist.
+
 ### 11d. Die Report-Suite & die Dokumentbibliothek
 
 - **Finanzvereinbarung** — jeder für ein Mitglied geltende Preis: Abo, Extra-Halbtag, Services, Pakete, Zubehör-Aufpreise und die Ganzraum-Preise, **Tische und Schreibtische eingeschlossen**. Inhaber/Admins senden sie vom Verwaltungsblatt; jedes Mitglied holt seine unter *Finanzen → Dokumente*.
@@ -1090,9 +1546,59 @@ Variablen (Rechnungsfamilie): `{{ number }}`, `{{ member }}`, `{{ workspace }}`,
 
 *Die Dokumentenbibliothek und das Hinzufügen eines Dokuments: Titel, Link, Speicherort, Kategorie, sichtbar für.*
 
+<!-- anchor: user.documents.title -->
+#### Titel des Dokuments
+
+Was die Bibliothek zeigt und wonach ein Mitglied sucht. Es ist der
+einzige Teil eines Eintrags, den jemand liest — schreib ihn für diese
+Person.
+
+<!-- anchor: user.documents.url -->
+#### Link
+
+Die `https://…`-Adresse, unter der das Dokument liegt. DesKilo speichert
+den Link, nicht die Datei; deshalb behält das Dokument die Zugriffsregeln,
+die sein eigener Dienst durchsetzt.
+
+<!-- anchor: user.documents.provider -->
+#### Abgelegt bei
+
+Welcher Dienst es hält — ein Laufwerk, ein Wiki, ein Dateiserver. Ein
+Etikett für die lesende Person, keine Verbindung: nichts wird für dich
+abgerufen.
+
+<!-- anchor: user.documents.category -->
+#### Kategorie
+
+Wie die Bibliothek den Eintrag gruppiert. Kategorien erfindest du selbst;
+die Liste bietet an, was der Raum schon benutzt.
+
+<!-- anchor: user.documents.role -->
+#### Sichtbar für
+
+Welche Rollen den Eintrag überhaupt sehen dürfen. Das setzt der Server
+durch, es wird nicht nur in der Liste versteckt: ein Mitglied ohne die
+Rolle bekommt die Zeile nicht.
+
 ### 11e. Automatische Zahlungserinnerungen
 
 Mit **Automatische Zahlungserinnerungen** (Funktionen, Kind von *Zahlungserinnerungen*) und dem Schalter **Automatische Mahnungen** in den Mahnregeln (Rechnungen → Mahnregeln) wenden sich die Mahnstufen von selbst an: jeden Morgen — und immer, wenn ein Inhaber oder Admin Finanzen öffnet — erhält eine **offene** Rechnung, deren Wartezeit abgelaufen ist (die *Tage bis zur ersten Mahnung* ab Ausstellung, dann die *Tage zwischen Mahnungen* nach der vorigen), ihre nächste Stufe. Das Mitglied sieht einen Hinweis **Zahlungserinnerung** unter Ereignisse („Mahnstufe 2: Rechnung X — Betrag noch offen“) und bekommt eine Push-Nachricht; seine Ansicht Rechnungen liest *überfällig seit N Tagen*. Stufen überschreiten nie die eingestellte Zahl; eine zugeordnete Rechnung wird nie gemahnt; Schalter aus, bleibt Mahnen ein manueller Schritt wie bisher.
+
+<!-- anchor: user.money.reminders.rules -->
+#### Mahnregeln
+
+Wie viele Mahnungen eine offene Rechnung bekommt, wie lange nach
+Fälligkeit jede geht, und was jede sagt. Einmal täglich rücken die
+offenen überfälligen Rechnungen auf ihre nächste Stufe; eine bereits
+erreichte Stufe wird nie erneut versandt.
+
+<!-- anchor: user.money.reminders.automatic -->
+#### Automatische Mahnungen
+
+Aus werden Mahnungen von Hand versandt. An rückt einmal täglich jede
+offene überfällige Rechnung auf ihre nächste Stufe und sendet, was diese
+Stufe sagt. Eine bereits erreichte Stufe wird nie zweimal gesendet — das
+Einschalten überschwemmt also niemanden mit dem Rückstand.
 
 ### 11f. Rechnungen zusammenfassen (Abrechnung)
 
@@ -1216,6 +1722,184 @@ Der Test sagt dir, welcher Teil nicht stimmt, statt einfach fehlzuschlagen: *die
 **Mitglieder tippen davon nichts ein.** Sobald das Gerät der Inhaberin auf dem Server der Community läuft, zeigt die **QR-Schaltfläche** auf diesem Bildschirm einen Code; jedes Mitglied scannt ihn in seinen eigenen Einstellungen → Server und landet auf derselben Instanz.
 
 Das Umstellen meldet dich ab und greift beim nächsten Öffnen der App — die Sitzung gehörte zum anderen Server. **Server der App verwenden** kehrt jederzeit zum Standard zurück.
+
+<!-- anchor: user.profile.settings.whatsapp -->
+### Deine WhatsApp-Nummer
+
+Für die Mitglieder deiner Räume im Verzeichnis sichtbar, damit man dich
+erreichen kann, ohne die App zu verlassen. Optional, und sie zu löschen
+entfernt sie überall zugleich.
+
+<!-- anchor: user.profile.settings.status -->
+### Deine Statuszeile
+
+Eine kurze Zeile neben deinem Namen im Verzeichnis — *Im Gespräch ·
+zurück um 14:00*. Du setzt sie und du löschst sie; niemand sonst kann sie
+ändern.
+
+<!-- anchor: user.profile.settings.default-period -->
+### Standard-Buchungszeitraum
+
+Welche Tageshälfte eine Buchung annimmt, wenn du nichts sagst. Sie wählt
+nur vor: jeder Buchungsbildschirm lässt dich wählen, und die Granularität
+des Raums entscheidet, was die Hälften sind.
+
+<!-- anchor: user.profile.settings.personal-info -->
+### Persönliche Angaben
+
+Vorname, Nachname, Firma, die strukturierte Anschrift, Telefon und
+E-Mail. Das ist es, was ein Dokument druckt, das dich als Käuferin nennt
+— eine Rechnung mit bloßem Anzeigenamen heißt, dieser Bildschirm ist
+leer.
+
+<!-- anchor: user.profile.settings.address -->
+### Deine Anschrift
+
+Die frei geschriebene Anschrift auf deinen Rechnungen. Wo es
+*Persönliche Angaben* gibt, lösen sie sie ab; das Feld bleibt für Räume,
+die noch nicht gewechselt haben.
+
+<!-- anchor: user.profile.settings.vat-id -->
+### Deine USt-IdNr.
+
+Nur ausfüllen, wenn du als Unternehmen abgerechnet wirst. Sie entscheidet,
+ob eine grenzüberschreitende Rechnung **ohne Steuer** im Reverse-Charge
+ausgestellt wird — und die E-Rechnungsprüfung verweigert den Versand
+eines solchen Dokuments, solange sie fehlt.
+
+<!-- anchor: user.profile.settings.payment-terms -->
+### Deine Zahlungsbedingungen
+
+Die Bedingungen, die eigens für dich gelten, wenn eine Administratorin
+welche ausgehandelt hat. Leer gelten die des Raums.
+
+<!-- anchor: user.profile.settings.restore-hints -->
+### Hinweise zurückholen
+
+Bringt jeden ausgeblendeten Hilfehinweis zurück. Sonst wird nichts
+zurückgesetzt.
+
+<!-- anchor: user.profile.settings.badge -->
+### Dein Ausweis
+
+Der QR- oder NFC-Ausweis, der dich an der Tür und am Kiosk erkennt. Die
+App speichert nur einen Hash davon: ein Ausweis kann widerrufen, aber nie
+zurückgelesen werden — deshalb heißt einen verlorenen ersetzen, einen
+neuen auszugeben, nicht den alten wiederzubekommen.
+
+<!-- anchor: user.profile.settings.badge-pin -->
+### Deine Ausweis-PIN
+
+Ein kurzer Code, der neben dem Ausweis verlangt wird, wo ein Raum zwei
+Faktoren will. Er schützt die Handlungen, die ein Ausweis erlaubt, nicht
+den Ausweis selbst.
+
+<!-- anchor: user.profile.settings.language -->
+### Sprache der App
+
+Die Sprache der App auf **diesem Gerät**, unabhängig von der Sprache des
+Raums und der deiner Dokumente. Auf der Systemeinstellung folgt sie dem
+Telefon.
+
+<!-- anchor: user.profile.settings.theme -->
+### Design
+
+Hell, dunkel oder die Signaturmischung — auch das je Gerät. Die
+Systemeinstellung folgt dem Hell-Dunkel-Schalter des Telefons.
+
+<!-- anchor: user.profile.settings.navigation -->
+### Navigationsstil
+
+Ob die App über eine untere Leiste oder eine seitliche Schiene
+navigiert. Auf breitem Bildschirm gibt die Schiene dem Plan mehr Raum;
+auf dem Telefon ist die Leiste leichter zu erreichen.
+
+<!-- anchor: user.profile.settings.demo-mode -->
+### Demomodus
+
+Ersetzt Namen und Beträge auf dem Bildschirm durch plausible, damit ein
+Raum einem Besuch gezeigt werden kann, ohne jemandes Geschäfte zu
+zeigen. Es ändert nur die Anzeige: an den Daten wird nichts angefasst,
+und nichts, was du tust, verhält sich anders.
+
+<!-- anchor: user.profile.settings.front-camera -->
+### Frontkamera zum Scannen
+
+Nutzt das vordere statt des hinteren Objektivs. Für ein Wandtablet,
+dessen Rückkamera zur Wand zeigt.
+
+<!-- anchor: user.profile.profiles -->
+### Profile
+
+Ein Konto, mehrere Räume. Der Umschalter zeigt jeden Raum, zu dem du
+gehörst, ein Entwicklungs-/Produktionspaar als eine Karte mit zwei
+Chips, und ein Wechsel wird zu deiner Voreinstellung — ein Neustart
+öffnet dort, wo du aufgehört hast.
+
+<!-- anchor: user.profile.settings.regional-formats -->
+### Zahlen und Daten
+
+Nach welchen Konventionen Zahlen und Daten auf **diesem Gerät**
+geschrieben werden. Bewusst von der Sprache der App getrennt: man mag
+eine englische App wollen, die deutsche Daten schreibt.
+
+<!-- anchor: user.profile.settings.clock -->
+### Uhr
+
+Zwölf oder vierundzwanzig Stunden. Es ändert, wie Zeiten geschrieben
+werden, nie was sie bedeuten.
+
+<!-- anchor: user.profile.settings.device-zone -->
+### Zeiten in meiner Zeitzone anzeigen
+
+Aus sind die Zeiten die des Raums — was eine Buchung tatsächlich ist. An
+werden sie dorthin umgerechnet, wo du bist. Nützlich unterwegs, und vor
+dem Vergleich mit dem Bildschirm einer Kollegin besser wieder aus.
+
+<!-- anchor: user.backend.server -->
+### Dein eigener Server
+
+Mit welchem Supabase-Projekt diese App spricht. Voreingestellt ist das
+von DesKilo; richte sie auf ein Projekt, das du selbst betreibst, und die
+App gehört dir von Anfang bis Ende. Ein Wechsel meldet dich ab, denn ein
+Konto existiert auf einem Server, nicht in der App.
+
+<!-- anchor: user.backend.how -->
+### Wie du deinen eigenen betreibst
+
+Das Bündel baut aus jeder Migration in Reihenfolge, den Edge Functions,
+den Buckets und dem Seed eine zweite Datenbank. Das ist es, was ein
+selbst betriebenes DesKilo mit dem Referenz-DesKilo identisch macht statt
+zu einer Abzweigung.
+
+<!-- anchor: user.privacy.visibility -->
+### Wer meine Daten sehen kann
+
+Was jede Rolle in jedem deiner Räume über dich lesen kann. Es ist die
+Aussage darüber, was der Server durchsetzt, kein Satz Schalter — die
+Antwort ist dieselbe, ob dieser Bildschirm offen ist oder nicht.
+
+<!-- anchor: user.privacy.export -->
+### Meine Daten exportieren
+
+Alles, was DesKilo über dich hält, als Datei, die du behältst. Sie wird
+auf Anfrage erzeugt statt bereitgehalten und sagt deshalb, was in dem
+Moment wahr ist, in dem du fragst.
+
+<!-- anchor: user.privacy.erase -->
+### Meine Daten löschen
+
+Entfernt dich und was dir gehört. Nicht löschbar ist, was das Gesetz dem
+**Raum** aufzubewahren vorschreibt: eine ausgestellte Rechnung ist ein
+Dokument der Organisation und bleibt bei der Käuferidentität, mit der sie
+ausgestellt wurde. Der Bildschirm sagt vorher, welche Räume das betrifft.
+
+<!-- anchor: user.privacy.consent -->
+### Deine Daten, deine Rechte
+
+Was erhoben wird, warum, auf welcher Rechtsgrundlage und wie lange es
+aufbewahrt wird. Eine eingeholte Einwilligung wird mit Datum
+festgehalten, sodass du sehen kannst, wozu du wann zugestimmt hast.
 
 ## 13. Benachrichtigungen
 
