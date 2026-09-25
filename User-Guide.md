@@ -57,11 +57,13 @@ One account can belong to several workspaces. **Settings → Profiles** lists th
 
 ### Finding your way around
 
-The app has up to five destinations along the bottom: **Messages** (§16), **Calendar** (§5), the big central **Reserve** button (§4), **Members** (§6) and **Money** (§9). Messages and Reserve are always there; Calendar, Members and Money come and go with their feature (§8). **Messages is the inbox**: your conversations and the events & confirmations feed (§7) are its two faces, and the **bell** in the app bar jumps straight to the second with a count of what awaits you. The **gear** that opens **Settings** (§12) is in every header. On phones held sideways and on tablets, most screens switch to a **split layout** — controls in a side panel, content filling the rest.
+The app has up to five destinations along the bottom: **Messages** (§16), **Calendar** (§5), the big central **Reserve** button (§4), **Members** (§6) and **Money** (§9). Messages and Reserve are always there; Calendar, Members and Money come and go with their feature (§8). **Messages is the inbox**: your conversations and the events & confirmations feed (§7) are its two faces, and the **bell** in the app bar jumps straight to the second with a count of what awaits you. The **gear** that opens **Settings** (§12) is in every header. On phones held sideways and on tablets, most screens switch to a **split layout** — controls in a side panel, content filling the rest. **Without the bell (#1306).** A workspace can switch the events feed off in Features. The decisions waiting for you then move to the **Calendar**: its destination carries the count, and the calendar opens with them pinned at the top, *Accept* one tap away — as long as the calendar shows decisions on its timeline.
 
 **Everything stays live.** Whatever anyone changes — a booking, a new member, a setting — is pushed to every connected device within seconds, including the one that made the change. No restart, no pull-to-refresh.
 
 **On the web: the menu button.** In a browser the bottom bar and its round Reserve button are gone — the window has the width a phone lacks and none of its thumb reach. The **☰ menu** at the top left opens a drawer with every destination one tap away: Reserve, the tabs, Events, then the administration screens (Workspace, Members & plans, Availability, Roles, Billing & reports, Payment instructions, Online payments, Badges, Services, Accessories, Billing, Features, Edit workspace) and, last, Documents, Privacy & data and Settings. The whole height stays for content. Phones and desktop apps keep the bar.
+
+**More room: swipe the bar away (#1173).** Swipe the bottom bar **down** — or double-tap it — and the tabs slide out of the way, leaving the round **Reserve** button where it is. The bar follows your finger as you pull, so you can see where it is going: let go before halfway and it springs back, past halfway and it stays away. A quick flick decides on its own, however far it travelled (#1265). The content takes the whole strip back, which on the floor plan is the difference between four rows of seats and five. Three ways bring the bar back: swipe **up** in the same strip, **long-press** the Reserve button, or use that button's *Show navigation* action with a screen reader. The choice is remembered on this device, and the app shows the hint once, the first time. **The title bar goes with it (#1322)**, so the view really is full screen: both bars follow your finger as one and come back together. The phone's status bar and the development strip stay. Scan, the editor, Privacy and Settings return with the bars, and while anything awaits your decision the Reserve button carries the count the bell showed.
 
 ## 2. Roles & invitations
 
@@ -93,13 +95,13 @@ The QR encodes a link that names the role it grants (`deskilo://join?role=…`).
 
 ## 3. The floor plan (in the Reserve hub)
 
-The plan shows the active level of your space: offices, desks, and seats, color-coded — **free**, **reserved**, **occupied**, **mine**, **blocked**. It opens **instantly from the last known data** and refreshes in the background — on flaky Wi-Fi you still see the most recent state instead of a blank screen. An occupied seat shows who's there as their **initial** — or as their **photo**, when they set one and the owner enabled *Member photos on the plan* — with a **check badge** when they are checked in and a **green dot** when they are online in the app right now. Full first names appear where there is room for them: on the lock chip of a whole-space booking, and in the list view. When a **whole table, room or floor** is reserved, the space itself says so — a coloured wash, a strong border, and a **lock chip with the occupant's name** in the middle (a checked-in glyph once they're there); the room's label reads *Bureau 2 · Florian*. Every user sees it, on the plan, in the Reserve hub and on the kiosk.
+The plan shows the active level of your space: offices, desks, and seats, color-coded — **free**, **reserved**, **occupied**, **mine**, **blocked**. It opens **instantly from the last known data** and refreshes in the background — on flaky Wi-Fi you still see the most recent state instead of a blank screen. When that state could not be refreshed, a banner says so — *Offline — availability as of 09:30* — with **Retry**, because a seat drawn free may have been taken since (#1305). An occupied seat shows who's there as their **initial** — or as their **photo**, when they set one and the owner enabled *Member photos on the plan* — with a **check badge** when they are checked in and a **green dot** when they are online in the app right now. Full first names appear where there is room for them: on the lock chip of a whole-space booking, and in the list view. When a **whole table, room or floor** is reserved, the space itself says so — a coloured wash, a strong border, and a **lock chip with the occupant's name** in the middle (a checked-in glyph once they're there); the room's label reads *Bureau 2 · Florian*. Every user sees it, on the plan, in the Reserve hub and on the kiosk.
 
 The plan can look like your real space: the owner can put a **photo of the room as the level background** and place freely **resizable illustration images** (plants, sofas…) on the grid. A **desk transparency** slider in the workspace settings lets the photo show through the drawn desks.
 
 Getting around:
 
-- Along the top: a **map / list** toggle (the list shows the same seats as rows), the **date chip** (tap to browse another day) and the window controls, which follow your workspace's granularity (§8): three **day-part chips** — morning, afternoon, full day — where the workspace books half-days; only *Full day* where it books whole days; **from → to** controls on a minute grid or a free time range; and both under *real hours*.
+- Along the top: the **View** control, which names what you are looking at (*Plan ▾*) and opens the other views — **Day**, **Week** and **Month**, for exploring rather than booking (#1301); a **map / list** toggle (the list shows the same seats as rows), the **date chip** (tap to browse another day) and the window controls, which follow your workspace's granularity (§8): three **day-part chips** — morning, afternoon, full day — where the workspace books half-days; only *Full day* where it books whole days; **from → to** controls on a minute grid or a free time range; and both under *real hours*.
 - The canvas **auto-fits** your floor when it opens or when you rotate the device; **pinch to zoom** or use the **+ / −** buttons, drag the **scrollbars** along the edges, and tap the **fit** button to re-centre.
 - Pick the floor from the **level rail** on the right (1, 2, …); its **layers icon** acts on the whole level (below). In **landscape**, the controls move into a side panel so the plan fills the screen — handy on tablets.
 
@@ -109,7 +111,8 @@ Booking from the plan:
 - **Check-in on a reservation**: checking in means *you are there*. Under half-days, full days and real hours **any arrival on the booking's own day** opens the window — at 10:00 you can already check in on your 12:00 afternoon. On a minute grid the window opens 15 minutes before your start, or one grid step before it when that step is longer (so 5- and 15-minute grids keep the 15 minutes, an hourly grid opens an hour early). It closes when the reservation ends; outside it the button is disabled and says when it opens. Admins can check in a member standing at their seat (while *booking for others* is on).
 - **Check-out**: manual — and it **truncates the booking to now**, so the seat frees immediately for everyone else. It is **personal by default**: an admin (the owner included) can only end someone else's check-in once *Admins may check members out* is on (§8). With **auto check-in/out** enabled, forgotten bookings close themselves — the sweep runs on every read, so a morning booking left open is completed at its own end from 12:01 onwards, not at midnight.
 - **Whole spaces**: **double-tap** a desk, a room, or an empty stretch of floor — or tap the **layers icon** on the level rail — to act on the **whole table, office or level**. **One sheet** holds all of it: the space's name, the period picker (e.g. *Thu, Aug 6 10:13 → 12:00*) with the same repetition options as a seat, an optional **For the member** selector for admins booking on someone's behalf, and the confirm button.
-- **Make not reservable**: on the booking sheet, owners and admins (with *Admins may block seats*) take the seat out of service from now on — it reads **blocked** on the plan until it is released again in the editor's seat sheet.
+- **The booking sheet** keeps the booking in view: place, date, time and **Reserve**. **Repeat** and, for operators, *Make not reservable* wait behind **More options** (#1301). Once booked, the confirmation offers **Details**, which opens the new reservation with what you can do next: check in, move, cancel.
+- **Make not reservable**: under *More options* on the booking sheet, owners and admins (with *Admins may block seats*) take the seat out of service from now on — it reads **blocked** on the plan until it is released again in the editor's seat sheet.
 - **Time scroller**: pick a from→to window (or Morning / Afternoon / Full day, depending on the workspace granularity) to see occupancy at any future moment.
 - Seats can carry **accessories** (monitor, standing desk…), some with a per-half-day supplement that shows up on your statement.
 - Bookings count against your **monthly days** (§9) — the app blocks or bills you past your plan, depending on what the owner configured for you. One exception: a booking lying **wholly outside the working hours** may be free or exempt, depending on the workspace's outside-hours policy (§4b).
@@ -247,6 +250,38 @@ now, and for an administrator, who it is for. The sheet only proposes —
 every rule is checked by the server when you confirm, so a place that
 was taken a second ago is refused here rather than double-booked.
 
+### 4c. Save a booking to your own calendar (#1643)
+
+Every surface that opens one of **your own** bookings — the plan, Day,
+Week, the calendar timeline — offers **Save calendar file**. It writes a
+standard `.ics` file (RFC 5545) that any calendar imports: Google, Outlook,
+Apple, Thunderbird, or your phone's. Before anything is saved you see
+exactly what the file will say — the booked space, the time, the space's
+name as the location, the status — and, under *File contents*, the file
+itself.
+
+**What the file carries, and what it never does.** The time as an
+instant (in UTC, so it lands at the right hour in your calendar wherever
+you are and across a clock change), the booked space, the workspace name,
+and *Confirmed* or *Cancelled*. Nothing else: no amount, no name, no
+e-mail address, no note, no link, no invitation to anybody — and a
+cancelled booking is exported as cancelled, never as a live event.
+
+**A snapshot, not a subscription.** The file describes the booking as it
+is at the moment you save. If the booking is moved or cancelled later,
+a file already saved or shared does not change, and a file you shared
+cannot be taken back. Saving the same booking again produces a file with
+the same identifier, so most calendars replace the earlier event rather
+than adding a second one — though that is the importer's decision, not
+the app's. If the booking changed between the preview and your tap on
+*Save*, nothing is written: the preview refreshes and asks you to look
+again.
+
+The file lands in your downloads (on a device: the Downloads folder; in
+a browser: wherever your browser puts downloads). It is a **feature** an
+owner can switch off under *Settings → Features*; it is on by default.
+Nothing is written to any calendar by the app itself, and nothing syncs.
+
 ## 5. Calendar (Calendar tab)
 
 The month at a glance, with two scopes and two shapes:
@@ -372,9 +407,19 @@ switch could not have expressed "owners yes, admins no".
 
 ## 8. For owners: the editor & settings
 
-All administration lives under **Settings → Administration** — *Coworking space* (the workspace settings), *Members & plans*, *Availability*, *Role management*, *Billing & reports* (the invoicing hub with the report editor and reminder rules in its header), *Payment instructions*, *Online payments*, *RFID / NFC badges*, *Services*, *Accessories*, *Billing*, *Features*, *Validation rules* and *Workspace ID & QR*, in the order the screen lists them (some ride their feature: *Accessories*, *Online payments*, *RFID / NFC badges*…). One rule to know: **a feature's settings entry only appears while that feature is enabled** — switch *Online payments* off in **Features** and its configuration screen disappears with it (and comes back when you re-enable it). The **Features** entry itself is always there, so you can always switch a module back on.
+Administration lives in three sections of **Settings**, each entry shown only to whoever holds the permission it needs (#1307): **This workspace** — *Coworking space* (the workspace settings), *Availability*, *Billing*, *Services*, *Accessories*, *Billing & reports* (the invoicing hub with the report editor and reminder rules in its header), *Number sequences*, *Payment instructions*, *Validation rules* and *Features*; **Administration** — *Members & plans*, *Online payments*, *RFID / NFC badges*, *Sites* and *Workspace ID & QR*; **Governance** — *Role management*, *Deployment* and the space's environment (some ride their feature: *Accessories*, *Online payments*, *RFID / NFC badges*…). One rule to know: **a feature's settings entry only appears while that feature is enabled** — switch *Online payments* off in **Features** and its configuration screen disappears with it (and comes back when you re-enable it). The **Features** entry itself is always there, so you can always switch a module back on.
 
-**Country, currency, time zone (#711).** The country picker now covers the 32 countries the app can declare tax in (EU-27, Switzerland, Norway, the UK, the US and Canada). Currency is a **picker** of the codes the app can format — each with its symbol, and each with the right number of decimals: a yen has none, a dinar has three, and every amount, invoice and online payment respects that. Time zone is a **searchable list** of the IANA zones the clock can actually install; a typo can no longer save.
+**Creating a workspace, step by step (#1303).** Onboarding walks through **Name → Where → Start from → Confirm**. *Where* holds the country (preset from this device), currency, time zone, whether the space is for trying things out or real, and the dev/prod pair; *Start from* is the template gallery. **Back** keeps everything already typed. *Use the suggested settings* on the first step jumps straight to **Confirm**, which lists exactly what will be created before **Create workspace**. If a template cannot be applied, the confirm step offers **Create without a template**, so nobody is left stuck. Before anything is created, **Confirm** also names what the chosen template sets up (*Sets up: Space & plan, Wording…*). If this server cannot apply the template at all, it says so there: **Create workspace** stays disabled and **Create without a template** is offered instead.
+
+On small screens, enlarged text or with the keyboard open, the creation form and its actions scroll together when needed. The current step stays readable and Back keeps your draft (#1653).
+
+Back and Escape return to the previous step. Leaving a populated draft asks whether to keep editing or discard; an untouched form exits directly. Template filters scroll horizontally so long labels leave room for results (#1653).
+
+Create workspace keeps its label while sending and accepts one request at a time. If the result cannot be confirmed, an inline message keeps your draft available for a retry of the same request; leaving a view never cancels a server write (#1653).
+
+Suggested steps are marked as skipped, rather than completed. Open the current-step heading to review progress on a small screen. Moving back preserves the draft; transitions respect reduced motion (#1653).
+
+**Country, currency, time zone (#711).** The country picker now covers the 32 countries the app can declare tax in (EU-27, Switzerland, Norway, the UK, the US and Canada). Currency is a **picker** of the codes the app can format — each with its symbol, and each with the right number of decimals: a yen has none, a dinar has three, and every amount, invoice and online payment respects that. Time zone is a **searchable list** of the IANA zones the clock can actually install; a typo can no longer save. **A new workspace starts in your device's country (#1303):** its currency and time zone come with it, all three editable before you create — `fr_CH` proposes Switzerland, a phone set to German proposes Germany, and anything the catalogue does not know proposes France.
 
 
 ### The space editor
@@ -485,6 +530,8 @@ The start and end of the working day. With the granularity, they decide
 what a half-day is — which is the unit every allowance, every quota and
 every invoice line counts in.
 
+**Where the hours came from (#1307).** A chip under the heading says whether the hours are the *Product default*, came *From template «…»*, or are a *Workspace setting*. **Reset to template** puts back the hours the last applied template delivered; **Reset to product default** removes the workspace's own hours. Editing stays in the fields below.
+
 <!-- anchor: user.workspace.availability.closure-days -->
 #### Closure days
 
@@ -531,9 +578,11 @@ message is the rule.
 
 ### Features
 
+**Processes first** (#1327). The screen opens on one card per business process — *Workspace & access*, *Billing & payments* and the rest — rather than on a hundred switches. Each card says its state in words beside an icon: **Active** (every feature of the process works), **Partial** (some do), **Available** (none is on yet) or **Needs attention** (a feature is switched on but waits for a prerequisite that is off). It counts the active subprocesses and the features that are on, and warns when switching the whole process on would also need a feature from another process. Tap a card to see its subprocesses and what each feature is doing; tap a feature to reach its switch. One search field reaches processes, subprocesses and features, and shows each result under its path (*Workspace & access › Physical access*); the chips **All**, **Active**, **Available** and **Needs attention** narrow the cards — a partial process counts as both active and available. The **Switches** view, above the list, keeps every switch, their search and the **Changed** chip. **Switch a process on or off (#1329).** Opened, a card offers **Switch on** and **Switch off** for the whole process and for each subprocess. Both open the same preview before anything is written: what is switched, what is *also needed* and pulled in from another process, what *works again* because its prerequisite comes back, and what is *already on*. Switching off something other features still need is refused first: you choose to keep everything as it is, to switch off what you asked for and keep the dependants' settings (they stop working until the prerequisite returns), or to switch the dependants off too. The write is made against exactly what the preview showed; if someone changed the features in the meantime, nothing is written, the preview is refreshed and you are asked again. The app reports success only once it has read the result back. **What a feature is, and why it is on (#1328).** Tap a feature on a card and it is explained before anything changes: its place (*process › subprocess*), what it provides, what it **requires** (with *in ‹process›* when the prerequisite lives elsewhere), what **uses** it, and why it is on or off right now — *switched on*, *switched on and needed by …*, or *held back: it needs …, which is off*. The technical key sits behind **Technical details**. **Change it among the switches** takes you to its switch.
+
 <p><img src="images/features-tree.jpg" width="240"></p>
 
-*The Features screen: every module with its description; an indented child needs its parent.*
+*The Features screen's Switches view: every module with its description; an indented child needs its parent.*
 
 Switch whole modules on or off per workspace — each toggle carries its description right on the screen: calendar tab, events tab, notification feed grouping, money tab, services, accessory supplements, online payments, invoices, admins issue invoices, invoice PDF template, payment reminders (dunning), VAT management, VAT declarations, e-invoice delivery to the customer, PDF export, series booking, booking for others, push notifications, admins may block seats, table/desk & level reservations, admins may assign levels, kiosk mode, RFID/NFC badges, QR badges, kiosk member photos, members directory, WhatsApp integration, space QR codes, chair NFC tags, member photos on the plan, co-owners, auto check-in/out, data export (Excel), working hours, booking policies, member notifications, document library, member reports, booking deletion requests, role management, plan-object deletion, contextual help hints, and interface animations. Switching a module off removes *all* of its screens and buttons for every member.
 
@@ -563,9 +612,9 @@ Tap a member to open their **management sheet** — every per-member action in o
 
 *Members & plans: e-mail, plan share and role chips per row; megaphone, add and filters in the app bar.*
 
-<p><img src="images/member-management-sheet.jpg" width="240"></p>
+<p><img src="images/member-management-sheet.jpg" width="240"> <img src="images/member-add-service.jpg" width="240"></p>
 
-*A member's management sheet — every per-member action in one place.*
+*A member's management sheet — every per-member action in one place — and the Add-a-service dialog beside it, naming the service, the quantity and the month it lands in.*
 
 <p><img src="images/member-management-sheet-self.jpg" width="240"></p>
 
@@ -574,6 +623,97 @@ Tap a member to open their **management sheet** — every per-member action in o
 <p><img src="images/member-subscription.jpg" width="240"> <img src="images/member-reservation-limit.jpg" width="240"></p>
 
 *The subscription dialog (the member's percentage) and the reservation-limit dialog (the cap on open reservations).*
+
+#### The workspace library
+
+*Settings → Workspace library* (#1120), when the feature is on.
+
+**Start from the library.** Search by name, description or tag, and narrow with the tag chips — the two combine, and a card says what the template gives: its plan in numbers, *with its settings* when hours, prices or rules travel too (#1280). Every template you may see — the built-in
+one, the public ones, and the ones somebody shared with your e-mail
+address. *Preview changes* shows, group by group, what the template would do here: **New** groups are ticked, groups that would **change what you have** are offered but left unticked, groups **already the same** have nothing to apply, and a group that **needs attention** says why and cannot be chosen. **Apply N changes** applies exactly what is ticked — never the whole template — and prices or roles ask once more. Applying a newer version of a template you applied before marks what you changed since as **Customized here** and leaves it unticked, so an update never quietly undoes your own choice. Under a group that switches features, the preview lists each switch by its **business process** — *Billing & payments: Invoicing on* — the same processes the Features screen shows; the template still carries feature keys, and the app writes exactly the change-set it previewed (#1330). Levels, rooms, desks and seats merge **by name**; nothing you already have is removed.
+
+**Your templates.** *Save this space as a template* snapshots your floor
+plan. Prices, plan images and your site's address are stripped before it
+is stored. The sheet asks **what travels** — tick the groups to publish, a template of opening hours alone is fine — and says what **never** leaves the space (bank details, sites and their addresses, legal identifiers, invitation texts, document links and designs) and **which names go with the plan**, because rooms and desks merge by name and so cannot be hidden. Add **tags** so others find it (#1280). Each template is **Only me** until you say otherwise:
+*People I invite* (by e-mail — the invitation works the moment that
+address signs in, and nothing is revealed about whether it already has
+an account) or *Everyone*, which puts it in the library.
+
+**More than a plan** (#1276). A template also carries how the space
+works: opening hours and booking rules, tariffs, services, packages,
+accessories, validation rules, the role matrix, reminders, closure days,
+number formats (never the counters), the lexicon and the feature profile.
+What belongs to your space alone never travels — sites and their
+addresses, your legal identifiers and VAT number, legal mentions, bank
+details, invitation texts, document links and document designs. The
+server strips them before the template is stored, whatever the app sent.
+Applying merges: closure days, your prices on the plan and anything
+else the space already has stay where they are. One exception: a fee schedule the template carries replaces yours as
+a whole, because its bands cover 0–100 % together and two schedules
+cannot be interleaved. Saving again under the same name
+updates the template and raises its version, and every application is
+recorded with what the space held before. A template made by a newer
+DesKilo that this server does not understand is refused, never
+half-applied.
+
+Two templates are built in: **A tiny space** (two levels, eight seats) and **Association de coworking (France)**. The second is what a French coworking association usually needs from day one: half-days from 07:00 to 13:00 and 13:00 to 19:00, Monday to Friday; this year's and next year's public holidays for the workspace's country as closure days (never in a month already invoiced); subscriptions at 50 % and 100 % charged 50 € and 100 €; no VAT; French as the workspace language, with the association's own words (*Place*, *Étage*, *Réservations*); validations taken in the calendar, with the events tab and the members directory switched off; and two levels ready to book (#1282). Country, currency and time zone always come from onboarding.
+
+A new space always starts with a room, whatever this feature says:
+onboarding offers *Start from* with the built-in template selected.
+
+#### Core and Platform
+
+The Features screen has two sections (#1063).
+
+**Core** is what every space needs — the floor plan, bookings, members,
+memberships, the ledger, payments, invoices, basic administration. A new
+space starts with it on.
+
+**Platform** is everything a sophisticated operator needs and nobody else
+does: VAT groups and rate versions, e-invoicing, the report designer and
+positioned layouts, several sites, the dev/prod pair and deployment,
+kiosk and badges, managed profiles, validation quorum. A new space starts
+without it, and you switch on what you actually run.
+
+Nothing is removed and nothing is hidden — every switch is still there,
+in the Platform section, live. The change is only about what a space
+meets before it has asked for anything.
+
+**A space that already exists keeps exactly the features it has.** The
+tiers decide what a *new* workspace is created with; they never reach
+backwards.
+
+#### Which environments an invitation gives
+
+When your space has a production twin, the invitation sheet asks one
+question: **Also give access to production?** (#1119)
+
+They join the test space either way. Production is added on top, never
+instead — the test twin is where you try things out, and somebody who
+existed only in production could not be rehearsed against.
+
+The role still decides. If the role you are inviting does not hold
+*Access production*, the invitation refuses to be created and says so,
+rather than failing later when the person redeems it. An invitation never
+grants what the role matrix withholds.
+
+Switch it on in *Settings → Features → Choose the environments a person
+is activated on*; it ships off, and invitations made before it redeem to
+the test space exactly as they did.
+
+#### How a membership began
+
+Each member carries one discreet line saying how they got here (#1110):
+**Founded this space**, **Joined by invitation**, or **Profile created by
+an admin**.
+
+It is a fact, not a status, and it changes nothing about what somebody
+may do. A profile an admin created and handed over keeps saying so after
+the person takes it over — the date of the handover is a separate thing.
+
+Who sees it: the member themselves, and anyone who manages members.
+Nobody else. Switch it on in *Settings → Features → How each member got
+here*; it ships off.
 
 <!-- anchor: user.members.subscription -->
 #### A member's subscription
@@ -815,6 +955,8 @@ The workspace's own screen, top to bottom:
 
 </details>
 
+**One Save, all or nothing (#1451).** **Save** writes the whole form in one step: country, currency and time zone, the WhatsApp group, the address, the workspace language, the invitation templates, desk transparency and how a new member starts. If any of it is refused, none of it is kept. If someone else changed these settings while you had the form open, nothing is saved, the app says so, and what you typed stays on screen. Pressing Save again after a lost connection does not save anything twice.
+
 <!-- anchor: user.workspace.settings.country -->
 #### Country
 
@@ -837,6 +979,11 @@ The language the space speaks by default. Invitations are written in it,
 and a document falls back to it when the reader has no language of their
 own.
 
+It is **not your own app language**. That one lives in *Settings →
+Language*, it changes what **you** see, and nobody else is affected by
+it. This one belongs to the space and changes what the space **writes to
+other people**.
+
 <!-- anchor: user.workspace.settings.address -->
 #### Letterhead address
 
@@ -857,6 +1004,68 @@ else: without it a message stays in the app's own inbox.
 The text an invitation carries, per language. Write it once and every
 invitation in that language uses it; the code and the link are added by
 the app, so never paste one into the text.
+
+**Message language** above the box says which of the five drafts is on
+screen. It is not a setting: nothing about it is saved, and it opens on
+the workspace language every time.
+
+<!-- anchor: user.workspace.settings.wording -->
+#### Wording
+
+The words this space uses for the product's own terms. Rename a seat,
+the legend labels, the tabs or the booking words — per language — and
+everything else keeps the product's own wording.
+
+The product's word is always shown beneath your own, so you can see
+what you are replacing. **Reset** removes your word rather than saving
+the product's in its place: a term you have reset follows the product
+when its wording later changes.
+
+Terms are grouped by where they appear, not listed by name — two of
+them read *Reserve* in English and the group is what tells them apart.
+
+<!-- anchor: user.workspace.settings.colours -->
+#### Colours
+
+*Settings → Workspace → Colours*, with *Workspace colours* switched on
+(*Settings → Features*). Pick one of the eight colours or type any
+`#RRGGBB`, and the screen shows what it does before you save: the light
+and the dark theme the app derives from it, side by side.
+
+The app keeps its own contrast guarantees whatever colour it is given.
+Where a shade would be too pale to read on a surface, the app deepens
+that shade — the hue is yours, the legibility is the product's — and a
+colour it could not make readable is refused, naming the pair, and
+nothing is saved. **Product colours** removes your colour rather than
+storing the product's in its place, so this space follows the product
+when its palette later changes.
+
+The colour also arrives with the setup questionnaire's file, an
+imported workspace XML (`brand-color` on `<settings>`) or a template,
+and travels to a twin as the *Colours* group — measured the same way
+before it is stored.
+
+The DesKilo mark, the colours of the seat states and the production
+banner are never a workspace's to restyle.
+
+**Emblem.** The space's own small mark, shown **beneath** the app's name
+in the menu — and nowhere else. Choose a PNG, JPEG or WebP and the app
+redraws it at 512 pixels at most and stores that: the file's own
+metadata, which for a photograph includes where it was taken, never
+leaves your device. **Remove** takes it away. A space without one, or a
+mark that is slow or will not decode, renders exactly as it always has.
+
+The mark never replaces the DesKilo logo, and it is not shown on the
+profile switcher, where the coloured circle says whether a space is a
+real one or a place to try things out — a safety signal is not a
+branding opportunity.
+
+**Room colours.** Under the brand colour, *Room colours* paints the plan
+with your own fills instead of the product's eight. Add up to eight —
+the order is what the plan reads, so a room keeps its colour when you
+add another — tap one to remove it, and **Product colours** hands the
+palette back. Leave it empty and the plan looks exactly as it always
+has.
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 #### Desk transparency
@@ -910,6 +1119,14 @@ The operational data — members, reservations, usage, invoices, payments —
 as a spreadsheet, for the analysis the app does not do. It is an export,
 not a transfer: nothing reads it back.
 
+It arrives as **one ZIP** (#1310): `workspace.xlsx`, a `manifest.json`
+that states how many rows each tab holds, which schema version the data
+came from and a SHA-256 for every file, and `files/` with the space's own
+stored files — plan backgrounds and images, the report images. Every table
+is read to its end; an export that cannot be complete fails with a message
+instead of saving less. Accounts do not travel: people re-join and claim
+their profile on another server.
+
 ### Space QR codes & whole-space reservations
 
 Four steps turn "scan the code on the desk" into the daily booking flow (§4a):
@@ -931,7 +1148,7 @@ Make sure the community never depends on one account:
 
 ### Role management
 
-One central matrix decides **which role holds which permission** — manage roles, manage members, validation policies, workspace settings, issue invoices & match payments, view finances, documents, services, approve expenses, view and manage commercial agreements. Open it under *Settings → Administration → Role management* (its feature flag must be on):
+One central matrix decides **which role holds which permission** — manage roles, manage members, validation policies, workspace settings, issue invoices & match payments, view finances, documents, services, approve expenses, view and manage commercial agreements. Open it under *Settings → Governance → Role management* (its feature flag must be on):
 
 - The **owner always holds every permission** — the row is locked.
 - Whoever holds *Manage roles & permissions* edits the other rows. A **co-owner** starts with everything ("co-owner can have less" — the owner removes what they want); an **admin** starts with today's admin abilities; a **member** with none.
@@ -1078,6 +1295,10 @@ Your ledger answers *what do I owe, what am I owed* — and *how much can I stil
 - **Blocked** (default) — no more bookings; ask an admin, or request **extra half-days** right from the Finances tab (validators approve; approved days still bill at the overage rate).
 - **Pay-as-you-go** — you can keep booking; each extra day bills at your fee tier's overage rate (shown on the card).
 - **Packages** — tap **Buy a package** and pick one of the owner's day packs; your days increase immediately and the price lands on this month's bill.
+
+A member can also have **no subscription** — a visitor who comes now and then (#1279): no monthly fee, no subscription line on the invoice, and no included half-days, so bookings need a package or credits. **No subscription** and **Pay-as-you-go** never combine, because that would book for free; the app and the server both refuse the pair.
+
+**Carnets** (Features → *Carnets*, under invoicing; off by default) are prepaid half-days (#1279). The owner defines them in **Billing** (name, half-days, price, and a validity in months, or none, so they never expire), and whoever issues invoices sells one from a member's page. The sale is charged **once**, on that month's bill. After that, every half-day a member books beyond what their subscription includes is taken from their carnets, soonest-expiring first, across as many months as it lasts; cancelling a booking gives its half-day back. Spending posts nothing to the bill, and a half-day a carnet covered is never billed as overage too. The member page shows how many half-days are left.
 
 **The actions, grouped by meaning:**
 
@@ -1335,7 +1556,7 @@ The **form of address** is a field in your personal information: *Mr*, *Ms*, or 
 
 **An invoice already issued never changes.** It carries the rates, the identity and the amounts it was signed with — that is what makes it an invoice. If a document has to carry new figures, mark it **erroneous** and issue a **replacement**: the correction chain is visible on both documents, which is exactly what an audit wants to see.
 
-**How documents are numbered (#925).** Each journal — invoices, credit notes, VAT declarations, member numbers, payment references — has its own **series**, taken in the database the moment a document is issued: gapless (a document that fails takes nothing), exact however many admins issue at once, and on the year of **your** timezone, not UTC. The owner sets the format on one screen, *Settings → Number sequences*: prefix, year or month, digits, when the counter restarts, with a preview of the next number. The format applies to what comes next; an issued document never changes, and the counter can be raised but never lowered.
+**How documents are numbered (#925).** Each journal — invoices, credit notes, VAT declarations, member numbers, payment references — has its own **series**, taken in the database the moment a document is issued: gapless (a document that fails takes nothing), exact however many admins issue at once, and on the year of **your** timezone, not UTC. The owner sets the format on one screen, *Settings → Number sequences*: prefix, year or month, digits, when the counter restarts, with a preview of the next number. The format applies to what comes next; an issued document never changes, and the counter can be raised but never lowered. **A series never repeats a number (#1320):** it restarts at most as often as it prints its date — no date never restarts, the year restarts at most every year — so the screen offers only those restarts. Changing the restart takes effect at the next period, never inside this one, and removing the date from a series that already issued numbers needs a new prefix or suffix in the same step.
 
 **Invoicing a business in another EU country (#895).** A workspace that charges VAT does not charge it to a **business in another member state**: that customer self-assesses the tax (art. 196). When the customer's profile carries a VAT number and a country different from yours, the invoice is issued **without tax**, states the category the norm wants (AE) and prints the statutory mention — *Autoliquidation*, *Steuerschuldnerschaft des Leistungsempfängers*, whichever your country speaks. The price stays the tariff: nothing is added, nothing is taken off. The e-invoice check refuses to send such a document until the customer's VAT number is there, since it is what proves the tax is theirs. A workspace that never invoices businesses abroad turns the whole thing off on *Legal identity → Reverse charge for EU businesses*.
 
@@ -1676,11 +1897,11 @@ Your personal screen, top to bottom:
 **Region & formats (#711).** How *you* read what the workspace shows: **numbers & dates** in a region of your choice (`fr_CH`, `en_GB`, `de_AT` … independent of the app language), the **clock** (24h, 12h, or whatever that region does), and whether times show in the **workspace's zone** — the one bookings are made in, and the default — or **your device's**, labelled wherever the two differ. A preview line shows the three choices added up. The currency is always the workspace's; only its spelling is yours. Stored on your profile, so it follows you across devices.
 
 - **Profiles** (§1) and your **photo** (tap to change — pick or remove). On a workspace with several sites, the profile also names your **home site** — the address your documents carry and the levels that are yours by default — and a tap on it lets you switch site yourself (#974).
-- **Members** — a shortcut into the directory; **WhatsApp** — your number, visible to fellow members only if you set it; **Status** — a free line (40 characters) shown in the directory; **Address** — your postal address (printed on your invoices), country and optional VAT number.
-- **Help** — the built-in guide, in your language; **My badge** (§8); **Linked accounts** — attach a Google sign-in to your email account; **Documents** — the workspace's document library (§11d).
-- **Preferences** — **Language** (system default or one of five), **Theme** (system / light / dark), **Navigation** (default for the device, the classic bottom bar with the round button, or the menu like the web — on the web the menu is the only navigation, so the choice is not offered there), **Demo mode** (on this device every name, e-mail, phone and postal address on screen is blurred in place — the real text, softened until unreadable, the layout untouched — so screenshots and recordings carry no personal data; nothing is hidden and every form stays editable), **Default booking period** (the window the booking sheets open on, so your usual half-day or from–to is already filled in), **Scan with the front camera** (for wall tablets), and **Show help hints again** — which brings back every contextual tip you dismissed. Those tips are small carousels on the forms themselves: swipe forward and back through several *astuces* per screen, each with a *Learn more* link that jumps straight to the matching section of this guide. Your WhatsApp number lives up in this screen too (§6).
-- **Advanced** — the push-notification status of this device, the workspace-wide **Developer mode** switch and the **Developer** trace screen (§8 payments).
-- **About** — the app version, the author (Florian DITTGEN), the open-source licence (0BSD) with the source on GitHub, the privacy policy, a bug-report/feature link, and how to **support the project** (PayPal, Revolut).
+- **My account** (#1307) — who you are and how the app speaks to you, on every workspace: your **photo**; **Personal information** (or **Address**) — your postal address (printed on your invoices), country and optional VAT number; **WhatsApp** — your number, visible to fellow members only if you set it (§6); **Region & formats**; **Linked accounts** — attach a Google sign-in to your email account; **My badge** (§8); **Language** (system default or one of five); **Theme** (system / light / dark); **Navigation** (default for the device, the classic bottom bar with the round button, or the menu like the web — on the web the menu is the only navigation, so the choice is not offered there); and **Show help hints again** — which brings back every contextual tip you dismissed. Those tips are small carousels on the forms themselves: swipe forward and back through several *astuces* per screen, each with a *Learn more* link that jumps straight to the matching section of this guide.
+- **My membership** — your standing in *this* workspace: **Status** — a free line (40 characters) shown in the directory; **Default booking period** (the window the booking sheets open on, so your usual half-day or from–to is already filled in); your **Payment conditions**; **Documents** — the workspace's document library (§11d). The directory itself is the **Members** destination of the bottom bar, not an entry here.
+- **This workspace**, **Administration** and **Governance** — only for whoever holds the permission each entry needs (§8): how the space works, running its people and devices, and what the space is.
+- **Advanced** — this device: the **server** it talks to, its push-notification status, **Scan with the front camera** (for wall tablets), the workspace-wide **Developer mode** switch, the **Developer** trace screen (§8 payments).
+- **Help & about** — **Help**, the built-in guide in your language; the app version, the author (Florian DITTGEN), the free-software licence (AGPL-3.0-or-later) with the source on GitHub, the privacy policy, a bug-report/feature link, and how to **support the project** (PayPal, Revolut).
 - **Sign out**.
 
 ### 11k. Your own texts, per language (#880)
@@ -1696,11 +1917,15 @@ By default the app talks to its own server, and nothing here needs your attentio
 3. **Copy the credentials**: in the Supabase dashboard, *Project Settings → API keys* holds the **Project URL** and the **publishable key** (the publishable key is meant to ship in a client; the server's row-level security is what protects the data).
 4. **Enter them** in Settings → Server — paste each field, press **Test the connection**, then **Save**.
 
-**Create a new instance (#977).** The Server screen also carries a wizard for people who run a coworking space, not a database. Create a free account at supabase.com, make a personal access token there (Account → Access Tokens) and paste it into the wizard: it lists your organisations, creates the project in the region nearest to your space (or takes an existing empty one), installs every migration of the app in order with a progress bar, deploys every function, switches e-mail confirmation on with the app's links allowed, and finally points this device at the new server — the QR on the Server screen then brings the members. Every step can be retried on its own; the token is never stored. People who prefer a terminal get the same builder as `dart run tool/instance.dart create --token … --org … --name …`.
+**Create a new instance (#977).** The Server screen also carries a wizard for people who run a coworking space, not a database. Create a free account at supabase.com, make a personal access token there (Account → Access Tokens) and paste it into the wizard: it lists your organisations, creates the project in the region nearest to your space (or takes an existing empty one), installs every migration of the app in order with a progress bar, deploys every function, switches e-mail confirmation on with the app's links allowed, and finally points this device at the new server — the QR on the Server screen then brings the members. Every step can be retried on its own; the token is never stored. Each migration is recorded as it installs (#1314), so a closed app or a lost connection resumes where it stopped and never runs a migration twice, and the doctor (`dart run tool/instance.dart doctor`) reads the schema as sound. An instance built before that recorded nothing: `dart run tool/instance.dart record --ref … --through <NNNN>` marks the migrations it already has without running them. People who prefer a terminal get the same builder as `dart run tool/instance.dart create --token … --org … --name …`.
+
+**Using an existing project (#1308).** Choosing one of your existing projects first reads what it holds, without changing anything: an empty project is installed in full; a DesKilo schema with a version is only **upgraded** with the migrations it lacks (or needs nothing when current); an install that stopped part-way resumes. A project whose public schema holds tables DesKilo never creates, that runs another Postgres major, that is not healthy, or whose migrations were recorded by other tooling **needs attention**: the reason is shown, nothing runs, and *Choose another project* goes back to the list. The same read finds the functions the project already has and whether its sign-in settings already pass, so reopening the wizard on a half-built project deploys only the missing functions and skips a sign-in step that is already right. Before the device uses the new server, the last step runs the **security check** (the same doctor as `dart run tool/instance.dart doctor`): *Protected* lets you continue, an alarm keeps **Use this instance on this device** off and names what to fix, and a warning is shown without blocking. A personal access token reaches your whole Supabase account while it lives, so the wizard says so before you paste it and reminds you at the end that you can revoke it — DesKilo kept no copy.
 
 The test says which part is wrong rather than just failing: *could not reach that address*, *the key was refused*, or *the tables are missing* — that last one means the project answered but step 2 has not been done yet.
 
 **Members don't type any of this.** Once the owner's device is on the community's server, the **QR button** on that screen shows a code; every member scans it in their own Settings → Server and lands on the same instance.
+
+**Who owns the server, and is it current (#1309).** For a project of your own the screen names it — *Your Supabase project ‹ref›* — and says who owns it: your Supabase organization. The project was created there with your own token, which the wizard held only in memory, so DesKilo keeps no access to it and cannot orphan it. **Open in Supabase** goes to that project's dashboard, where Supabase asks you to sign in. A version line compares the server's schema with what this app needs: *Up to date*, or *Needs an update* with the way to apply only what is missing. After a successful test the time of the last one is shown. **Use the app's server** changes this device only and never touches your Supabase project. **Run a full check** on the same screen runs the security check the setup wizard uses, on demand: paste a personal access token for that check only, and the screen answers *Protected* or *Attention required* with the findings. The token is used for that check and never stored.
 
 Switching signs you out and takes effect when the app is next opened — the session belonged to the other server. **Use the app's server** returns to the default at any time.
 
@@ -1792,13 +2017,91 @@ Whether the app navigates by a bottom bar or a side rail. On a wide
 screen the rail gives the plan more room; on a phone the bar is easier
 to reach.
 
-<!-- anchor: user.profile.settings.demo-mode -->
-### Demo mode
+### My account instead of Settings (#1598)
 
-Replaces the names and amounts on screen with plausible ones, so a space
-can be shown to a visitor without showing anybody's business. It changes
-the display only: nothing in the data is touched, and nothing you do
-while it is on behaves differently.
+A space can decide that a member who administers nothing meets **My
+account** where the **Settings** gear is — in the bar at the top, and in
+the menu on a wide screen. It is the same screen behind the same tap:
+your profile and your photo, your membership, your language and regional
+preferences, your privacy and data rights, Help, switching profiles and
+signing out are all exactly where they were. Only the name and the icon
+change, so nobody has to look for their own account behind a word that
+sounds like somebody else's settings.
+
+Anyone a role entrusts with something — an owner, a co-owner, an
+administrator, or a member one of this space's own roles delegates to —
+keeps **Settings** and everything it opens. The entry follows the
+permissions rather than the title, so a delegation made this morning
+shows up without restarting the app.
+
+It is a name, not a lock. Nothing is taken away and nothing is given:
+the administration screens refuse exactly the people they always
+refused, whether they are reached from a menu or typed in as an address.
+
+Owners switch it on under *Settings → Features*. A space that leaves it
+off keeps the gear precisely as it is today.
+
+### MCP interface (#1607)
+
+A space can make the **MCP interface** available, so that an AI
+assistant can be connected to DesKilo. The switch is availability and
+nothing more: turning it on enrols nobody, approves no request, grants
+no role and registers no client. A person who wants to use it still
+needs a grant the owner configures **and** the instance administrator
+approves — two distinct steps, even when one person holds both hats —
+and every operation the assistant performs keeps answering to the
+permissions, features and rules the app already applies. While it is
+off, the MCP entry points are hidden and calls are refused; existing
+grants stay visible and can be revoked. The switch travels with a
+template like any other feature; grants, approvals and consents never do,
+so enabling it on a copy of a space opens nothing. Owners switch it on
+under *Settings → Features*; it is off by default.
+
+### The demo workspace
+
+An invented workspace anybody can open from the sign-in screen, without
+an account. It has its own people, its own bookings and its own bills,
+and a **Reset** that puts everything back exactly as it was. **View as**
+looks at the same space as a member, an administrator or the owner, so
+you can see what each of them sees.
+
+Nothing done inside it reaches a real workspace, and nothing leaves the
+device. Leaving forgets the session, and so does closing the app: the
+next visit starts from the same invented space.
+
+It is not a way to show a **real** space without showing its members.
+Everything in the demo is invented, so there is nothing to hide; a real
+workspace on screen still shows the real people in it, unless
+**Filming mode** is on — which is the next section.
+
+### Filming mode (#1514)
+
+For the times you have to show the **real** workspace — a support video,
+a screenshot in a guide, a picture for the shop, a slide at a
+conference. Switch **Filming mode** on and every name, e-mail address,
+telephone number, postal address and profile photograph on screen
+belongs to an invented person. The floor plan, the bookings, the seats
+and the amounts stay exactly the ones this space really has.
+
+The substitution happens before anything is drawn, not on top of it, so
+there is nothing that can be forgotten: a screen cannot show a real name
+because no real name ever reaches it. The same member is always the same
+invented person, on the plan, in the directory and on an invoice, so a
+recording still makes sense to follow.
+
+A banner sits at the top of every screen while it is on, so nobody films
+for ten minutes thinking it was active — and nobody works for a day on
+invented names thinking they were real. Switch it off in *Settings →
+Features* as soon as the filming is done.
+
+Two things to know. While it is on, the identity forms refuse to save:
+what they are showing is invented, and saving it would write that over
+somebody's real details. And nothing can hide what a person typed
+— a message, a note, a seat label — so read what is on the screen before
+you film it.
+
+If the picture does not have to be of *this* space, use the demo
+workspace instead: everything in it is invented from the start.
 
 <!-- anchor: user.profile.settings.front-camera -->
 ### Front camera for scanning
@@ -1886,7 +2189,7 @@ Check-in reminders, pending confirmations, expense decisions — and when an adm
 
 **Consent (#751).** The first time an account opens the app — and again whenever this text changes — a consent screen shows the whole of it: what is processed, what is never done, who can see what, who is responsible, how long, your rights, and where to read it again. Nothing else is reachable until you tick *I have read this and I accept* — the acceptance (version and date) is recorded on your account and follows you across devices. Read it again anytime in **Settings → Privacy & data → Your data, your rights**, here in the help, or on the project wiki.
 
-Minimal data: name, email, plan, bookings, ledger. You control your photo, your status and whether your phone number is visible in the directory; on the plan a seat of yours shows an initial, or your photo where the owner enabled member photos. Kiosk badges are stored only as hashes — a lost badge is revoked, not guessed. No tracking, no third-party analytics. Financial history is anonymized, not deleted, on account erasure (bookkeeping retention).
+Minimal data: name, email, plan, bookings, ledger. You control your photo, your status and whether your phone number is visible in the directory; on the plan a seat of yours shows an initial, or your photo where the owner enabled member photos. Kiosk badges are stored only as hashes — a lost badge is revoked, not guessed. No tracking, no third-party analytics. Your ledger rows and invoices are **kept as they are** when you erase your account — they are the workspace's accounting records, not yours to withdraw, and the law requires the community to keep them for the statutory period. What is cleared is your profile: name, photo, WhatsApp number, status, address and VAT id. They are not anonymized; the name on an invoice already issued stays on it.
 
 **GDPR (#719).** DesKilo is built for the EU General Data Protection Regulation: EU-hosted data, no tracking or analytics, access limited by role and enforced on the server, and four rights you exercise yourself in **the shield button in the top bar (Privacy & data)**: **who can see my data** (the rule per category and the people it currently names), **who accessed my data** (a server-written log of every read of your finances or messages by someone else — never skippable), **export my data** (one JSON file, art. 20) and **leave with erasure** (art. 17: your bookings are cancelled, your messages blanked, your profile cleared; accounting records are kept under the legal retention named in the policy, referenced by an id, not a name). Messages are readable only by the people in the conversation, whatever their role; invoices and payments only by you and those with the finance permission.
 
@@ -1959,11 +2262,11 @@ In France the VAT number and the exemption belong to the legal entity; each esta
 Each rate now carries the **fiscal group** of what it taxes: standard, intermediate, reduced, super-reduced, zero, exempt, not subject, **deposit** (outside the VAT base) or **excise-bearing** (beer, spirits, sugar drinks: excise inside the price, standard VAT). *Settings → VAT* shows what falls in each group in your country and the exemption reason a group implies. An association not subject to VAT keeps category O on its documents. A deposit beside taxed lines cannot go out as an e-invoice (EN 16931): the app says so and you issue it separately.
 ### Deployment between the two sides (#988, #990)
 
-Under **Settings → Administration → Deployment** — shown while the *Deployments* feature is on, the workspace has its twin and you hold a deploy permission — the configuration and master data travel between the two sides **entity by entity**: *Identity & legal, VAT, Tariffs, Services, Packages, Accessories, Sites, Booking rules, Validation rules, Role matrix, Reminder rules, Document designs, Document links, Closure days, Invitation templates, Features*. Tick an entity and what it needs is ticked along (services need the VAT rates). **The direction is the side you stand on**: from the development side the button says *Deploy to PROD*, from the production side *Deploy to DEV*. Nothing moves before a **preview** says, per entity, what would be added, changed and removed on the other side; a preview with nothing to do says so and deploys nothing. Every deployment lands in the **journal** — who, when, in which direction, which entities — with **Roll back** on the latest one, which puts back what the other side held before. Members, reservations, ledgers, invoices, payments and events never travel; neither do credentials or document counters. The floor plan keeps travelling through the space file. Since #1004 the **floor plans** deploy too — levels with their site, prices and whole-booking flags, offices, desks and seats with chairs, amenities and accessories, the backgrounds and the plan images — as a **merge**: what the other side has is added or updated, what only this side has is reported and kept, because a seat may hold a booking; badge tags and blocks never travel, and the images are copied along. Since #1010 the **payment instructions** (the bank block an invoice prints) are an entity too, and deploying the **document designs** copies their images — the logo — along, as the plan does. Since #1006 a deployment always goes **into the side you stand on**: on the production side the button reads *Pull from DEV*, on the development side *Pull from PROD* — nothing can be pushed onto the other side by mistake — and after the preview a **confirmation** names the side that is written and the entities before anything moves. It needs the permission of the target direction (*Deploy to production* on the prod, *Deploy to development* on the dev) on the side you stand on. The list is grouped into *Configuration*, *Master data* and *Reports* (the document designs: every report kind, preset and language).
+Under **Settings → Governance → Deployment** — shown while the *Deployments* feature is on, the workspace has its twin and you hold a deploy permission — the configuration and master data travel between the two sides **entity by entity**: *Identity & legal, VAT, Tariffs, Services, Packages, Accessories, Sites, Booking rules, Validation rules, Role matrix, Reminder rules, Document designs, Document links, Closure days, Invitation templates, Features*. Tick an entity and what it needs is ticked along (services need the VAT rates). **The direction is the side you stand on**: from the development side the button says *Deploy to PROD*, from the production side *Deploy to DEV*. Nothing moves before a **preview** says, per entity, what would be added, changed and removed on the other side; a preview with nothing to do says so and deploys nothing. Every deployment lands in the **journal** — who, when, in which direction, which entities — with **Roll back** on the latest one, which puts back what the other side held before. Members, reservations, ledgers, invoices, payments and events never travel; neither do credentials or document counters. The floor plan keeps travelling through the space file. Since #1004 the **floor plans** deploy too — levels with their site, prices and whole-booking flags, offices, desks and seats with chairs, amenities and accessories, the backgrounds and the plan images — as a **merge**: what the other side has is added or updated, what only this side has is reported and kept, because a seat may hold a booking; badge tags and blocks never travel, and the images are copied along. Since #1010 the **payment instructions** (the bank block an invoice prints) are an entity too, and deploying the **document designs** copies their images — the logo — along, as the plan does. Since #1006 a deployment always goes **into the side you stand on**: on the production side the button reads *Pull from DEV*, on the development side *Pull from PROD* — nothing can be pushed onto the other side by mistake — and after the preview a **confirmation** names the side that is written and the entities before anything moves. It needs the permission of the target direction (*Deploy to production* on the prod, *Deploy to development* on the dev) on the side you stand on. The list is grouped into *Configuration*, *Master data* and *Reports* (the document designs: every report kind, preset and language).
 
 ### Environment pairs and the deploy permissions (#987, #989)
 
-A workspace is now created **together with its twin**: the development side and the production side share the same name, country, currency and time zone, you own both, and **Profiles** shows the couple as **one card with two chips, DEV and PROD** — tap a chip to switch sides. A workspace created before the pairs, or created alone (untick *Create the development and production pair*), gets its twin on demand under **Settings → Advanced → Create its twin**: the configuration is copied once, and nothing else. The couple is switched off with the *Environment pairs* feature, which leaves two ordinary entries.
+A workspace is now created **together with its twin**: the development side and the production side share the same name, country, currency and time zone, you own both, and **Profiles** shows the couple as **one card with two chips, DEV and PROD** — tap a chip to switch sides. A workspace created before the pairs, or created alone (untick *Create the development and production pair*), gets its twin on demand under **Settings → Advanced → Create its twin**: the configuration is copied once, and nothing else. The couple is switched off with the *Environment pairs* feature, which leaves two ordinary entries. Since #1550 a space created **with** its twin is created with that feature already on — asking for a pair and then being shown two spaces was the app contradicting itself — while a space created alone keeps it off. One side decides for the couple, and it is the development one, so switching the feature on from the DEV shows the card without leaving a second PROD row behind. Spaces created between 2026-09-11 and the fix are repaired on the next update.
 
 Three permissions join the role matrix: **Deploy to production**, **Deploy to development** and **Enter the production workspace**. Whoever may deploy to production may always deploy to development. Owners and co-owners hold all three; admins hold *Deploy to development* and *Enter the production workspace*; members hold none until you give it. Two rules follow: **a member of the production side is always a member of the development side** (the membership is mirrored, role and status included), and **a role enters the production side only while it holds that permission** — an invitation, a join or a claim into the prod is refused otherwise, and the app says why.
 
@@ -1979,3 +2282,13 @@ The country catalogue names the **group** of every rate it proposes (standard, i
 ### Year archive (#957)
 
 *Accounting exports → Year archive* downloads one zip named after the registration number and the year: every invoice as PDF/A-3 with its embedded e-invoice, the **invoice register** (number, date, amount, status and each document's integrity word), the FEC on the default accounts and the audit trail. A development workspace produces a file marked DEV.
+
+### What needs you (#1247)
+
+*What needs you* is one screen that answers a single question: **does anything need me?** Switch the **Decision surface** feature on and it appears at `/attention`. Each line is one decision — the events waiting on your answer, the people waiting to join, the month whose members have billable data and no invoice yet — with what it is about, what the decision is, and how long it has been waiting. Several members waiting for the same decision are **one line**, not one line each: *issue for 7 members*.
+
+The order is not the order things happened: it is **what the delay costs**. Money first (a payment nobody confirmed is cash standing still), then a person who is blocked on you, then a month that has to close, then the instance itself, then configuration that is not doing what it says.
+
+What is **not** there is as deliberate. Occupancy, balances and unread counts are numbers, not decisions: nobody can act on a number, and each of them belongs to the screen that owns it. A surface that ranked everything would rank nothing. When nothing is waiting the screen says so — *Nothing needs you* — rather than showing an empty list you have to interpret.
+
+The feature is off until you ask for it, and it sits **beside** the alerts bell rather than replacing it.

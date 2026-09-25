@@ -57,11 +57,13 @@ Un compte peut appartenir à plusieurs espaces. **Réglages → Profils** les li
 
 ### S'orienter
 
-L'app a jusqu'à cinq destinations en bas : **Messages** (§16), **Calendrier** (§5), le grand bouton central **Réserver** (§4), **Membres** (§6) et **Finances** (§9). Messages et Réserver sont toujours là ; Calendrier, Membres et Finances vont et viennent avec leur fonctionnalité (§8). **Messages est la boîte de réception** : vos conversations et le fil des événements et confirmations (§7) en sont les deux faces, et la **cloche** de la barre d'app mène directement à la seconde, avec le compteur de ce qui vous attend. L'**engrenage** qui ouvre les **Réglages** (§12) est, lui, dans chaque en-tête. En paysage et sur tablette, la plupart des écrans passent en **vue scindée** — les commandes dans un panneau latéral, le contenu remplissant le reste.
+L'app a jusqu'à cinq destinations en bas : **Messages** (§16), **Calendrier** (§5), le grand bouton central **Réserver** (§4), **Membres** (§6) et **Finances** (§9). Messages et Réserver sont toujours là ; Calendrier, Membres et Finances vont et viennent avec leur fonctionnalité (§8). **Messages est la boîte de réception** : vos conversations et le fil des événements et confirmations (§7) en sont les deux faces, et la **cloche** de la barre d'app mène directement à la seconde, avec le compteur de ce qui vous attend. L'**engrenage** qui ouvre les **Réglages** (§12) est, lui, dans chaque en-tête. En paysage et sur tablette, la plupart des écrans passent en **vue scindée** — les commandes dans un panneau latéral, le contenu remplissant le reste. **Sans la cloche (#1306).** Un espace peut couper le fil des événements dans Fonctionnalités. Les décisions qui vous attendent passent alors au **Calendrier** : sa destination porte le compteur, et le calendrier s'ouvre avec elles épinglées en haut, *Accepter* à un toucher — tant que le calendrier affiche les décisions sur sa chronologie.
 
 **Tout reste en direct.** Tout changement — une réservation, un nouveau membre, un réglage — est poussé vers chaque appareil connecté en quelques secondes, y compris celui qui l'a fait. Pas de redémarrage, pas de tirer-pour-rafraîchir.
 
 **Sur le web : le bouton menu.** Dans un navigateur, la barre du bas et son bouton rond Réserver disparaissent — la fenêtre a la largeur qui manque au téléphone et pas sa portée du pouce. Le **menu ☰** en haut à gauche ouvre un tiroir avec chaque destination à un geste : Réserver, les onglets, Événements, puis les écrans d'administration (Espace, Membres et abonnements, Disponibilités, Rôles, Facturation et rapports, Coordonnées de paiement, Paiements en ligne, Badges, Services, Accessoires, Facturation, Fonctionnalités, Modifier l'espace) et, en dernier, Documents, Confidentialité et données, Réglages. Toute la hauteur reste au contenu. Téléphones et applications de bureau gardent la barre.
+
+**Plus de place : balayez la barre (#1173).** Balayez la barre du bas **vers le bas** — ou touchez-la deux fois — et les onglets s'effacent, laissant le bouton rond **Réserver** à sa place. La barre suit votre doigt pendant que vous tirez, pour que vous voyiez où elle va : relâchez avant la moitié et elle revient, après la moitié et elle reste effacée. Un petit coup sec décide seul, quelle que soit la distance parcourue (#1265). Le contenu récupère toute la bande, ce qui sur le plan fait la différence entre quatre rangées de places et cinq. Trois gestes la font revenir : balayer **vers le haut** dans la même bande, un **appui long** sur le bouton Réserver, ou l'action *Afficher la navigation* de ce bouton avec un lecteur d'écran. Le choix est retenu sur cet appareil, et l'application affiche l'astuce une seule fois, la première. **La barre de titre part avec elle (#1322)** : l'affichage est vraiment plein écran — les deux barres suivent ensemble votre doigt et reviennent ensemble. La barre d'état du téléphone et le bandeau de développement restent. Scanner, l'éditeur, Confidentialité et Paramètres reviennent avec les barres, et tant qu'une décision vous attend, le bouton Réserver porte le compteur de la cloche.
 
 ## 2. Rôles et invitations
 
@@ -93,13 +95,13 @@ Le QR encode un lien qui nomme le rôle accordé (`deskilo://join?role=…`). Fa
 
 ## 3. Le plan (dans le hub Réserver)
 
-Le plan montre le niveau actif de votre espace : bureaux, tables et places, codés par couleur — **libre**, **réservé**, **occupé**, **à moi**, **bloqué**. Il s'ouvre **instantanément sur les dernières données connues** et se rafraîchit en arrière-plan — sur un Wi-Fi capricieux vous voyez l'état le plus récent au lieu d'un écran vide. Une place occupée montre qui est là par son **initiale** — ou par sa **photo**, si la personne en a mis une et que le propriétaire a activé *Photos des membres sur le plan* — avec un **badge coche** une fois pointée, et un **point vert** quand elle est en ligne dans l'app. Les prénoms complets apparaissent là où il y a la place : sur la puce cadenas d'une réservation d'espace entier, et dans la vue liste. Quand une **table, un bureau ou un étage entier** est réservé, l'espace le dit lui-même — un voile coloré, une bordure forte, et une **puce cadenas avec le nom de l'occupant** au milieu ; le libellé du bureau lit *Bureau 2 · Florian*. Tout le monde le voit : sur le plan, dans Réserver et sur la borne.
+Le plan montre le niveau actif de votre espace : bureaux, tables et places, codés par couleur — **libre**, **réservé**, **occupé**, **à moi**, **bloqué**. Il s'ouvre **instantanément sur les dernières données connues** et se rafraîchit en arrière-plan — sur un Wi-Fi capricieux vous voyez l'état le plus récent au lieu d'un écran vide. Quand cet état n'a pas pu être rafraîchi, un bandeau le dit — *Hors ligne — disponibilités au 09:30* — avec **Réessayer**, car une place affichée libre a pu être prise depuis (#1305). Une place occupée montre qui est là par son **initiale** — ou par sa **photo**, si la personne en a mis une et que le propriétaire a activé *Photos des membres sur le plan* — avec un **badge coche** une fois pointée, et un **point vert** quand elle est en ligne dans l'app. Les prénoms complets apparaissent là où il y a la place : sur la puce cadenas d'une réservation d'espace entier, et dans la vue liste. Quand une **table, un bureau ou un étage entier** est réservé, l'espace le dit lui-même — un voile coloré, une bordure forte, et une **puce cadenas avec le nom de l'occupant** au milieu ; le libellé du bureau lit *Bureau 2 · Florian*. Tout le monde le voit : sur le plan, dans Réserver et sur la borne.
 
 Le plan peut ressembler à votre espace réel : le propriétaire peut mettre une **photo de la pièce en fond de niveau** et placer des **images d'illustration** librement redimensionnables (plantes, canapés…). Le curseur **transparence des tables** dans les réglages laisse la photo transparaître sous les tables dessinées.
 
 S'y déplacer :
 
-- En haut : la bascule **carte / liste** (la liste montre les mêmes places en lignes), la **puce de date** (touchez pour parcourir un autre jour) et les commandes de fenêtre, qui suivent la granularité de votre espace (§8) : trois **puces de moment** — matin, après-midi, journée — là où l'espace réserve par demi-journées ; seulement *Journée* là où il réserve par journées entières ; des commandes **de → à** sur une grille de minutes ou une plage horaire libre ; et les deux en *heures réelles*.
+- En haut : la commande **Vue**, qui nomme ce que vous regardez (*Plan ▾*) et ouvre les autres vues — **Jour**, **Semaine** et **Mois**, pour explorer plutôt que réserver (#1301) ; la bascule **carte / liste** (la liste montre les mêmes places en lignes), la **puce de date** (touchez pour parcourir un autre jour) et les commandes de fenêtre, qui suivent la granularité de votre espace (§8) : trois **puces de moment** — matin, après-midi, journée — là où l'espace réserve par demi-journées ; seulement *Journée* là où il réserve par journées entières ; des commandes **de → à** sur une grille de minutes ou une plage horaire libre ; et les deux en *heures réelles*.
 - Le canevas **s'ajuste automatiquement** à l'ouverture ou à la rotation ; **pincez pour zoomer** ou utilisez **+ / −**, tirez les **barres de défilement**, touchez le bouton **ajuster** pour recentrer.
 - Choisissez l'étage sur le **rail des niveaux** à droite (1, 2, …) ; son **icône calques** agit sur le niveau entier (ci-dessous). En **paysage**, les commandes passent dans un panneau latéral.
 
@@ -109,7 +111,8 @@ Réserver depuis le plan :
 - **Pointer sur une réservation** : pointer signifie *vous y êtes*. En demi-journées, journées entières et heures réelles, **toute arrivée le jour même de la réservation** ouvre la fenêtre — à 10:00 vous pouvez déjà pointer sur votre après-midi de 12:00. Sur une grille de minutes, la fenêtre s'ouvre 15 minutes avant votre début, ou un pas de grille avant lui si ce pas est plus long (les grilles de 5 et 15 minutes gardent donc les 15 minutes, une grille horaire ouvre une heure avant). Elle se ferme à la fin de la réservation ; en dehors, le bouton est désactivé et dit quand il s'ouvre. Les admins peuvent pointer un membre debout à sa place (tant que *réserver pour d'autres* est actif).
 - **Départ** : manuel — et il **raccourcit la réservation à maintenant**, la place se libère donc immédiatement pour les autres. Il est **personnel par défaut** : un admin (propriétaire compris) ne peut terminer le pointage d'un autre que si *Les admins peuvent faire le check-out des membres* est activé (§8). Avec **arrivée/départ auto**, les réservations oubliées se clôturent seules — le balayage tourne à chaque lecture, une matinée restée ouverte est donc terminée à sa propre fin dès 12:01, pas à minuit.
 - **Espaces entiers** : **double-touchez** une table, un bureau ou un bout de sol vide — ou touchez l'**icône calques** du rail — pour agir sur **toute la table, le bureau ou l'étage**. **Une seule feuille** porte tout : le nom de l'espace, le sélecteur de période (p. ex. *jeu. 6 août 10:13 → 12:00*) avec les mêmes répétitions qu'une place, un sélecteur **Pour le membre** optionnel pour les admins qui réservent au nom de quelqu'un, et le bouton de confirmation.
-- **Rendre non réservable** : sur la feuille de réservation, propriétaires et admins (avec *Les admins peuvent bloquer des places*) mettent la place hors service à partir de maintenant — elle se lit **bloquée** sur le plan jusqu'à être libérée dans la feuille de la place de l'éditeur.
+- **La feuille de réservation** garde la réservation en vue : la place, la date, l'heure et **Réserver**. **Répéter** et, pour les opérateurs, *Rendre non réservable* attendent sous **Plus d'options** (#1301). Une fois réservé, la confirmation propose **Détails**, qui ouvre la nouvelle réservation avec la suite possible : s'enregistrer, déplacer, annuler.
+- **Rendre non réservable** : sous *Plus d'options* sur la feuille de réservation, propriétaires et admins (avec *Les admins peuvent bloquer des places*) mettent la place hors service à partir de maintenant — elle se lit **bloquée** sur le plan jusqu'à être libérée dans la feuille de la place de l'éditeur.
 - **Défileur temporel** : choisissez une fenêtre de→à (ou Matin / Après-midi / Journée selon la granularité) pour voir l'occupation à tout moment futur.
 - Les places peuvent porter des **accessoires** (écran, bureau debout…), certains avec un supplément par demi-journée qui apparaît sur votre relevé.
 - Les réservations comptent sur vos **jours mensuels** (§9) — l'app bloque ou facture au-delà de votre forfait, selon la configuration du propriétaire. Une exception : une réservation située **entièrement hors des heures d'ouverture** peut être gratuite ou exemptée, selon la règle hors horaires de l'espace (§4b).
@@ -248,6 +251,42 @@ feuille ne fait que proposer — chaque règle est vérifiée par le serveur
 à la confirmation, si bien qu'une place prise une seconde plus tôt est
 refusée ici plutôt que réservée deux fois.
 
+### 4c. Enregistrer une réservation dans votre propre agenda (#1643)
+
+Chaque surface qui ouvre l'une de **vos propres** réservations — le plan,
+Jour, Semaine, la frise du calendrier — propose **Enregistrer le fichier
+calendrier**. Il écrit un fichier `.ics` standard (RFC 5545) que n'importe
+quel agenda importe : Google, Outlook, Apple, Thunderbird ou celui de
+votre téléphone. Avant tout enregistrement, vous voyez exactement ce que
+le fichier dira — l'espace réservé, l'horaire, le nom de l'espace de
+coworking comme lieu, le statut — et, sous *Contenu du fichier*, le
+fichier lui-même.
+
+**Ce que le fichier contient, et ce qu'il ne contient jamais.** L'horaire
+comme un instant (en UTC, il tombe donc à la bonne heure dans votre agenda
+où que vous soyez et à travers un changement d'heure), l'espace réservé,
+le nom de l'espace de coworking, et *Confirmée* ou *Annulée*. Rien
+d'autre : ni montant, ni nom, ni adresse e-mail, ni note, ni lien, ni
+invitation à quiconque — et une réservation annulée est exportée comme
+annulée, jamais comme un événement en cours.
+
+**Un instantané, pas un abonnement.** Le fichier décrit la réservation
+telle qu'elle est au moment où vous l'enregistrez. Si elle est déplacée
+ou annulée plus tard, un fichier déjà enregistré ou partagé ne change
+pas, et un fichier partagé ne peut pas être repris. Enregistrer à nouveau
+la même réservation produit un fichier portant le même identifiant, si
+bien que la plupart des agendas remplacent l'événement précédent au lieu
+d'en ajouter un second — mais c'est la décision de l'importateur, pas de
+l'application. Si la réservation a changé entre l'aperçu et votre appui
+sur *Enregistrer*, rien n'est écrit : l'aperçu se rafraîchit et vous
+demande de regarder à nouveau.
+
+Le fichier arrive dans vos téléchargements (sur un appareil : le dossier
+Téléchargements ; dans un navigateur : là où votre navigateur range les
+téléchargements). C'est une **fonctionnalité** qu'un propriétaire peut
+désactiver sous *Réglages → Fonctionnalités* ; elle est active par défaut.
+L'application n'écrit rien dans aucun agenda et rien ne se synchronise.
+
 ## 5. Calendrier (onglet Calendrier)
 
 Le mois d'un coup d'œil, avec deux portées et deux formes :
@@ -375,9 +414,19 @@ d'administrateur, un seul interrupteur n'aurait donc pas pu exprimer
 
 ## 8. Pour les propriétaires : l'éditeur et les réglages
 
-Toute l'administration vit sous **Réglages → Administration** — *Espace de coworking* (les réglages de l'espace), *Membres et forfaits*, *Disponibilité*, *Gestion des rôles*, *Facturation & rapports* (le hub de facturation avec l'éditeur de rapports et les règles de relance dans son en-tête), *Instructions de paiement*, *Paiements en ligne*, *Badges RFID / NFC*, *Services*, *Accessoires*, *Facturation*, *Fonctionnalités*, *Règles de validation* et *ID de l'espace et QR*, dans l'ordre où l'écran les liste (certaines conditionnées par leur fonctionnalité : *Accessoires*, *Paiements en ligne*, *Badges RFID / NFC*…). Une règle à connaître : **l'entrée de réglages d'une fonctionnalité n'apparaît que si la fonctionnalité est activée** — coupez *Paiements en ligne* dans **Fonctionnalités** et son écran disparaît (et revient à la réactivation). L'entrée **Fonctionnalités** reste toujours là.
+L'administration vit dans trois sections des **Réglages**, chaque entrée n'apparaissant qu'à qui détient la permission qu'elle demande (#1307) : **Cet espace** — *Espace de coworking* (les réglages de l'espace), *Disponibilité*, *Facturation*, *Services*, *Accessoires*, *Facturation et rapports* (le hub de facturation avec l'éditeur de rapports et les règles de relance dans son en-tête), *Séquences de numérotation*, *Instructions de paiement*, *Règles de validation* et *Fonctionnalités* ; **Administration** — *Membres et forfaits*, *Paiements en ligne*, *Badges RFID / NFC*, *Sites* et *ID et QR de l'espace* ; **Gouvernance** — *Gestion des rôles*, *Déploiement* et l'environnement de l'espace (certaines suivent leur fonctionnalité : *Accessoires*, *Paiements en ligne*, *Badges RFID / NFC*…). Une règle à connaître : **l'entrée de réglages d'une fonctionnalité n'apparaît que si la fonctionnalité est activée** — coupez *Paiements en ligne* dans **Fonctionnalités** et son écran disparaît (et revient à la réactivation). L'entrée **Fonctionnalités** reste toujours là.
 
-**Pays, devise, fuseau (#711).** Le choix du pays couvre désormais les 32 pays pour lesquels l'app sait déclarer la TVA (UE-27, Suisse, Norvège, Royaume-Uni, États-Unis, Canada). La devise est un **sélecteur** des codes que l'app sait formater — chacun avec son symbole et son bon nombre de décimales : le yen n'en a pas, le dinar en a trois, et chaque montant, facture et paiement en ligne le respecte. Le fuseau est une **liste avec recherche** des zones IANA que l'horloge sait installer ; une faute de frappe ne peut plus être enregistrée.
+**Créer un espace, étape par étape (#1303).** L'accueil passe par **Nom → Où → Partir de → Confirmer**. *Où* regroupe le pays (proposé depuis cet appareil), la devise, le fuseau, si l'espace sert à essayer ou est réel, et la paire dev/prod ; *Partir de* est la galerie de modèles. **Retour** garde tout ce qui a été saisi. *Utiliser les réglages proposés*, dès la première étape, mène directement à **Confirmer**, qui liste exactement ce qui sera créé avant **Créer l'espace**. Si un modèle ne peut pas être appliqué, l'étape de confirmation propose **Créer sans modèle** : personne ne reste bloqué. Avant toute création, **Confirmer** nomme aussi ce que le modèle choisi configure (*Configure : Espace et plan, Vocabulaire…*). Si ce serveur ne peut pas appliquer le modèle du tout, c'est dit à cet endroit : **Créer l'espace** reste désactivé et **Créer sans modèle** est proposé à la place.
+
+Sur un petit écran, avec du texte agrandi ou le clavier ouvert, le formulaire de création et ses actions défilent ensemble si nécessaire. L’étape actuelle reste lisible et Retour conserve votre saisie (#1653).
+
+Retour et Échap reviennent à l’étape précédente. Quitter une saisie demande de continuer ou de l’abandonner ; un formulaire vierge se ferme directement. Les filtres des modèles défilent horizontalement pour laisser de la place aux résultats (#1653).
+
+Créer l’espace garde son libellé pendant l’envoi et n’accepte qu’une demande à la fois. Si le résultat ne peut pas être confirmé, un message dans le formulaire conserve la saisie pour réessayer la même demande ; quitter une vue n’annule jamais une écriture serveur (#1653).
+
+Les étapes proposées sont indiquées comme ignorées, et non terminées. Sur petit écran, ouvrez le titre de l’étape pour consulter la progression. Retour conserve la saisie ; les transitions respectent la réduction des animations (#1653).
+
+**Pays, devise, fuseau (#711).** Le choix du pays couvre désormais les 32 pays pour lesquels l'app sait déclarer la TVA (UE-27, Suisse, Norvège, Royaume-Uni, États-Unis, Canada). La devise est un **sélecteur** des codes que l'app sait formater — chacun avec son symbole et son bon nombre de décimales : le yen n'en a pas, le dinar en a trois, et chaque montant, facture et paiement en ligne le respecte. Le fuseau est une **liste avec recherche** des zones IANA que l'horloge sait installer ; une faute de frappe ne peut plus être enregistrée. **Un nouvel espace part du pays de votre appareil (#1303) :** sa devise et son fuseau suivent, tous trois modifiables avant la création — `fr_CH` propose la Suisse, un téléphone réglé en allemand propose l'Allemagne, et ce que le catalogue ne connaît pas propose la France.
 
 
 ### L'éditeur d'espace
@@ -489,6 +538,8 @@ Le début et la fin de la journée de travail. Avec la granularité, elles
 décident de ce qu'est une demi-journée — l'unité dans laquelle comptent
 toute allocation, tout quota et toute ligne de facture.
 
+**D'où viennent les horaires (#1307).** Une puce sous le titre indique si les horaires sont la *Valeur par défaut du produit*, viennent *Du modèle « … »* ou sont un *Réglage de l'espace*. **Revenir au modèle** remet les horaires livrés par le dernier modèle appliqué ; **Revenir à la valeur par défaut** retire les horaires propres à l'espace. La modification se fait toujours dans les champs en dessous.
+
 <!-- anchor: user.workspace.availability.closure-days -->
 #### Jours de fermeture
 
@@ -538,9 +589,11 @@ valeur : le message est la règle.
 
 ### Fonctionnalités
 
+**Les processus d'abord** (#1327). L'écran s'ouvre sur une carte par processus métier — *Espace et accès*, *Facturation et paiements* et les autres — plutôt que sur une centaine d'interrupteurs. Chaque carte dit son état en toutes lettres à côté d'une icône : **Actif** (toutes les fonctionnalités du processus fonctionnent), **Partiel** (certaines seulement), **Disponible** (aucune n'est encore activée) ou **À vérifier** (une fonctionnalité est activée mais attend un prérequis désactivé). Elle compte les sous-processus actifs et les fonctionnalités activées, et prévient quand tout activer nécessiterait aussi une fonctionnalité d'un autre processus. Touchez une carte pour voir ses sous-processus et ce que fait chaque fonctionnalité ; touchez une fonctionnalité pour rejoindre son interrupteur. Un seul champ de recherche couvre processus, sous-processus et fonctionnalités, et montre chaque résultat sous son chemin (*Espace et accès › Accès aux locaux*) ; les puces **Tous**, **Actif**, **Disponible** et **À vérifier** filtrent les cartes — un processus partiel compte à la fois comme actif et comme disponible. La vue **Interrupteurs**, au-dessus de la liste, garde chaque interrupteur, leur recherche et la puce **Modifiées**. **Activer ou désactiver un processus (#1329).** Une carte ouverte propose **Activer** et **Désactiver** pour tout le processus et pour chaque sous-processus. Les deux ouvrent le même aperçu avant toute écriture : ce qui est basculé, ce qui est *également nécessaire* et vient d'un autre processus, ce qui est *de nouveau opérationnel* parce que son prérequis revient, et ce qui est *déjà actif*. Désactiver quelque chose dont d'autres fonctionnalités ont encore besoin est d'abord refusé : vous choisissez de tout laisser tel quel, de désactiver ce que vous avez demandé en conservant les réglages des dépendantes (elles cessent de fonctionner jusqu'au retour du prérequis), ou de désactiver aussi les dépendantes. L'écriture se fait contre exactement ce que l'aperçu a montré ; si quelqu'un a modifié les fonctionnalités entre-temps, rien n'est écrit, l'aperçu est rafraîchi et la question vous est reposée. L'app n'annonce le succès qu'après avoir relu le résultat. **Ce qu'est une fonctionnalité, et pourquoi elle est active (#1328).** Touchez une fonctionnalité sur une carte : elle est expliquée avant tout changement — sa place (*processus › sous-processus*), ce qu'elle apporte, ce qu'elle **nécessite** (avec *dans ‹processus›* quand le prérequis est ailleurs), ce qui l'**utilise**, et pourquoi elle est active ou non en ce moment : *activée*, *activée et nécessaire à …*, ou *en attente : elle nécessite …, qui est désactivée*. La clé technique se trouve sous **Détails techniques**. **La modifier parmi les interrupteurs** mène à son interrupteur.
+
 <p><img src="images/features-tree.jpg" width="240"></p>
 
-*L'écran Fonctionnalités : chaque module avec sa description ; un enfant indenté nécessite son parent.*
+*La vue Interrupteurs de l'écran Fonctionnalités : chaque module avec sa description ; un enfant indenté nécessite son parent.*
 
 Activez ou coupez des modules entiers par espace — chaque interrupteur porte sa description à l'écran : onglet Calendrier, onglet Événements, regroupement des notifications, onglet Finances, services, suppléments d'accessoires, paiements en ligne, factures, les admins émettent des factures, modèle de PDF de facture, relances de paiement, gestion de la TVA, déclarations de TVA, envoi de la facture électronique au client, export PDF, réservation en série, réserver pour d'autres, notifications push, les admins peuvent bloquer des places, réservations de table, bureau et niveau, les admins peuvent attribuer des niveaux, mode borne, badges RFID/NFC, badges QR, photos des membres à la borne, annuaire des membres, intégration WhatsApp, codes QR des espaces, tags NFC/RFID des chaises, photos des membres sur le plan, copropriétaires, arrivée/départ auto, export des données (Excel), horaires de travail, règles de réservation, notifications entre membres, bibliothèque de documents, rapports des membres, demandes de suppression de réservation, gestion des rôles, supprimer des espaces avec historique, astuces d'aide et animations de l'interface. Couper un module retire *tous* ses écrans et boutons pour chaque membre.
 
@@ -571,9 +624,9 @@ Touchez un membre pour sa **feuille de gestion** — chaque action par membre au
 
 *Membres et forfaits : e-mail, pourcentage d'abonnement et puces de rôle par ligne ; mégaphone, ajout et filtres dans la barre.*
 
-<p><img src="images/member-management-sheet.jpg" width="240"></p>
+<p><img src="images/member-management-sheet.jpg" width="240"> <img src="images/member-add-service.jpg" width="240"></p>
 
-*La feuille de gestion d'un membre — chaque action par membre au même endroit.*
+*La feuille de gestion d'un membre — chaque action par membre au même endroit — et, à côté, la boîte Ajouter un service : le service, la quantité et le mois où il atterrit.*
 
 <p><img src="images/member-management-sheet-self.jpg" width="240"></p>
 
@@ -584,6 +637,102 @@ Touchez un membre pour sa **feuille de gestion** — chaque action par membre au
 *Le dialogue abonnement (le pourcentage du membre) et le dialogue limite de réservations (le plafond de réservations ouvertes).*
 
 <!-- anchor: user.members.subscription -->
+#### La bibliothèque d'espaces
+
+*Réglages → Bibliothèque d'espaces* (#1120), quand la fonctionnalité est
+activée.
+
+**Partir de la bibliothèque.** Cherchez par nom, description ou étiquette, et affinez avec les puces d'étiquettes — les deux se combinent ; une carte dit ce que donne le modèle : son plan en chiffres, *avec ses réglages* quand horaires, prix ou règles voyagent aussi (#1280). Tous les modèles que vous pouvez voir : le
+modèle intégré, les modèles publics, et ceux que quelqu'un a partagés
+avec votre adresse e-mail. *Voir les changements* montre, groupe par groupe, ce que le modèle ferait ici : les groupes **Nouveau** sont cochés, ceux qui **modifient l'existant** sont proposés mais décochés, ceux **déjà identiques** n'ont rien à appliquer, et un groupe **à examiner** dit pourquoi et ne peut pas être choisi. **Appliquer N changements** applique exactement ce qui est coché — jamais le modèle entier — et les prix ou les rôles demandent une confirmation de plus. Appliquer une nouvelle version d'un modèle déjà appliqué marque ce que vous avez changé depuis comme **Personnalisé ici** et le laisse décoché : une mise à jour ne défait jamais en silence votre propre choix. Sous un groupe qui modifie des fonctionnalités, l'aperçu liste chaque interrupteur par **processus métier** — *Facturation et paiements : Facturation activée* — les mêmes processus que l'écran Fonctionnalités ; le modèle transporte toujours des clés de fonctionnalités, et l'application écrit exactement l'ensemble de changements prévisualisé (#1330). Niveaux, bureaux, tables et places fusionnent **par leur nom** ; rien de ce que vous avez déjà n'est supprimé.
+
+**Vos modèles.** *Enregistrer cet espace comme modèle* prend un instantané
+de votre plan. Les prix, les images du plan et l'adresse de votre site
+sont retirés avant l'enregistrement. La feuille demande **ce qui voyage** — cochez les groupes à publier, un modèle des seuls horaires convient très bien — et dit ce qui ne quitte **jamais** l'espace (coordonnées bancaires, sites et leurs adresses, identifiants légaux, textes d'invitation, liens et mise en page des documents) et **quels noms partent avec le plan**, car bureaux et tables fusionnent par nom et ne peuvent donc pas être masqués. Ajoutez des **étiquettes** pour qu'on le trouve (#1280). Chaque modèle est *Moi
+seulement* tant que vous n'en décidez pas autrement : *Les personnes que
+j'invite* (par e-mail — l'invitation fonctionne dès que cette adresse se
+connecte, sans rien révéler de l'existence d'un compte) ou *Tout le
+monde*, ce qui le place dans la bibliothèque.
+
+**Plus qu'un plan** (#1276). Un modèle emporte aussi la façon dont
+l'espace fonctionne : horaires et règles de réservation, tarifs,
+services, forfaits, accessoires, règles de validation, matrice des rôles,
+relances, jours de fermeture, formats de numérotation (jamais les
+compteurs), lexique et profil de fonctionnalités. Ce qui n'appartient
+qu'à votre espace ne voyage jamais : les sites et leurs adresses, vos
+identifiants légaux et numéro de TVA, les mentions légales, les
+coordonnées bancaires, les textes d'invitation, les liens et la mise en
+page des documents. Le serveur les retire avant d'enregistrer le modèle,
+quoi que l'application ait envoyé. Appliquer fusionne : les jours de
+fermeture, vos prix sur le plan et tout ce que l'espace a déjà restent
+en place. Une exception : une grille de frais
+portée par le modèle remplace la vôtre en entier, car ses tranches
+couvrent ensemble 0–100 % et deux grilles ne s'entrelacent pas. Enregistrer de nouveau sous le même nom met le modèle à jour et
+augmente sa version, et chaque application est consignée avec ce que
+l'espace contenait avant. Un modèle créé par un DesKilo plus récent que
+ce serveur ne comprend pas est refusé, jamais appliqué à moitié.
+
+Deux modèles sont intégrés : **A tiny space** (deux niveaux, huit places) et **Association de coworking (France)**. Le second est ce dont une association de coworking française a d'ordinaire besoin dès le premier jour : demi-journées de 7 h à 13 h et de 13 h à 19 h, du lundi au vendredi ; les jours fériés de l'année et de la suivante pour le pays de l'espace, en jours de fermeture (jamais dans un mois déjà facturé) ; cotisations à 50 % et 100 % facturées 50 € et 100 € ; pas de TVA ; le français comme langue de l'espace, avec les mots de l'association (*Place*, *Étage*, *Réservations*) ; les validations prises dans le calendrier, avec l'onglet événements et l'annuaire des membres désactivés ; et deux étages prêts à réserver (#1282). Le pays, la devise et le fuseau horaire viennent toujours de l'accueil.
+
+Un nouvel espace démarre toujours avec une pièce, quelle que soit cette
+option : l'accueil propose *Partir de* avec le modèle intégré sélectionné.
+
+#### Essentiel et Plateforme
+
+L'écran Fonctionnalités a deux sections (#1063).
+
+**Essentiel** : ce dont tout espace a besoin — le plan, les
+réservations, les membres, les forfaits, le grand livre, les paiements,
+les factures, l'administration de base. Un nouvel espace démarre avec.
+
+**Plateforme** : tout ce dont un exploitant averti a besoin et personne
+d'autre — groupes de TVA et versions de taux, facturation électronique,
+concepteur de documents et gabarits positionnés, multi-sites, la paire
+dev/prod et le déploiement, borne et badges, profils gérés, quorum de
+validation. Un nouvel espace démarre sans, et vous activez ce que vous
+exploitez vraiment.
+
+Rien n'est retiré ni caché : chaque interrupteur reste là, dans la
+section Plateforme, actif. Ce qui change, c'est seulement ce qu'un espace
+rencontre avant d'avoir rien demandé.
+
+**Un espace qui existe déjà garde exactement ses fonctionnalités.** Les
+tiers décident de ce avec quoi un *nouvel* espace est créé ; ils ne
+reviennent jamais en arrière.
+
+#### Les environnements donnés par une invitation
+
+Quand votre espace a un jumeau de production, la feuille d'invitation pose
+une question : **Donner aussi accès à la production ?** (#1119)
+
+La personne rejoint l'espace de test dans tous les cas. La production
+s'ajoute par-dessus, jamais à la place — le jumeau de test est l'endroit
+où l'on essaie, et quelqu'un qui n'existerait qu'en production ne
+pourrait pas y être répété.
+
+Le rôle décide toujours. Si le rôle invité ne détient pas *Accès à la
+production*, l'invitation refuse d'être créée et le dit, plutôt que
+d'échouer plus tard au moment où la personne l'utilise. Une invitation
+n'accorde jamais ce que la matrice des rôles refuse.
+
+À activer dans *Réglages → Fonctionnalités → Choisir les environnements
+sur lesquels une personne est activée* ; désactivé par défaut, et les
+invitations créées avant rejoignent l'espace de test comme auparavant.
+
+#### Comment l'adhésion a commencé
+
+Chaque membre porte une ligne discrète indiquant comment il est arrivé
+(#1110) : **A fondé cet espace**, **A rejoint sur invitation**, ou
+**Profil créé par un administrateur**.
+
+C'est un fait, pas un statut, et cela ne change rien à ce qu'une personne
+peut faire. Un profil créé par un administrateur puis remis continue de
+le dire après la reprise — la date de la reprise est autre chose.
+
+Qui le voit : le membre lui-même, et qui gère les membres. Personne
+d'autre. À activer dans *Réglages → Fonctionnalités → Origine de chaque
+membre* ; désactivé par défaut.
+
 #### L'abonnement d'un membre
 
 Le pourcentage des demi-journées ouvrées du mois auquel le membre a
@@ -828,6 +977,8 @@ L'écran de l'espace, de haut en bas :
 
 </details>
 
+**Un seul enregistrement, tout ou rien (#1451).** **Enregistrer** écrit tout le formulaire en une fois : pays, devise et fuseau, groupe WhatsApp, adresse, langue de l'espace, modèles d'invitation, transparence des bureaux et réglages d'un nouveau membre. Si une partie est refusée, rien n'est conservé. Si quelqu'un d'autre a modifié ces réglages pendant que le formulaire était ouvert, rien n'est enregistré, l'app le signale et votre saisie reste à l'écran. Réappuyer sur Enregistrer après une connexion perdue n'enregistre rien deux fois.
+
 <!-- anchor: user.workspace.settings.country -->
 #### Pays
 
@@ -852,6 +1003,11 @@ La langue que parle l'espace par défaut. Les invitations sont écrites
 dedans, et un document y revient quand le lecteur n'a pas de langue à
 lui.
 
+Ce n'est **pas la langue de votre application**. Celle-là se règle dans
+*Réglages → Langue*, elle change ce que **vous** voyez et n'affecte
+personne d'autre. Celle-ci appartient à l'espace et change ce que
+l'espace **écrit aux autres**.
+
 <!-- anchor: user.workspace.settings.address -->
 #### Adresse d'en-tête
 
@@ -873,6 +1029,73 @@ reste : sans lui, un message reste dans la boîte de l'application.
 Le texte que porte une invitation, par langue. Écrivez-le une fois et
 toutes les invitations dans cette langue l'utilisent ; le code et le lien
 sont ajoutés par l'application, n'en collez donc jamais un dans le texte.
+
+**Langue du message**, au-dessus du champ, indique lequel des cinq
+brouillons est affiché. Ce n'est pas un réglage : rien n'en est
+enregistré, et il s'ouvre chaque fois sur la langue de l'espace.
+
+<!-- anchor: user.workspace.settings.wording -->
+#### Vocabulaire
+
+Les mots que cet espace emploie à la place de ceux du produit.
+Renommez une place, les libellés de la légende, les onglets ou les mots
+de la réservation — par langue — et tout le reste conserve les mots du
+produit.
+
+Le mot du produit reste affiché sous le vôtre, pour que vous voyiez ce
+que vous remplacez. **Réinitialiser** supprime votre mot au lieu
+d'enregistrer celui du produit à sa place : un terme réinitialisé suit
+le produit lorsque sa formulation change.
+
+Les termes sont regroupés par endroit d'apparition, et non listés par
+nom — deux d'entre eux se lisent *Reserve* en anglais, et c'est le
+groupe qui les distingue.
+
+<!-- anchor: user.workspace.settings.colours -->
+#### Couleurs
+
+*Paramètres → Espace → Couleurs*, avec *Couleurs de l'espace* activé
+(*Paramètres → Fonctionnalités*). Choisissez l'une des huit couleurs ou
+saisissez n'importe quel `#RRGGBB` : l'écran montre ce que cela donne
+avant d'enregistrer — le thème clair et le thème sombre que
+l'application en dérive, côte à côte.
+
+L'application conserve ses garanties de contraste quelle que soit la
+couleur reçue. Là où une teinte serait trop claire pour être lue sur une
+surface, l'application la fonce — la teinte est la vôtre, la lisibilité
+est celle du produit — et une couleur qu'elle ne pourrait pas rendre
+lisible est refusée, en nommant la paire, sans rien enregistrer.
+**Couleurs du produit** supprime la vôtre au lieu d'enregistrer celle du
+produit à sa place : cet espace suit le produit lorsque sa palette
+change.
+
+La couleur arrive aussi avec le fichier de l'assistant de
+configuration, un XML d'espace importé (`brand-color` sur `<settings>`)
+ou un modèle, et voyage vers un jumeau dans le groupe *Couleurs* —
+mesurée de la même façon avant d'être enregistrée.
+
+La marque DesKilo, les couleurs des états de place et le bandeau de
+production ne sont jamais à la main d'un espace.
+
+**Emblème.** La petite marque de l'espace, affichée **sous** le nom de
+l'application dans le menu — et nulle part ailleurs. Choisissez un PNG,
+un JPEG ou un WebP : l'application le redessine à 512 pixels au plus et
+enregistre ce résultat ; les métadonnées du fichier, qui pour une photo
+indiquent où elle a été prise, ne quittent jamais votre appareil.
+**Retirer** l'enlève. Un espace sans emblème, ou une image lente ou
+illisible, s'affiche exactement comme avant.
+
+L'emblème ne remplace jamais le logo DesKilo, et il n'apparaît pas dans
+le sélecteur de profils, où la pastille colorée dit si un espace est
+réel ou un lieu d'essai — un signal de sécurité n'est pas un espace
+publicitaire.
+
+**Couleurs des salles.** Sous la couleur de marque, *Couleurs des salles*
+peint le plan avec vos propres teintes plutôt que les huit du produit.
+Ajoutez-en jusqu'à huit — l'ordre est ce que le plan lit, une salle
+garde donc sa couleur quand vous en ajoutez une autre — touchez une
+couleur pour la retirer, et **Couleurs du produit** rend la palette.
+Laissez vide et le plan reste exactement comme avant.
 
 <!-- anchor: user.workspace.settings.desk-transparency -->
 #### Transparence des tables
@@ -926,6 +1149,15 @@ Les données d'exploitation — membres, réservations, consommation,
 factures, paiements — en tableur, pour l'analyse que l'application ne
 fait pas. C'est un export, pas un transfert : rien ne le relit.
 
+Il arrive en **un seul ZIP** (#1310) : `workspace.xlsx`, un `manifest.json`
+qui indique le nombre de lignes de chaque onglet, la version du schéma
+d'où viennent les données et un SHA-256 par fichier, et `files/` avec les
+fichiers de l'espace — fonds et images du plan, images des rapports.
+Chaque table est lue jusqu'au bout ; un export qui ne peut pas être complet
+échoue avec un message au lieu d'enregistrer moins. Les comptes ne
+voyagent pas : les personnes rejoignent et réclament leur profil sur un
+autre serveur.
+
 ### Codes QR des espaces et réservations d'espaces entiers
 
 Quatre étapes font de « scanner le code sur la table » le flux quotidien (§4a) :
@@ -947,7 +1179,7 @@ Que la communauté ne dépende jamais d'un seul compte :
 
 ### Gestion des rôles
 
-Une matrice centrale décide **quelle permission revient à quel rôle** — gérer les rôles et permissions, gérer les membres, configurer les règles de validation, modifier les réglages de l'espace, émettre les factures et rapprocher les paiements, consulter les finances de l'espace, gérer la bibliothèque de documents, gérer les services et forfaits, approuver les dépenses, consulter et gérer les accords commerciaux. Ouvrez-la dans *Réglages → Administration → Gestion des rôles* (sa fonctionnalité doit être activée) :
+Une matrice centrale décide **quelle permission revient à quel rôle** — gérer les rôles et permissions, gérer les membres, configurer les règles de validation, modifier les réglages de l'espace, émettre les factures et rapprocher les paiements, consulter les finances de l'espace, gérer la bibliothèque de documents, gérer les services et forfaits, approuver les dépenses, consulter et gérer les accords commerciaux. Ouvrez-la dans *Réglages → Gouvernance → Gestion des rôles* (sa fonctionnalité doit être activée) :
 
 - Le **propriétaire détient toujours toutes les permissions** — sa ligne est verrouillée (le cadenas le montre).
 - Qui détient *Gérer les rôles et permissions* modifie les autres lignes. Un **copropriétaire** démarre avec tout (« il peut en avoir moins » — le propriétaire retire ce qu'il veut) ; un **admin** avec les capacités d'admin actuelles ; un **membre** sans rien.
@@ -1096,6 +1328,10 @@ Votre compte répond à *que dois-je, que me doit-on* — et *combien puis-je en
 - **Bloqué** (défaut) — plus de réservations ; demandez à un admin, ou des **demi-journées supplémentaires** depuis l'onglet Finances (les validateurs approuvent ; les jours accordés se facturent au tarif de dépassement).
 - **Au compteur** — vous continuez à réserver ; chaque jour en plus se facture au tarif de dépassement de votre palier (affiché sur la carte).
 - **Forfaits** — touchez **Acheter un forfait** et choisissez un pack de jours ; vos jours augmentent immédiatement et le prix atterrit sur le relevé du mois.
+
+Un membre peut aussi être **sans abonnement** — un visiteur de passage (#1279) : pas de cotisation mensuelle, pas de ligne d'abonnement sur la facture, et aucune demi-journée incluse, donc ses réservations passent par un forfait ou des crédits. **Sans abonnement** et le **paiement à l'usage** ne se combinent jamais, car ce serait réserver gratuitement ; l'app comme le serveur refusent la combinaison.
+
+Les **carnets** (Fonctionnalités → *Carnets*, sous la facturation ; désactivés par défaut) sont des demi-journées prépayées (#1279). Le propriétaire les définit dans **Facturation** (nom, demi-journées, prix, et une validité en mois — ou aucune : ils n'expirent jamais), et qui émet les factures en vend un depuis la page d'un membre. La vente est facturée **une seule fois**, sur la facture du mois. Ensuite, chaque demi-journée réservée au-delà de ce que comprend l'abonnement est prise sur les carnets, ceux qui expirent le plus tôt d'abord, sur autant de mois qu'il faut ; annuler une réservation rend sa demi-journée. Dépenser n'ajoute rien à la facture, et une demi-journée couverte par un carnet n'est jamais facturée en dépassement en plus. La page du membre indique combien de demi-journées il reste.
 
 **Les actions, groupées par sens :**
 
@@ -1353,7 +1589,7 @@ La **formule d'appel** est un champ de vos informations personnelles : *Monsieur
 
 **Une facture émise ne change jamais.** Elle porte les taux, l'identité et les montants de sa signature — c'est ce qui en fait une facture. S'il faut de nouveaux chiffres, marquez-la **erronée** et émettez un **remplacement** : la chaîne de correction est visible sur les deux documents, exactement ce qu'un audit veut voir.
 
-**Comment les documents sont numérotés (#925).** Chaque journal — factures, avoirs, déclarations de TVA, numéros d'adhérent, références de paiement — a sa **série**, prise dans la base au moment où le document est émis : sans trou (un document qui n'aboutit pas ne consomme rien), à l'unité près quel que soit le nombre d'admins qui émettent en même temps, et sur l'année de **votre** fuseau, pas de l'UTC. Le propriétaire règle le format sur un seul écran, *Réglages → Séquences de numérotation* : préfixe, année ou mois, nombre de chiffres, remise à zéro, avec l'aperçu du prochain numéro. Le format vaut pour la suite ; un document émis ne change jamais, et le compteur peut être avancé mais jamais reculé.
+**Comment les documents sont numérotés (#925).** Chaque journal — factures, avoirs, déclarations de TVA, numéros d'adhérent, références de paiement — a sa **série**, prise dans la base au moment où le document est émis : sans trou (un document qui n'aboutit pas ne consomme rien), à l'unité près quel que soit le nombre d'admins qui émettent en même temps, et sur l'année de **votre** fuseau, pas de l'UTC. Le propriétaire règle le format sur un seul écran, *Réglages → Séquences de numérotation* : préfixe, année ou mois, nombre de chiffres, remise à zéro, avec l'aperçu du prochain numéro. Le format vaut pour la suite ; un document émis ne change jamais, et le compteur peut être avancé mais jamais reculé. **Une série ne répète jamais un numéro (#1320) :** elle ne recommence pas plus souvent qu'elle n'imprime sa date — sans date, jamais ; avec l'année, au plus chaque année —, l'écran ne propose donc que ces remises à zéro. Changer la remise à zéro prend effet à la période suivante, jamais dans celle en cours, et retirer la date d'une série qui a déjà attribué des numéros demande un nouveau préfixe ou suffixe en même temps.
 
 **Facturer une entreprise dans un autre pays de l'UE (#895).** Un espace assujetti ne facture pas la TVA à une **entreprise d'un autre État membre** : ce client autoliquide la taxe (art. 196). Quand le profil du client porte un numéro de TVA et un pays différent du vôtre, la facture est émise **sans taxe**, indique la catégorie voulue par la norme (AE) et imprime la mention légale — *Autoliquidation*, ou celle que parle votre pays. Le prix reste le tarif : rien n'est ajouté, rien n'est retiré. Le contrôle de facture électronique refuse d'envoyer un tel document tant que le numéro de TVA du client manque, puisque c'est lui qui prouve que la taxe est la sienne. Un espace qui ne facture jamais d'entreprises à l'étranger désactive le tout dans *Identité légale → Autoliquidation pour les entreprises de l'UE*.
 
@@ -1719,11 +1955,11 @@ Votre écran personnel, de haut en bas :
 **Région et formats (#711).** Comment *vous* lisez ce que l'espace affiche : **nombres et dates** dans la région de votre choix (`fr_CH`, `en_GB`, `de_AT`… indépendante de la langue de l'app), l'**horloge** (24 h, 12 h, ou ce que fait cette région), et si les heures s'affichent dans le **fuseau de l'espace** — celui des réservations, par défaut — ou **celui de votre appareil**, signalé là où les deux diffèrent. Une ligne d'aperçu montre le résultat des trois choix. La devise reste celle de l'espace ; seule son écriture est la vôtre. Enregistré sur votre profil : il vous suit d'un appareil à l'autre.
 
 - **Profils** (§1) et votre **photo** (touchez pour changer — choisir ou supprimer). Sur un espace à plusieurs sites, le profil nomme aussi votre **site de rattachement** — l'adresse portée par vos documents et les étages qui sont les vôtres par défaut — et un appui dessus vous laisse changer de site vous-même (#974).
-- **Membres** — raccourci vers l'annuaire ; **WhatsApp** — votre numéro, visible des autres membres seulement si vous le renseignez ; **Statut** — une ligne libre (40 caractères) affichée dans l'annuaire ; **Adresse** — votre adresse postale (imprimée sur vos factures), pays et numéro de TVA optionnel.
-- **Aide** — le guide intégré, dans votre langue ; **Mon badge** (§8) ; **Comptes liés** — attachez une connexion Google à votre compte e-mail ; **Documents** — la bibliothèque de documents (§11d).
-- **Préférences** — **Langue** (par défaut du système ou l'une des cinq), **Thème** (système / clair / sombre), **Navigation** (défaut de l'appareil, la barre classique du bas avec le bouton rond, ou le menu comme sur le web — sur le web le menu est la seule navigation, le choix n'y est donc pas proposé), **Mode démo** (sur cet appareil, chaque nom, courriel, téléphone et adresse postale à l'écran est flouté sur place — le vrai texte, adouci jusqu'à l'illisible, la mise en page intacte — pour des captures et vidéos sans données personnelles ; rien n'est masqué et chaque formulaire reste modifiable), **Période de réservation par défaut** (la fenêtre sur laquelle s'ouvrent les feuilles de réservation, votre demi-journée ou votre de–à habituel étant déjà rempli), **Scanner avec la caméra avant** (pour tablettes murales), et **Réafficher les astuces d'aide** — qui ramène chaque astuce contextuelle que vous avez écartée. Ces astuces sont de petits carrousels posés sur les formulaires eux-mêmes : faites défiler plusieurs *astuces* par écran, chacune avec un lien *En savoir plus* qui saute droit à la section correspondante de ce guide.
-- **Avancé** — l'état des notifications push de cet appareil, l'interrupteur **Mode développeur** (à l'échelle de l'espace) et l'écran de traces **Développeur** (§8 paiements).
-- **À propos** — la version de l'app, l'auteur (Florian DITTGEN), la licence open source (0BSD) avec le code sur GitHub, la politique de confidentialité, un lien pour signaler un bug, et comment **soutenir le projet** (PayPal, Revolut).
+- **Mon compte** (#1307) — qui vous êtes et comment l'app vous parle, sur tous vos espaces : votre **photo** ; **Informations personnelles** (ou **Adresse**) — votre adresse postale (imprimée sur vos factures), pays et numéro de TVA optionnel ; **WhatsApp** — votre numéro, visible des autres membres seulement si vous le renseignez (§6) ; **Région et formats** ; **Comptes liés** — attachez une connexion Google à votre compte e-mail ; **Mon badge** (§8) ; **Langue** (par défaut du système ou l'une des cinq) ; **Thème** (système / clair / sombre) ; **Navigation** (défaut de l'appareil, la barre classique du bas avec le bouton rond, ou le menu comme sur le web — sur le web le menu est la seule navigation, le choix n'y est donc pas proposé) ; et **Réafficher les astuces d'aide** — qui ramène chaque astuce contextuelle que vous avez écartée. Ces astuces sont de petits carrousels posés sur les formulaires eux-mêmes : faites défiler plusieurs *astuces* par écran, chacune avec un lien *En savoir plus* qui saute droit à la section correspondante de ce guide.
+- **Mon adhésion** — votre place dans *cet* espace : **Statut** — une ligne libre (40 caractères) affichée dans l'annuaire ; **Période de réservation par défaut** (la fenêtre sur laquelle s'ouvrent les feuilles de réservation, votre demi-journée ou votre de–à habituel étant déjà rempli) ; vos **Conditions de paiement** ; **Documents** — la bibliothèque de documents (§11d). L'annuaire lui-même est la destination **Membres** de la barre du bas, pas une entrée ici.
+- **Cet espace**, **Administration** et **Gouvernance** — seulement pour qui détient la permission que chaque entrée demande (§8) : le fonctionnement de l'espace, la gestion de ses membres et de ses appareils, et ce qu'est l'espace.
+- **Avancé** — cet appareil : le **serveur** auquel il parle, l'état de ses notifications push, **Scanner avec la caméra avant** (pour tablettes murales), l'interrupteur **Mode développeur** (à l'échelle de l'espace), l'écran de traces **Développeur** (§8 paiements), et le **Mode démo** (sur cet appareil, chaque nom, courriel, téléphone et adresse postale à l'écran est flouté sur place — le vrai texte, adouci jusqu'à l'illisible, la mise en page intacte — pour des captures et vidéos sans données personnelles ; rien n'est masqué et chaque formulaire reste modifiable).
+- **Aide et à propos** — **Aide**, le guide intégré dans votre langue ; la version de l'app, l'auteur (Florian DITTGEN), la licence de logiciel libre (AGPL-3.0-or-later) avec le code sur GitHub, la politique de confidentialité, un lien pour signaler un bug, et comment **soutenir le projet** (PayPal, Revolut).
 - **Se déconnecter**.
 
 ### Votre propre serveur — pointer l'app vers le Supabase de votre communauté
@@ -1735,11 +1971,15 @@ Par défaut, l'app parle à son propre serveur, et rien ici ne réclame votre at
 3. **Copiez les identifiants** : dans le tableau de bord Supabase, *Project Settings → API keys* contient l'**URL du projet** et la **clé publiable** (la clé publiable est faite pour être embarquée dans un client ; c'est la sécurité au niveau des lignes, côté serveur, qui protège les données).
 4. **Saisissez-les** dans Réglages → Serveur — collez chaque champ, appuyez sur **Tester la connexion**, puis **Enregistrer**.
 
-**Créer une nouvelle instance (#977).** L'écran Serveur porte aussi un assistant pour ceux qui gèrent un espace de coworking, pas une base de données. Créez un compte gratuit sur supabase.com, faites-y un jeton d'accès personnel (Account → Access Tokens) et collez-le dans l'assistant : il liste vos organisations, crée le projet dans la région la plus proche de votre espace (ou prend un projet vide existant), installe chaque migration de l'app dans l'ordre avec une barre de progression, déploie chaque fonction, active la confirmation par courriel avec les liens de l'app autorisés, et connecte enfin cet appareil au nouveau serveur — le QR de l'écran Serveur amène ensuite les membres. Chaque étape se reprend seule ; le jeton n'est jamais enregistré. Ceux qui préfèrent un terminal ont le même constructeur : `dart run tool/instance.dart create --token … --org … --name …`.
+**Créer une nouvelle instance (#977).** L'écran Serveur porte aussi un assistant pour ceux qui gèrent un espace de coworking, pas une base de données. Créez un compte gratuit sur supabase.com, faites-y un jeton d'accès personnel (Account → Access Tokens) et collez-le dans l'assistant : il liste vos organisations, crée le projet dans la région la plus proche de votre espace (ou prend un projet vide existant), installe chaque migration de l'app dans l'ordre avec une barre de progression, déploie chaque fonction, active la confirmation par courriel avec les liens de l'app autorisés, et connecte enfin cet appareil au nouveau serveur — le QR de l'écran Serveur amène ensuite les membres. Chaque étape se reprend seule ; le jeton n'est jamais enregistré. Chaque migration est enregistrée à mesure qu'elle s'installe (#1314) : une app fermée ou une connexion perdue reprend là où elle s'était arrêtée sans jamais rejouer une migration, et le diagnostic (`dart run tool/instance.dart doctor`) voit le schéma sain. Une instance construite avant n'enregistrait rien : `dart run tool/instance.dart record --ref … --through <NNNN>` marque les migrations qu'elle a déjà, sans les exécuter. Ceux qui préfèrent un terminal ont le même constructeur : `dart run tool/instance.dart create --token … --org … --name …`.
+
+**Utiliser un projet existant (#1308).** Choisir un de vos projets existants lit d'abord ce qu'il contient, sans rien modifier : un projet vide est installé entièrement ; un schéma DesKilo versionné n'est que **mis à jour** avec les migrations qui lui manquent (ou n'a besoin de rien s'il est à jour) ; une installation interrompue reprend. Un projet dont le schéma public contient des tables que DesKilo ne crée jamais, qui tourne sous une autre version majeure de Postgres, qui n'est pas opérationnel ou dont les migrations ont été enregistrées par un autre outil **demande votre attention** : la raison est affichée, rien n'est exécuté, et *Choisir un autre projet* ramène à la liste. La même lecture trouve les fonctions déjà présentes et vérifie si les réglages de connexion sont déjà bons : rouvrir l'assistant sur un projet à moitié construit ne déploie que les fonctions manquantes et saute une étape de connexion déjà correcte. Avant que l'appareil utilise le nouveau serveur, la dernière étape lance le **contrôle de sécurité** (le même que `dart run tool/instance.dart doctor`) : *Protégé* permet de continuer, une alarme garde **Utiliser cette instance sur cet appareil** désactivé et nomme ce qu'il faut corriger, un avertissement s'affiche sans bloquer. Un jeton d'accès personnel ouvre tout votre compte Supabase tant qu'il existe : l'assistant le dit avant que vous le colliez et rappelle à la fin que vous pouvez le révoquer — DesKilo n'en a gardé aucune copie.
 
 Le test dit quelle partie ne va pas au lieu d'échouer simplement : *impossible de joindre cette adresse*, *la clé a été refusée*, ou *les tables sont absentes* — ce dernier cas signifie que le projet a répondu mais que l'étape 2 n'a pas encore été faite.
 
 **Les membres ne saisissent rien de tout cela.** Une fois l'appareil du propriétaire sur le serveur de la communauté, le **bouton QR** de cet écran affiche un code ; chaque membre le scanne depuis son propre Réglages → Serveur et arrive sur la même instance.
+
+**À qui appartient le serveur, et est-il à jour (#1309).** Pour un projet à vous, l'écran le nomme — *Votre projet Supabase ‹ref›* — et dit à qui il appartient : à votre organisation Supabase. Le projet y a été créé avec votre propre jeton, que l'assistant n'a gardé qu'en mémoire : DesKilo n'y garde aucun accès et ne peut pas le rendre orphelin. **Ouvrir dans Supabase** mène au tableau de bord de ce projet, où Supabase vous demande de vous connecter. Une ligne de version compare le schéma du serveur à ce dont cette app a besoin : *À jour*, ou *Mise à jour nécessaire* avec la façon de n'appliquer que ce qui manque. Après un test réussi, l'heure du dernier est affichée. **Utiliser le serveur de l'app** ne change que cet appareil et ne touche jamais à votre projet Supabase. **Lancer un contrôle complet**, sur le même écran, exécute à la demande le contrôle de sécurité de l'assistant : collez un jeton d'accès personnel pour ce seul contrôle, et l'écran répond *Protégé* ou *Attention requise* avec les constats. Le jeton ne sert qu'à ce contrôle et n'est jamais enregistré.
 
 Basculer vous déconnecte et prend effet à la prochaine ouverture de l'app — la session appartenait à l'autre serveur. **Utiliser le serveur de l'app** revient au défaut à tout moment.
 
@@ -1833,14 +2073,97 @@ Si l'application navigue par une barre en bas ou un rail latéral. Sur
 grand écran le rail laisse plus de place au plan ; sur téléphone la barre
 est plus facile à atteindre.
 
-<!-- anchor: user.profile.settings.demo-mode -->
-### Mode démonstration
+### Mon compte à la place de Réglages (#1598)
 
-Remplace à l'écran les noms et les montants par des équivalents
-plausibles, pour montrer un espace à un visiteur sans montrer les
-affaires de personne. Cela ne change que l'affichage : rien n'est touché
-dans les données, et rien de ce que vous faites ne se comporte
-différemment.
+Un espace peut décider qu'un adhérent qui n'administre rien rencontre
+**Mon compte** là où se trouve la roue dentée **Réglages** — dans la
+barre du haut, et dans le menu sur grand écran. C'est le même écran
+derrière le même appui : votre profil et votre photo, votre adhésion,
+votre langue et vos formats régionaux, vos droits sur vos données,
+l'aide, le changement de profil et la déconnexion sont exactement là où
+ils étaient. Seuls le nom et l'icône changent, pour que personne n'aille
+chercher son propre compte derrière un mot qui sonne comme les réglages
+de quelqu'un d'autre.
+
+Toute personne à qui un rôle confie quelque chose — propriétaire,
+copropriétaire, administrateur, ou adhérent à qui l'un des rôles propres
+à cet espace délègue une permission — garde **Réglages** et tout ce qui
+s'y ouvre. L'entrée suit les permissions et non le titre : une
+délégation faite ce matin apparaît sans redémarrer l'application.
+
+C'est un nom, pas un verrou. Rien n'est retiré et rien n'est accordé :
+les écrans d'administration refusent exactement les mêmes personnes
+qu'avant, qu'on y arrive par un menu ou qu'on en tape l'adresse.
+
+Les propriétaires l'activent dans *Réglages → Fonctionnalités*. Un
+espace qui le laisse désactivé garde la roue dentée telle quelle.
+
+### Interface MCP (#1607)
+
+Un espace peut rendre disponible l'**interface MCP**, afin qu'un
+assistant IA puisse être connecté à DesKilo. Le commutateur ne dit que la
+disponibilité : l'activer n'inscrit personne, n'approuve aucune demande,
+n'accorde aucun rôle et n'enregistre aucun client. Une personne qui veut
+s'en servir a encore besoin d'une autorisation que le propriétaire
+configure **et** que l'administrateur de l'instance approuve — deux
+étapes distinctes, même quand une seule personne porte les deux
+casquettes — et chaque opération de l'assistant continue de répondre
+aux permissions, aux fonctionnalités et aux règles que l'application
+applique déjà. Désactivée, l'interface masque ses points d'entrée et
+refuse les appels ; les autorisations existantes restent visibles et
+révocables. Le commutateur voyage avec un modèle comme toute autre
+fonctionnalité ; les autorisations, approbations et consentements ne
+voyagent jamais, si bien que l'activer sur une copie d'un espace n'ouvre
+rien. Les propriétaires l'activent sous *Réglages → Fonctionnalités* ;
+elle est désactivée par défaut.
+
+### L'espace de démonstration
+
+Un espace inventé que chacun peut ouvrir depuis l'écran de connexion,
+sans compte. Il a ses propres personnes, ses propres réservations et ses
+propres factures, et une **Réinitialisation** qui remet tout exactement
+en place. **Voir en tant que** regarde le même espace en tant que
+membre, administrateur ou propriétaire, pour voir ce que chacun voit.
+
+Rien de ce qui s'y fait n'atteint un espace réel, et rien ne quitte
+l'appareil. Quitter oublie la session, et fermer l'application aussi :
+la visite suivante repart du même espace inventé.
+
+Ce n'est pas un moyen de montrer un espace **réel** sans montrer ses
+membres. Tout y est inventé, donc il n'y a rien à masquer ; un espace
+réel affiché à l'écran montre toujours les vraies personnes qui s'y
+trouvent, sauf si le **mode tournage** est actif — c'est la section
+suivante.
+
+### Mode tournage (#1514)
+
+Pour les fois où il faut montrer l'espace **réel** — une vidéo
+d'assistance, une copie d'écran dans un guide, une image pour la
+boutique, une diapositive en conférence. Activez le **mode tournage** et
+chaque nom, adresse électronique, numéro de téléphone, adresse postale
+et photo de profil affiché appartient à une personne inventée. Le plan,
+les réservations, les places et les montants restent exactement ceux de
+cet espace.
+
+Le remplacement a lieu avant l'affichage, et non par-dessus : il n'y a
+donc rien à oublier, un écran ne peut pas montrer un vrai nom puisque
+aucun vrai nom ne lui parvient. Un même adhérent est toujours la même
+personne inventée, sur le plan, dans l'annuaire et sur une facture : un
+enregistrement reste compréhensible.
+
+Un bandeau reste en haut de chaque écran tant que c'est actif, pour que
+personne ne filme dix minutes en croyant que ça l'était — ni ne
+travaille une journée sur des noms inventés en les croyant vrais.
+Désactivez-le dans *Réglages → Fonctionnalités* dès la fin du tournage.
+
+Deux points. Tant que c'est actif, les formulaires d'identité refusent
+d'enregistrer : ce qu'ils affichent est inventé, et l'enregistrer
+écraserait les vraies coordonnées de quelqu'un. Et rien ne peut
+masquer ce qu'une personne a écrit — un message, une note, le nom
+d'une place : relisez l'écran avant de le filmer.
+
+Si l'image n'a pas besoin d'être celle de *cet* espace, utilisez plutôt
+l'espace de démonstration : tout y est inventé dès le départ.
 
 <!-- anchor: user.profile.settings.front-camera -->
 ### Caméra frontale pour scanner
@@ -1931,7 +2254,7 @@ Rappels de pointage, confirmations en attente, décisions de dépense — et qua
 
 **Consentement (#751).** À la première ouverture de l'app par un compte — et à nouveau dès que ce texte change — un écran de consentement affiche l'intégralité : ce qui est traité, ce qui n'est jamais fait, qui peut voir quoi, qui est responsable, combien de temps, vos droits, et où le relire. Rien d'autre n'est accessible tant que vous n'avez pas coché *J'ai lu ce texte et j'accepte* — l'acceptation (version et date) est enregistrée sur votre compte et vous suit d'un appareil à l'autre. Relisez-le quand vous voulez dans **Réglages → Confidentialité et données → Vos données, vos droits**, ici dans l'aide, ou sur le wiki du projet.
 
-Données minimales : nom, e-mail, forfait, réservations, compte. Vous contrôlez votre photo, votre statut et la visibilité de votre numéro ; sur le plan, une de vos places affiche une initiale, ou votre photo là où le propriétaire a activé les photos des membres. Les badges ne sont stockés qu'en hachés — un badge perdu se révoque, ne se devine pas. Pas de pistage, pas d'analytique tierce. L'historique financier est anonymisé, pas supprimé, à l'effacement du compte (rétention comptable).
+Données minimales : nom, e-mail, forfait, réservations, compte. Vous contrôlez votre photo, votre statut et la visibilité de votre numéro ; sur le plan, une de vos places affiche une initiale, ou votre photo là où le propriétaire a activé les photos des membres. Les badges ne sont stockés qu'en hachés — un badge perdu se révoque, ne se devine pas. Pas de pistage, pas d'analytique tierce. Vos écritures de compte et vos factures sont **conservées telles quelles** à l'effacement du compte — ce sont les pièces comptables de l'espace, pas les vôtres à retirer, et la loi impose à la communauté de les garder pendant la durée légale. Ce qui est effacé, c'est votre profil : nom, photo, numéro WhatsApp, statut, adresse et numéro de TVA. Elles ne sont pas anonymisées ; le nom porté par une facture déjà émise y reste.
 
 **RGPD (#719).** DesKilo est conçu pour le Règlement général sur la protection des données : données hébergées dans l'UE, ni traçage ni analytique, accès limité par rôle et appliqué côté serveur, et quatre droits que vous exercez vous-même dans **le bouclier en haut de l'écran (Confidentialité et données)** : **qui peut voir mes données** (la règle par catégorie et les personnes qu'elle désigne), **qui a consulté mes données** (un journal écrit par le serveur de chaque lecture de vos finances ou messages par quelqu'un d'autre — jamais contournable), **exporter mes données** (un fichier JSON, art. 20) et **partir avec effacement** (art. 17 : réservations annulées, messages vidés, profil effacé ; les pièces comptables sont conservées pendant la durée légale nommée dans la politique, référencées par un identifiant, pas un nom). Les messages ne sont lisibles que par les personnes de la conversation, quel que soit leur rôle ; factures et paiements seulement par vous et les titulaires de la permission finances.
 
@@ -2004,11 +2327,11 @@ En France, le numéro de TVA et l'exonération appartiennent à l'entité juridi
 Chaque taux porte désormais le **groupe fiscal** de ce qu'il taxe : normal, intermédiaire, réduit, super-réduit, zéro, exonéré, non assujetti, **consigne** (hors champ de la TVA) ou **produit à accises** (bière, spiritueux, sodas : accises dans le prix, TVA au taux normal). *Réglages → TVA* montre ce qui relève de chaque groupe dans votre pays et la mention d'exonération qu'un groupe implique. Une association non assujettie garde ses documents en catégorie O. Une consigne à côté de lignes taxées ne peut pas partir en facture électronique (norme EN 16931) : l'app le signale et vous l'émettez à part.
 ### Déploiement entre les deux côtés (#988, #990)
 
-Sous **Réglages → Administration → Déploiement** — visible quand la fonctionnalité *Déploiements* est active, que l'espace a son jumeau et que vous détenez une permission de déploiement — la configuration et les données de base voyagent entre les deux côtés **entité par entité** : *Identité et mentions légales, TVA, Tarifs, Services, Forfaits, Accessoires, Sites, Règles de réservation, Règles de validation, Matrice des rôles, Règles de relance, Conception des documents, Liens de documents, Jours de fermeture, Modèles d'invitation, Fonctionnalités*. Cochez une entité et ce dont elle a besoin se coche avec elle (les services ont besoin des taux de TVA). **La direction est le côté où vous êtes** : du côté développement le bouton dit *Déployer en PROD*, du côté production *Déployer en DEV*. Rien ne bouge avant qu'un **aperçu** dise, par entité, ce qui serait ajouté, modifié et retiré de l'autre côté ; un aperçu sans rien à faire le dit et ne déploie rien. Chaque déploiement entre au **journal** — qui, quand, dans quel sens, quelles entités — avec *Revenir en arrière* sur le dernier, qui remet ce que l'autre côté avait avant. Membres, réservations, comptes, factures, paiements et événements ne voyagent jamais ; ni les identifiants, ni les compteurs de numérotation. Le plan continue de voyager par le fichier de l'espace. Depuis #1004 les **plans** se déploient aussi — étages avec leur site, prix et réservation entière, bureaux, tables et places avec chaises, équipements et accessoires, fonds et images du plan — par **fusion** : ce que l'autre côté a est ajouté ou mis à jour, ce que seul ce côté a est signalé et conservé, car une place peut porter une réservation ; les badges et les blocages ne voyagent jamais, et les images sont copiées avec. Depuis #1010 les **instructions de paiement** (le bloc bancaire qu'une facture imprime) sont aussi une entité, et déployer la **conception des documents** copie ses images — le logo — avec, comme le plan. Depuis #1006 un déploiement va toujours **dans le côté où vous êtes** : côté production le bouton dit *Tirer depuis la DEV*, côté développement *Tirer depuis la PROD* — rien ne peut être poussé sur l'autre côté par erreur — et après l'aperçu une **confirmation** nomme le côté qui sera écrit et les entités avant que rien ne bouge. Il faut la permission du sens visé (*Déployer en production* en prod, *Déployer en développement* en dev) du côté où vous êtes. La liste est groupée en *Configuration*, *Données de base* et *Rapports* (la conception des documents : chaque type de rapport, préréglage et langue).
+Sous **Réglages → Gouvernance → Déploiement** — visible quand la fonctionnalité *Déploiements* est active, que l'espace a son jumeau et que vous détenez une permission de déploiement — la configuration et les données de base voyagent entre les deux côtés **entité par entité** : *Identité et mentions légales, TVA, Tarifs, Services, Forfaits, Accessoires, Sites, Règles de réservation, Règles de validation, Matrice des rôles, Règles de relance, Conception des documents, Liens de documents, Jours de fermeture, Modèles d'invitation, Fonctionnalités*. Cochez une entité et ce dont elle a besoin se coche avec elle (les services ont besoin des taux de TVA). **La direction est le côté où vous êtes** : du côté développement le bouton dit *Déployer en PROD*, du côté production *Déployer en DEV*. Rien ne bouge avant qu'un **aperçu** dise, par entité, ce qui serait ajouté, modifié et retiré de l'autre côté ; un aperçu sans rien à faire le dit et ne déploie rien. Chaque déploiement entre au **journal** — qui, quand, dans quel sens, quelles entités — avec *Revenir en arrière* sur le dernier, qui remet ce que l'autre côté avait avant. Membres, réservations, comptes, factures, paiements et événements ne voyagent jamais ; ni les identifiants, ni les compteurs de numérotation. Le plan continue de voyager par le fichier de l'espace. Depuis #1004 les **plans** se déploient aussi — étages avec leur site, prix et réservation entière, bureaux, tables et places avec chaises, équipements et accessoires, fonds et images du plan — par **fusion** : ce que l'autre côté a est ajouté ou mis à jour, ce que seul ce côté a est signalé et conservé, car une place peut porter une réservation ; les badges et les blocages ne voyagent jamais, et les images sont copiées avec. Depuis #1010 les **instructions de paiement** (le bloc bancaire qu'une facture imprime) sont aussi une entité, et déployer la **conception des documents** copie ses images — le logo — avec, comme le plan. Depuis #1006 un déploiement va toujours **dans le côté où vous êtes** : côté production le bouton dit *Tirer depuis la DEV*, côté développement *Tirer depuis la PROD* — rien ne peut être poussé sur l'autre côté par erreur — et après l'aperçu une **confirmation** nomme le côté qui sera écrit et les entités avant que rien ne bouge. Il faut la permission du sens visé (*Déployer en production* en prod, *Déployer en développement* en dev) du côté où vous êtes. La liste est groupée en *Configuration*, *Données de base* et *Rapports* (la conception des documents : chaque type de rapport, préréglage et langue).
 
 ### Paires d'environnements et permissions de déploiement (#987, #989)
 
-Un espace est désormais créé **avec son jumeau** : le côté développement et le côté production partagent le nom, le pays, la devise et le fuseau, vous possédez les deux, et **Profils** montre le couple comme **une seule carte à deux puces, DEV et PROD** — touchez une puce pour changer de côté. Un espace créé avant les paires, ou créé seul (décochez *Créer la paire développement et production*), reçoit son jumeau à la demande sous **Réglages → Avancé → Créer son jumeau** : la configuration est copiée une fois, et rien d'autre. Le couple se désactive avec la fonctionnalité *Paires d'environnements*, qui laisse deux entrées ordinaires.
+Un espace est désormais créé **avec son jumeau** : le côté développement et le côté production partagent le nom, le pays, la devise et le fuseau, vous possédez les deux, et **Profils** montre le couple comme **une seule carte à deux puces, DEV et PROD** — touchez une puce pour changer de côté. Un espace créé avant les paires, ou créé seul (décochez *Créer la paire développement et production*), reçoit son jumeau à la demande sous **Réglages → Avancé → Créer son jumeau** : la configuration est copiée une fois, et rien d'autre. Le couple se désactive avec la fonctionnalité *Paires d'environnements*, qui laisse deux entrées ordinaires. Depuis #1550, un espace créé **avec** son jumeau est créé avec la fonctionnalité déjà active — demander une paire puis voir deux espaces, c'était l'application qui se contredisait —, tandis qu'un espace créé seul la garde éteinte. UN seul côté décide pour le couple, celui de développement : activer la fonctionnalité depuis le DEV affiche la carte sans laisser traîner une seconde ligne PROD. Les espaces créés entre le 11/09/2026 et le correctif sont réparés à la mise à jour suivante.
 
 Trois permissions rejoignent la matrice des rôles : **Déployer en production**, **Déployer en développement** et **Entrer dans l'espace de production**. Qui peut déployer en production peut toujours déployer en développement. Propriétaires et copropriétaires détiennent les trois ; les admins détiennent *Déployer en développement* et *Entrer dans l'espace de production* ; les membres rien tant que vous ne le donnez pas. Deux règles en découlent : **un membre du côté production est toujours membre du côté développement** (l'adhésion est reflétée, rôle et statut compris), et **un rôle n'entre en production que s'il détient cette permission** — une invitation, une adhésion ou une réclamation vers la prod est refusée sinon, et l'app dit pourquoi.
 
@@ -2024,3 +2347,13 @@ Le catalogue des pays nomme le **groupe** de chaque taux proposé (normal, inter
 ### Archive de l'exercice (#957)
 
 *Exports comptables → Archive de l'exercice* télécharge un seul zip nommé d'après le SIREN et l'année : chaque facture en PDF/A-3 avec sa facture électronique intégrée, le **registre des factures** (numéro, date, montant, statut et le mot d'intégrité de chacune), le FEC sur les comptes par défaut et la piste d'audit. Un espace de développement produit un fichier marqué DEV.
+
+### Ce qui vous attend (#1247)
+
+*Ce qui vous attend* est un écran qui répond à une seule question : **est-ce que quelque chose m'attend ?** Activez la fonctionnalité **Surface de décision** et il apparaît sur `/attention`. Chaque ligne est une décision — les événements qui attendent votre réponse, les personnes qui attendent d'entrer, le mois dont des membres ont de quoi facturer sans facture — avec ce dont il s'agit, la décision à prendre et depuis quand elle attend. Plusieurs membres qui attendent la même décision font **une ligne**, pas une chacun : *facturer pour 7 membres*.
+
+L'ordre n'est pas celui des arrivées : c'est **ce que le retard coûte**. L'argent d'abord (un paiement que personne ne confirme, c'est de la trésorerie à l'arrêt), puis une personne qui est bloquée sur vous, puis un mois qui doit se clôturer, puis l'instance elle-même, puis une configuration qui ne fait pas ce qu'elle annonce.
+
+Ce qui **n'y est pas** est tout aussi voulu. L'occupation, les soldes et les messages non lus sont des nombres, pas des décisions : personne ne peut agir sur un nombre, et chacun appartient à l'écran qui le porte. Une surface qui classe tout ne classe rien. Quand rien n'attend, l'écran le dit — *Rien ne vous attend* — plutôt que d'afficher une liste vide à interpréter.
+
+La fonctionnalité reste éteinte tant que vous ne la demandez pas, et elle se place **à côté** de la cloche des alertes, sans la remplacer.
