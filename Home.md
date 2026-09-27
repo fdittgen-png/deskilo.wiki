@@ -35,4 +35,4 @@ All five user guides are illustrated with real app screenshots (French UI — ev
 
 ## License
 
-0BSD (BSD Zero Clause) © 2026 Florian DITTGEN. Sibling project of [Sparkilo / tankstellen](https://github.com/fdittgen-png/tankstellen).
+AGPL-3.0-or-later © 2026 Florian DITTGEN — anyone who uses, modifies or redistributes it must credit the author ("Based on DesKilo by Florian DITTGEN", [LICENSE-EXCEPTIONS.md §5](https://github.com/fdittgen-png/deskilo/blob/master/LICENSE-EXCEPTIONS.md)). Sibling project of [Sparkilo / tankstellen](https://github.com/fdittgen-png/tankstellen).
