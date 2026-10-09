@@ -6,6 +6,8 @@ Everything a member, admin, or owner needs to use DesKilo. *Autres langues : [Fr
 >
 > <img src="images/settings-language.jpg" width="200">
 
+**My spaces and the map (#2155).** In Me → Home, each workspace has one compact identity row. **Open workspace** and **Test space** are adjacent entry buttons; the history symbol marks the last environment used. Each environment keeps its own menu. On narrow screens the identity sits above the buttons. In Discover, **Locate on map** centers a workspace; the recenter button restores that view after panning. Published coordinates take priority. When absent, opening the map for one result or locating a result searches its public address through Photon (OpenStreetMap). The returned location is explicitly approximate, may identify only the street, and never changes the published page. If lookup fails, retry or ask the owner to publish latitude and longitude. No device location is requested.
+
 ## 1. Getting started
 
 ### Create an account
@@ -49,6 +51,8 @@ It is a single web page. Nothing to install, no account, nothing sent anywhere: 
 
 ### Profiles — one account, several spaces
 
+Workspace names lead the profile list. Open a paired workspace to choose **Development — for trying things out** or **Production — the invoices are owed**; the active environment is marked. Roles appear as supporting text, and platform-wide spaces are in a separate expandable section (#2289).
+
 One account can belong to several workspaces. **Settings → Profiles** lists them all: each row shows the space's name, **your role there** (Member, Admin, Owner) and its workspace ID. The **check mark** marks the profile you are currently in; the **star** marks your **default** — the profile the app opens with, on every device and even after a reinstall (the choice is stored with your account). Tap a row to switch, **+ Add a profile** to join yet another space. Everything in the app is scoped to the active workspace. Since #996, **switching is remembered**: tapping another profile, or the other side of a pair, makes it the default at start-up — the star follows, and you never come back after a restart to a workspace or an environment you had left.
 
 <p><img src="images/profiles.jpg" width="240"></p>
@@ -61,9 +65,17 @@ The app has up to five destinations along the bottom: **Messages** (§16), **Cal
 
 **Everything stays live.** Whatever anyone changes — a booking, a new member, a setting — is pushed to every connected device within seconds, including the one that made the change. No restart, no pull-to-refresh.
 
-**On the web: the menu button.** In a browser the bottom bar and its round Reserve button are gone — the window has the width a phone lacks and none of its thumb reach. The **☰ menu** at the top left opens a drawer with every destination one tap away: Reserve, the tabs, Events, then the administration screens (Workspace, Members & plans, Availability, Roles, Billing & reports, Payment instructions, Online payments, Badges, Services, Accessories, Billing, Features, Edit workspace) and, last, Documents, Privacy & data and Settings. The whole height stays for content. Phones and desktop apps keep the bar.
+**On the web: sidebar or menu.** Wide browser windows show primary destinations in a sidebar. Narrow windows and enlarged text use the **☰ menu**. Both layouts offer the destinations available to your role and enabled workspace features, with Administration grouped separately and Back to Me visible. Phones and desktop apps retain your navigation preference.
 
 **More room: swipe the bar away (#1173).** Swipe the bottom bar **down** — or double-tap it — and the tabs slide out of the way, leaving the round **Reserve** button where it is. The bar follows your finger as you pull, so you can see where it is going: let go before halfway and it springs back, past halfway and it stays away. A quick flick decides on its own, however far it travelled (#1265). The content takes the whole strip back, which on the floor plan is the difference between four rows of seats and five. Three ways bring the bar back: swipe **up** in the same strip, **long-press** the Reserve button, or use that button's *Show navigation* action with a screen reader. The choice is remembered on this device, and the app shows the hint once, the first time. **The title bar goes with it (#1322)**, so the view really is full screen: both bars follow your finger as one and come back together. The phone's status bar and the development strip stay. Scan, the editor, Privacy and Settings return with the bars, and while anything awaits your decision the Reserve button carries the count the bell showed.
+
+**Personal destinations and readable messages (#2274, #2269).** Home, Discover, Messages and the profile/settings destination each have a stable Me URL. Reload or open a copied link to restore that destination after startup; browser Back/Forward follows destination changes, and visited tabs retain their in-session state. Inbox previews read linked resources as labels. If a preview ends inside a reference, it shows the surviving label with an ellipsis, or Linked resource when no label is available. The original message remains unchanged and previews do not fetch resource details.
+
+**Space entry and account navigation (#2273, #2275, #2277).** Open workspace enters the normal workspace; Test space opens its practice environment, with an explanation on the card. The workspace keeps its real/test context visible after entry. Profile & account is a labeled navigation destination. Its persistent Profile, Privacy, Preferences and Advanced shortcuts jump to the corresponding section; Preferences puts language, theme and available region/format controls first. Visibility audiences, public-profile controls and their preview remain together under Privacy. On wide web layouts, Me and workspace destinations stay visible in a sidebar, including Back to Me and the existing Administration group. Narrow layouts and enlarged text use the compact navigation menu. Calendar controls and floor guidance scroll when enlarged text needs more height, keeping the activity feed and actions reachable.
+
+**Find my bookings (#2276).** My bookings is visible above the category strip and returns the calendar to your own reservation scope. The summary names the current member and categories; Reset filters returns to your own activity with all available categories and keeps the date selection. Booking rows show authorized floor/resource names and status where available. Missing sources retain their supplied label or say Resource unavailable. Each row still opens its original source.
+
+**Workspace navigation.** Daily destinations stay visible. Administration is organized into **People & access**, **Billing & payments**, and **Workspace setup**. Open a group to see the tools available to your role; returning from a tool preserves the open group. Back to Me and personal account destinations remain separate.
 
 ## 2. Roles & invitations
 
@@ -126,6 +138,8 @@ Booking from the plan:
 **Who is on this seat today.** Tap a seat that carries **more than one booking** and the day opens instead of the usual sheet: every stretch with its hours, its occupant and whether it is done, running or still ahead, and every free stretch as something you can take — tap it and the ordinary booking sheet opens on exactly that window. A seat with a single booking behaves as it always did. The whole thing rides the *Seat day timeline* feature.
 
 ## 4. Reservations (Reserve hub)
+
+After a successful join or creation, the returned workspace becomes active for the current session without changing your saved default. An existing requested task keeps its own context; a late response cannot replace a newer account, installation or workspace choice. (#1654)
 
 **Get started** (#1654) is optional guidance in the Reserve hub. It names the active workspace and environment, then suggests one action supported by the available information: choose a time, view your membership, or open Help. Opening an action never makes a booking. **Not now** hides the card for this account, server and workspace; **View → Get started** brings it back. A successful booking updates the card from the returned reservation; a failed request does not mark it complete. Long guidance scrolls so its actions remain reachable with large text. The workspace can turn off **Get started card** without disabling normal booking.
 
@@ -286,6 +300,12 @@ a browser: wherever your browser puts downloads). It is a **feature** an
 owner can switch off under *Settings → Features*; it is on by default.
 Nothing is written to any calendar by the app itself, and nothing syncs.
 
+**Booking window (#2270).** The summary below the controls shows the weekday, full date, Today or Tomorrow where applicable, selected period, exact workspace hours and timezone. If your personal timezone differs, your time appears alongside it. Period changes and custom time changes update this summary before you choose a seat. Wide screens also name the period choices; on narrow screens the selected period stays readable in the summary.
+
+**Reading the plan (#2271).** The selected floor is named on the plan, including a workspace with one floor; its menu lists full floor names. Seats carry an opaque identifier with a shape matching the legend: open circle for free, lock for reserved, check for present, star for yours and blocked symbol for unavailable. Zoom in on a dense plan to read the seat names; screen readers keep the full name and state at every zoom. In list view the floor selector sits above the rows so it cannot cover their booking actions.
+
+**Review before confirming (#2272).** The form names the workspace, floor/resource, person, full date, exact hours, timezone and recurrence before the booking decision. It states when the final charge and allowance calculation are unavailable. Reserve keeps the selected window; Check in now uses the current window and marks you present. The separate immediate check-in switch adds presence to a current reservation. Confirmation stays visible while the details scroll. Favorites and ratings follow the booking controls; maintenance waits in Manage resource, for authorized operators. In the seat list, Reserve opens the booking form and feedback has its own action (#2268).
+
 ## 5. Calendar (Calendar tab)
 
 The month at a glance, with two scopes and two shapes:
@@ -328,6 +348,8 @@ See who's part of your community:
 *The directory: photo or initial, role chip, status, online/last-seen, and the next reservation on each card.*
 
 ## 7. Events & confirmations (Messages → Events)
+
+**Blue counters.** Alerts counts new workspace updates (including invoices, reminders and changes), unread broadcasts and decisions awaiting you, with each item counted once. Opening Alerts acknowledges new updates; pending decisions remain until resolved. This device remembers updates separately for each person, server and workspace. In Me, Messages counts unread messages across connected servers; muted or archived conversations stay quiet. Zero hides the counter; larger counts display **99+**.
 
 **Where it lives.** The feed is the second face of the **Messages** tab, and the **bell** in every app bar is a shortcut straight onto it, carrying the count of what awaits you. One place holds the alerts, so reading one there is reading it everywhere. With the reworked messaging the tab is labelled **Alerts**, and it marks itself read only while it is the face on screen — switching to it is reading it, having it behind the chats is not.
 
@@ -924,6 +946,10 @@ want for something discontinued rather than mistaken.
 
 ### Workspace settings (Coworking space)
 
+**Configure by task.** General details, payments, community and invitations, appearance, new-member defaults, templates and data, and the danger zone have separate sections. General details opens first; open another section when you need it. Setup readiness stays above the tasks. Save remains at the bottom of the screen as you scroll. Closed sections retain their drafts, and Save opens and scrolls to invalid fields. Pages opened from a section keep their own save controls. The horizontal section menu stays visible: choose a section to open it and move straight to it. Scroll within the form when needed; drafts stay in place.
+
+**Reports (#2301).** In **Billing & payments → Reports**, use the horizontal sections: **Financial reports** for the invoice register (including accounting exports and annual archives), workspace status, and VAT; **Business analytics** for workspace performance; **Workspace documents** for configuration PDF, workspace report, printable space QR cards and Excel exports; **Templates** for document design. Only permitted, enabled actions appear. Personal statements remain in **Me → Finances**; member badge printing stays with the selected member. Workspace settings keeps XML backup/import and the workspace library, with a shortcut to Reports. The danger-zone heading and shortcut use red.
+
 The workspace's own screen, top to bottom:
 
 - **Identity** — name, country, currency (proposed from the country, editable), time zone, **workspace language** (invitations default to it; *sender's app language* is an option) and the postal **address** printed on invoices.
@@ -1138,7 +1164,7 @@ Four steps turn "scan the code on the desk" into the daily booking flow (§4a):
 1. In the **editor**, mark a table, an office or a level **Bookable as a whole** and give it a **price per half-day** — the table's or office's property sheet, or for a level the **layers icon right on its row**.
 2. Enable **Desk, office & level reservations** in **Features** (off by default).
 3. Grant each entitled member **"May reserve a whole desk, office or level"** — owners and admins set it in the member's management sheet, never for themselves. Owners and admins hold the right themselves without the switch, in the app and at the **kiosk** alike.
-4. Print the cards: **Workspace settings → Space QR codes (PDF)** — cut them out and stick each card on its space.
+4. Print the cards: **Reports → Workspace documents → Space QR codes (PDF)** — cut them out and stick each card on its space.
 
 An office reservation covers **all the desks inside it**; a level reservation covers the whole floor. Both are only possible while nothing inside is booked — and they show up as their own lines on the member's bill.
 
@@ -1278,6 +1304,8 @@ Badges belong to **one workspace** — the dialog names which one you're registe
 
 ## 9. Money (Finances tab)
 
+**Finance alerts.** The blue Finance count combines new financial updates and financial decisions awaiting you. Open Finance alerts from Money to see only that category. Reading it keeps other updates unread, and pending decisions retain their count until resolved. Zero is hidden; counts above 99 display 99+.
+
 Your ledger answers *what do I owe, what am I owed* — and *how much can I still book*. In portrait the month's bill scrolls above the action buttons; in landscape the actions move into a side panel and the bill fills the rest. The **‹ month ›** header browses any month; the **PDF button** exports the visible bill (§ below).
 
 **The bill, card by card:**
@@ -1310,7 +1338,7 @@ A member can also have **no subscription** — a visitor who comes now and then 
 - **Requests** — **Submit an expense** (bought coffee for the space? another admin approves it — no self-approval — and it credits your statement), **Request extra half-days**, **Add a consumption** (owner-defined services — lockers, printing… — you confirm what you consumed).
 - **Documents** — **Invoices** (yours are always readable here: positions, balance, status — and for issuers the invoicing hub, §11), **My conditions** (which renders the document titled *Financial agreement*) and the **monthly payments report**, self-service (§11).
 
-Finances has **four faces** along the top — **Statement · Payments · Invoices · Documents** (§9c–9f) — sharing the **‹ month ›** chooser and the **PDF** button; the shield, the bell and the gear sit in the app bar as everywhere else.
+Finances has **five destinations**: **Statement · Payments · Invoices · Usage · Documents**. The month chooser and statement PDF belong to the monthly views; **Invoices covers all periods** and has no month selector. Full tab labels scroll when needed on a small screen.
 
 <!-- anchor: user.badges.nfc -->
 #### NFC badge check-in
@@ -1323,7 +1351,7 @@ does the same job.
 ### 9a. Once the month is invoiced, the invoice decides
 
 - Your bill shows an **invoice card** — number, state, total, what's paid, what remains — and the month reads **settled** as soon as the invoice is paid, its remainder cancelled, or its credit note refunded, even when the settling payment was recorded in a later month. A **partially paid** invoice keeps the month outstanding at exactly the **remaining** amount (that's also what *Pay online* charges). A **credit note** month shows what the workspace owes you back — nothing to pay on your side.
-- **Your account** — when you hold spare credit (an avoir, or payments left over from a past month), the Finances tab shows your real cross-month position above the bill: **credit on account**, every **open invoice** with its remaining amount, refunds the workspace owes, and the resulting **net position**. Your credit can settle open invoices — the workspace applies it when matching payments (imputation). Months before your membership began owe nothing and never read outstanding.
+- **Your account** — when you hold spare credit (an avoir, or payments left over from a past month), the Finances tab shows your real cross-month position in an expandable account summary below the monthly detail: **credit on account**, every **open invoice** with its remaining amount, refunds the workspace owes, and the resulting **net position**. Your credit can settle open invoices — the workspace applies it when matching payments (imputation). Months before your membership began owe nothing and never read outstanding.
 
 ### 9b. Quick view, save, share — every report
 
@@ -1335,11 +1363,13 @@ Every report in the app — the bill, invoices, proformas, credit notes, your se
 
 ### 9c. The Statement face
 
-**The month as it stands.** Your account (the real cross-month position), the **This month** card (days included, used, left), the **subscription** card, **consumed services**, **accessory and space supplements**, **day packages**, **open positions** still awaiting validation, **payments & credits**, the month's **invoice card** once invoiced (§9a) and the **balance**. Read-only: nothing to press here except the **‹ month ›** chooser, shared by all faces.
+The monthly balance leads this view; usage and charges follow. Help tips sit after the content and actions.
+
+**The selected month first.** Days included, used and left, subscription, consumed services and supplements, packages, pending positions, credits, the issued invoice and its balance describe the selected period. Below this detail, expand **Your account** to read credit, open invoices and refunds across **all periods**. Its net position is separate from the monthly balance. Negotiated prices are in **Documents**, beside your current agreement.
 
 <p><img src="images/statement-account.jpg" width="240"></p>
 
-*The top of the Statement: your account (the real cross-month position) and your negotiated conditions — the tariff beside your prices, with Who can see.*
+*Examples of account details and negotiated prices. Expand Your account under the monthly detail; find negotiated prices in Documents.*
 
 <p><img src="images/statement-balance.jpg" width="240"></p>
 
@@ -1347,7 +1377,7 @@ Every report in the app — the bill, invoices, proformas, credit notes, your se
 
 ### 9d. The Payments face
 
-**Settle and ask.** An **overdue strip** when an invoice is past the workspace's payment term (§11e), the **balance**, the **payment instructions** and **Pay online** while something is owed, then the actions: **Record a payment**, **Buy a package** (package plans), **Submit an expense**, **Request extra half-days**, **Add a consumption**.
+**Pay, then requests.** The overdue notice, monthly balance, payment instructions, online payment and recorded-payment actions form the payment group. **Requests** separately groups expenses, scheduled expenses, extra half-days and consumption. The link to all your spaces comes after these actions.
 
 **Supplies (#731).** Bought coffee capsules or vacuum bags for the space? In **Submit an expense**, switch on *This is a supply for the space*, name the item (or pick an existing one), the quantity and what one consumption will cost (prefilled from amount ÷ quantity). Once the expense is validated you are reimbursed as usual **and** the item goes on the shelf as a consumable service with that stock; members who use it add a consumption and pay for it, the stock counts down, and at zero the item cannot be consumed until the next supply. Feature *Supplies from expenses* (needs Services).
 
@@ -1357,7 +1387,7 @@ Every report in the app — the bill, invoices, proformas, credit notes, your se
 
 ### 9e. The Invoices face
 
-**What was I invoiced?** A headline card — *nothing open, you are up to date*, or *N open · amount due*, with overdue count — then **every invoice issued to you**, newest first, each with its status chip, **due in N days** or **overdue by N days**, how often it was reminded, and a **pay** button that jumps to the Payments face; tap a row for the detail sheet with quick view, PDF and share. Issuers find the **Invoices** button to the register (§11).
+**Your invoices · All periods.** The summary shows open amounts and overdue counts once, followed by every invoice issued to you, newest first. The selected monthly statement does not filter this archive. Expand **Workspace finance tools** above the summary for the existing invoice register, workspace status and cost-sharing entries available to your role and enabled features. Invoice rows still open their detail sheet, documents and payment destination.
 
 **The journey (#812).** Every row also carries the invoice's **journey bar** — *Issued · Payment · Confirmation · Closed*, the current step ringed — and **your move** in one sentence: *pay X by date*, *you declared X — the workspace is confirming it*, *your payment is registered — the workspace matches it*, *paid on … — closed*. **How it works** on the headline card opens the four steps with what the workspace does and what you do. Feature *The journey of an invoice* (under Invoices).
 
@@ -1375,7 +1405,7 @@ Every report in the app — the bill, invoices, proformas, credit notes, your se
 
 ### 9g. Price negotiations
 
-**The tariff is the default; your deal is yours.** An owner or a finance admin can propose a **price negotiation** for a member — a monthly fee, an overage rate per half-day, a discount on the supplements (accessories, whole-space reservations) — each optional, the tariff where absent. The proposal lands in Événements for the rule's validators (*Price negotiation* domain, or the default rule); once confirmed it applies from the chosen month and supersedes the previous deal. On your **Relevé** face the card *My negotiated prices* shows the tariff struck through beside your prices, since when, and **Who can see this**: you, the owners and the finance admins — every read by someone else is logged and listed there (§14). Feature *Price negotiations*.
+**The tariff is the default; your deal is yours.** An owner or a finance admin can propose a **price negotiation** for a member — a monthly fee, an overage rate per half-day, a discount on the supplements (accessories, whole-space reservations) — each optional, the tariff where absent. The proposal lands in Événements for the rule's validators (*Price negotiation* domain, or the default rule); once confirmed it applies from the chosen month and supersedes the previous deal. In **Documents** the card *My negotiated prices* shows the tariff struck through beside your prices, since when, and **Who can see this**: you, the owners and the finance admins — every read by someone else is logged and listed there (§14). Feature *Price negotiations*.
 
 **Services, packages and the occupation (#744).** The deal can also fix the **occupation** — the percentage of open days included each month, negotiated together with its price (applied to the member once validated, the previous value shown beside it) — and a **unit price per service and per package**: a consumption or a package purchase is charged at the member's price, the catalogue price shown struck through in the sheets and on the card.
 
@@ -1723,7 +1753,7 @@ mistake for a real one.
 
 ### 11c. The report editor — every document, four presets, five languages
 
-The **Invoice PDF template** (pencil icon in the Invoices header, or *Workspace settings*) is a banded reporting tool for every document the app prints. Three report **bands** render onto the PDF — header, body (the invoice lines), footer — while the e-invoice XML is never touched.
+The **Invoice PDF template** (pencil icon in the Invoices header, or *Reports → Templates*) is a banded reporting tool for every document the app prints. Three report **bands** render onto the PDF — header, body (the invoice lines), footer — while the e-invoice XML is never touched.
 
 - **Placeholders and markup, as a guide (#966)** — in markup mode the flat run of every field is gone. One expander, *Placeholders and markup*, closed until you open it, holds: two sentences on how a band works; **Insert a field…**, the searchable picker grouped by topic (document, client, seller, amounts, bank details, legal mentions, usage, VAT, sites, status, loops, your texts) with a one-line meaning under every name, searchable by that meaning too; the **line markup** one sign per row with what it does; and three **ready-made pieces** (a line only when the value exists, one row per invoice line, the title that says invoice, credit note or proforma). Everything you tap lands at the caret of the band you last edited.
 
@@ -1763,7 +1793,7 @@ national form. A layout wins over the bands for the kind it is set on.
 
 - **Financial agreement** — every standing price that applies to a member: subscription, extra half-day, services, packages, accessory supplements and the whole-space prices, **desks and tables included**. Owners/admins send it from a member's action sheet; every member can quick-view/download/share their own from *Finances → Documents*.
 - **Payments report** — everything you paid, declared or had validated in a month: your little balance sheet, self-service on the same row.
-- **Workspace report** — identity, floor-plan counts, availability, features and prices: *Workspace settings → Workspace report*.
+- **Workspace report** — identity, floor-plan counts, availability, features and prices: *Reports → Workspace documents → Workspace report*.
 - **Document library** — *Settings → Documents*: the workspace's statutes, user guides, financial statements and meeting minutes, LINKED from whatever system you already use — Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud or any https link (the drive keeps managing its own access; the app never stores foreign credentials). Every entry has a **visibility role**: every member, admins and owners, or owners only — enforced server-side, so a member never even downloads a list containing board documents. Admins and owners curate with the + button; a *Document library* feature toggle gates the whole thing.
 
 <p><img src="images/documents-library.jpg" width="240"> <img src="images/documents-add-dialog.jpg" width="240"></p>
@@ -1860,6 +1890,11 @@ An import is **refused with the reason** when the file is not readable JSON, is 
 
 ## 12. Settings & profile
 
+The horizontal section menu stays visible: choose a section to open it and move straight to it. Scroll within the form when needed; drafts stay in place.
+
+**Choose the scope.** My settings holds your account shortcut, membership controls, device diagnostics, help and sign out. Manage workspace contains only the configuration and administration tools permitted by your role, labeled with the workspace name. Its task groups open when needed; Advanced starts closed. The two scopes keep their scroll position as you switch. Members without administration tools see their personal settings directly.
+
+
 Your personal screen, top to bottom:
 
 <p><img src="images/settings-personal.jpg" width="240"></p>
@@ -1901,7 +1936,7 @@ Your personal screen, top to bottom:
 **Region & formats (#711).** How *you* read what the workspace shows: **numbers & dates** in a region of your choice (`fr_CH`, `en_GB`, `de_AT` … independent of the app language), the **clock** (24h, 12h, or whatever that region does), and whether times show in the **workspace's zone** — the one bookings are made in, and the default — or **your device's**, labelled wherever the two differ. A preview line shows the three choices added up. The currency is always the workspace's; only its spelling is yours. Stored on your profile, so it follows you across devices.
 
 - **Profiles** (§1) and your **photo** (tap to change — pick or remove). On a workspace with several sites, the profile also names your **home site** — the address your documents carry and the levels that are yours by default — and a tap on it lets you switch site yourself (#974).
-- **My account** (#1307) — who you are and how the app speaks to you, on every workspace: your **photo**; **Personal information** (or **Address**) — your postal address (printed on your invoices), country and optional VAT number; **WhatsApp** — your number, visible to fellow members only if you set it (§6); **Region & formats**; **Linked accounts** — attach a Google sign-in to your email account; **My badge** (§8); **Language** (system default or one of five); **Theme** (system / light / dark); **Navigation** (default for the device, the classic bottom bar with the round button, or the menu like the web — on the web the menu is the only navigation, so the choice is not offered there); and **Show help hints again** — which brings back every contextual tip you dismissed. Those tips are small carousels on the forms themselves: swipe forward and back through several *astuces* per screen, each with a *Learn more* link that jumps straight to the matching section of this guide.
+- **My account** (#1307) — who you are and how the app speaks to you, on every workspace: your **photo**; **Personal information** (or **Address**) — your postal address (printed on your invoices), country and optional VAT number; **WhatsApp** — your number, visible to fellow members only if you set it (§6); **Region & formats**; **Linked accounts** — attach a Google sign-in to your email account; **My badge** (§8); **Language** (system default or one of five); **Theme** (system / light / dark); **Navigation** (default for the device, the classic bottom bar with the round button, or the menu like the web — on the web, the sidebar or compact menu adapts automatically, so the choice is not offered there); and **Show help hints again** — which brings back every contextual tip you dismissed. Those tips are small carousels on the forms themselves: swipe forward and back through several *astuces* per screen, each with a *Learn more* link that jumps straight to the matching section of this guide.
 - **My membership** — your standing in *this* workspace: **Status** — a free line (40 characters) shown in the directory; **Default booking period** (the window the booking sheets open on, so your usual half-day or from–to is already filled in); your **Payment conditions**; **Documents** — the workspace's document library (§11d). The directory itself is the **Members** destination of the bottom bar, not an entry here.
 - **This workspace**, **Administration** and **Governance** — only for whoever holds the permission each entry needs (§8): how the space works, running its people and devices, and what the space is.
 - **Advanced** — this device: the **server** it talks to, its push-notification status, **Scan with the front camera** (for wall tablets), the workspace-wide **Developer mode** switch, the **Developer** trace screen (§8 payments).
@@ -2296,3 +2331,9 @@ The order is not the order things happened: it is **what the delay costs**. Mone
 What is **not** there is as deliberate. Occupancy, balances and unread counts are numbers, not decisions: nobody can act on a number, and each of them belongs to the screen that owns it. A surface that ranked everything would rank nothing. When nothing is waiting the screen says so — *Nothing needs you* — rather than showing an empty list you have to interpret.
 
 The feature is off until you ask for it, and it sits **beside** the alerts bell rather than replacing it.
+
+**Reading analytics (#1982).** Seat utilisation is reserved seat time divided by offered seat time, not measured attendance. Past, current and future periods now say what their figures mean; the computation time uses the workspace clock. Current periods include future dates. Future bookings are not a demand forecast, and revisiting a past period recalculates today’s records rather than recreating what was known then. Partial or stale periods do not produce a performance-change figure. Refresh data keeps your selection. Unreserved and blocked seat-hours remain distinct. Missing or invalid source data is unavailable, never zero.
+
+The workspace financial status explains its subtotal: invoiced amounts less credit notes, reimbursements and credits. This is neither profit nor a bank balance. Matched and received payments overlap; do not add them together.
+
+In web BI, **Analyses** selects capacity, invoiced amounts and collected amounts according to your permissions and the enabled features. Invoiced amounts follow invoice months; collected amounts follow the month payments were matched to invoices, not a bank statement date. Credit notes are shown separately. **Save view** keeps your selection privately or, with the necessary rights, for the team. A default view opens with fresh data and current permissions; it never saves a copy of the figures.

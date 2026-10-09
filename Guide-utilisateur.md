@@ -6,6 +6,8 @@ Tout ce qu'un membre, un admin ou un propriétaire doit savoir pour utiliser Des
 >
 > <img src="images/settings-language.jpg" width="200">
 
+**Mes espaces et la carte (#2155).** Dans Moi → Accueil, chaque espace occupe une ligne compacte. **Ouvrir l’espace** et **Espace de test** sont des boutons voisins ; le symbole historique indique le dernier environnement utilisé. Chaque environnement conserve son menu. Sur petit écran, l’identité se place au-dessus des boutons. Dans Découvrir, **Localiser sur la carte** centre un espace ; le bouton de recentrage rétablit cette vue. Les coordonnées publiées sont prioritaires. À défaut, ouvrir la carte pour un résultat ou localiser un résultat recherche son adresse publique via Photon (OpenStreetMap). La position est indiquée comme approximative, peut désigner seulement la rue et ne modifie jamais la page publiée. En cas d’échec, réessayez ou demandez au propriétaire de publier latitude et longitude. La position de votre appareil n’est pas demandée.
+
 ## 1. Premiers pas
 
 ### Créer un compte
@@ -49,6 +51,8 @@ C'est une simple page web. Rien à installer, aucun compte, rien n'est envoyé n
 
 ### Profils — un compte, plusieurs espaces
 
+Les noms des espaces structurent la liste des profils. Ouvrez un espace jumelé pour choisir **Développement — pour essayer** ou **Production — les factures sont dues** ; l’environnement actif est indiqué. Les rôles sont du texte secondaire et les espaces de la plateforme ont leur propre section dépliable (#2289).
+
 Un compte peut appartenir à plusieurs espaces. **Réglages → Profils** les liste tous : chaque ligne montre le nom de l'espace, **votre rôle** (Membre, Admin, Propriétaire) et son ID. La **coche** marque le profil actif ; l'**étoile** marque votre profil **par défaut** — celui avec lequel l'app s'ouvre, sur chaque appareil et même après réinstallation (le choix est stocké avec votre compte). Touchez une ligne pour changer, **+ Ajouter un profil** pour rejoindre un espace de plus. Tout dans l'app est limité à l'espace actif. Depuis #996, **le changement est retenu** : toucher un autre profil, ou l'autre côté d'une paire, en fait le profil par défaut au démarrage — l'étoile suit, et vous ne revenez jamais, après un redémarrage, sur un espace ou un environnement que vous aviez quitté.
 
 <p><img src="images/profiles.jpg" width="240"></p>
@@ -61,9 +65,17 @@ L'app a jusqu'à cinq destinations en bas : **Messages** (§16), **Calendrier** 
 
 **Tout reste en direct.** Tout changement — une réservation, un nouveau membre, un réglage — est poussé vers chaque appareil connecté en quelques secondes, y compris celui qui l'a fait. Pas de redémarrage, pas de tirer-pour-rafraîchir.
 
-**Sur le web : le bouton menu.** Dans un navigateur, la barre du bas et son bouton rond Réserver disparaissent — la fenêtre a la largeur qui manque au téléphone et pas sa portée du pouce. Le **menu ☰** en haut à gauche ouvre un tiroir avec chaque destination à un geste : Réserver, les onglets, Événements, puis les écrans d'administration (Espace, Membres et abonnements, Disponibilités, Rôles, Facturation et rapports, Coordonnées de paiement, Paiements en ligne, Badges, Services, Accessoires, Facturation, Fonctionnalités, Modifier l'espace) et, en dernier, Documents, Confidentialité et données, Réglages. Toute la hauteur reste au contenu. Téléphones et applications de bureau gardent la barre.
+**Sur le web : barre latérale ou menu.** Les fenêtres larges affichent les destinations principales dans une barre latérale. Les fenêtres étroites et le texte agrandi utilisent le **menu ☰**. Les deux présentent les destinations disponibles selon votre rôle et les fonctionnalités activées, avec Administration séparée et Retour à Moi visible. Les téléphones et applications de bureau conservent votre préférence de navigation.
 
 **Plus de place : balayez la barre (#1173).** Balayez la barre du bas **vers le bas** — ou touchez-la deux fois — et les onglets s'effacent, laissant le bouton rond **Réserver** à sa place. La barre suit votre doigt pendant que vous tirez, pour que vous voyiez où elle va : relâchez avant la moitié et elle revient, après la moitié et elle reste effacée. Un petit coup sec décide seul, quelle que soit la distance parcourue (#1265). Le contenu récupère toute la bande, ce qui sur le plan fait la différence entre quatre rangées de places et cinq. Trois gestes la font revenir : balayer **vers le haut** dans la même bande, un **appui long** sur le bouton Réserver, ou l'action *Afficher la navigation* de ce bouton avec un lecteur d'écran. Le choix est retenu sur cet appareil, et l'application affiche l'astuce une seule fois, la première. **La barre de titre part avec elle (#1322)** : l'affichage est vraiment plein écran — les deux barres suivent ensemble votre doigt et reviennent ensemble. La barre d'état du téléphone et le bandeau de développement restent. Scanner, l'éditeur, Confidentialité et Paramètres reviennent avec les barres, et tant qu'une décision vous attend, le bouton Réserver porte le compteur de la cloche.
+
+**Destinations personnelles et messages lisibles (#2274, #2269).** Accueil, Découvrir, Messages et le profil/réglages ont chacun une URL Moi stable. Recharger ou ouvrir un lien copié rétablit cette destination après le démarrage ; Précédent/Suivant suit les changements et les onglets visités gardent leur état de session. Les aperçus affichent les libellés des ressources liées. Si un aperçu coupe une référence, il montre le libellé restant avec des points de suspension, ou Ressource liée si le libellé manque. Le message original reste intact et aucun détail de ressource n’est recherché pour l’aperçu.
+
+**Entrer et se repérer (#2273, #2275, #2277).** Ouvrir l’espace mène à l’espace habituel ; Espace de test ouvre son environnement d’essai, expliqué sur la carte. Le contexte réel/test reste visible dans l’espace. Profil et compte apparaît dans la navigation. Les raccourcis fixes Profil, Confidentialité, Préférences et Avancé mènent à leurs sections ; Préférences commence par la langue, le thème et les formats disponibles. Les audiences, le profil public et l’aperçu restent ensemble sous Confidentialité. Sur le web large, les destinations restent visibles dans une barre latérale, avec Retour à Moi et le groupe Administration. Les petites fenêtres et le texte agrandi utilisent le menu compact. Les commandes du calendrier et les conseils du plan défilent si le texte agrandi demande plus de hauteur, pour garder le fil et les actions accessibles.
+
+**Retrouver mes réservations (#2276).** Mes réservations est visible au-dessus des catégories et revient à vos propres réservations. Le résumé indique la personne et les catégories choisies ; Réinitialiser les filtres revient à votre activité et à toutes les catégories disponibles, sans changer les dates. Les lignes montrent l’étage, la ressource et l’état autorisés lorsqu’ils sont disponibles. Une source manquante garde son libellé ou indique Ressource indisponible. Chaque ligne ouvre toujours sa source.
+
+**Navigation de l’espace.** Les destinations quotidiennes restent visibles. L’administration est organisée en **Membres et accès**, **Facturation et paiements** et **Configuration de l’espace**. Ouvrez un groupe pour voir les outils accessibles à votre rôle ; au retour d’un outil, le groupe reste ouvert. Retour à Moi et les destinations personnelles restent séparés.
 
 ## 2. Rôles et invitations
 
@@ -126,6 +138,8 @@ Réserver depuis le plan :
 **Qui occupe cette place aujourd'hui.** Touchez une place qui porte **plus d'une réservation** et la journée s'ouvre à la place de la fiche habituelle : chaque plage avec ses horaires, son occupant et son état (terminé, en cours, à venir), et chaque plage libre comme quelque chose à prendre — touchez-la et la fiche de réservation s'ouvre sur exactement ce créneau. Une place avec une seule réservation se comporte comme toujours. Le tout dépend de la fonctionnalité *Journée d'une place*.
 
 ## 4. Réservations (hub Réserver)
+
+Après une adhésion ou une création réussie, l’espace renvoyé devient actif pour la session en cours sans modifier votre choix par défaut enregistré. Une tâche déjà demandée conserve son contexte ; une réponse tardive ne remplace pas un choix plus récent de compte, d’instance ou d’espace. (#1654)
 
 **Bien démarrer** (#1654) est une aide facultative dans le hub Réserver. La carte indique l’espace actif et son environnement, puis propose une action adaptée aux informations disponibles : choisir une heure, consulter votre adhésion ou ouvrir l’aide. Ouvrir une action ne réserve rien. **Pas maintenant** masque la carte pour ce compte, ce serveur et cet espace ; le menu de vue permet de la rouvrir. Une réservation réussie actualise la carte à partir du résultat reçu ; un échec ne marque rien comme terminé. Les longs textes défilent pour garder les actions accessibles avec de grands caractères. Désactiver cette aide ne désactive pas les réservations normales.
 
@@ -291,6 +305,12 @@ téléchargements). C'est une **fonctionnalité** qu'un propriétaire peut
 désactiver sous *Réglages → Fonctionnalités* ; elle est active par défaut.
 L'application n'écrit rien dans aucun agenda et rien ne se synchronise.
 
+**Créneau de réservation (#2270).** Le récapitulatif sous les commandes affiche le jour, la date complète, Aujourd’hui ou Demain si applicable, la période choisie, les heures exactes et le fuseau de l’espace. Si votre fuseau personnel diffère, votre heure apparaît aussi. Changer de période ou une heure personnalisée actualise le récapitulatif avant le choix d’une place. Les grands écrans nomment les périodes ; sur les écrans étroits, la période choisie reste lisible dans le récapitulatif.
+
+**Lire le plan (#2271).** L’étage sélectionné est nommé sur le plan, même lorsque l’espace n’a qu’un étage ; le menu affiche les noms complets. Chaque place porte une étiquette opaque et un symbole repris dans la légende : cercle vide pour libre, cadenas pour réservée, coche pour présent, étoile pour la vôtre et symbole d’interdiction pour bloquée. Zoomez sur un plan dense pour lire les noms ; le lecteur d’écran conserve le nom et l’état à tout niveau de zoom. En vue liste, le sélecteur d’étage reste au-dessus des lignes sans couvrir leurs actions.
+
+**Vérifier avant de confirmer (#2272).** Le formulaire indique l’espace, l’étage/la ressource, la personne, la date complète, les heures exactes, le fuseau et la répétition avant la décision. Il précise quand le montant final et le calcul du forfait sont indisponibles. Réserver conserve le créneau choisi ; S’installer maintenant utilise le créneau actuel et indique votre présence. Le commutateur de pointage immédiat ajoute la présence à une réservation actuelle. La confirmation reste visible pendant le défilement. Favoris et notes suivent les commandes ; la maintenance attend dans Gérer la ressource, pour les opérateurs autorisés. Dans la liste, Réserver ouvre le formulaire et les avis ont leur propre action (#2268).
+
 ## 5. Calendrier (onglet Calendrier)
 
 Le mois d'un coup d'œil, avec deux portées et deux formes :
@@ -333,6 +353,8 @@ Voyez qui fait partie de votre communauté :
 *L'annuaire : photo ou initiale, puce de rôle, statut, en ligne / vu il y a, et la prochaine réservation sur chaque carte.*
 
 ## 7. Événements et confirmations (Messages → Alertes)
+
+**Compteurs bleus.** Alertes compte les nouveautés de l’espace (factures, rappels et changements inclus), les annonces non lues et les décisions attendues, une seule fois par élément. Ouvrir Alertes acquitte les nouveautés ; les décisions restent jusqu’à leur résolution. Cet appareil mémorise les nouveautés séparément pour chaque personne, serveur et espace. Dans Moi, Messages compte les messages non lus des serveurs connectés ; les conversations archivées ou en sourdine restent silencieuses. À zéro, le compteur disparaît ; au-delà de 99, il affiche **99+**.
 
 **Où il se trouve.** Le flux est la deuxième face de l'onglet **Messages**, et la **cloche** de chaque barre d'app y mène directement, avec le compteur de ce qui vous attend. Un seul endroit tient les alertes : en lire une là, c'est l'avoir lue partout. Avec la messagerie repensée, l'onglet s'appelle **Alertes** et ne se marque lu que lorsqu'il est la face affichée — y passer, c'est le lire ; l'avoir derrière les discussions, non.
 
@@ -946,6 +968,10 @@ qu'on veut pour quelque chose d'arrêté, pas d'erroné.
 
 ### Réglages de l'espace (Espace de coworking)
 
+**Configurer par tâche.** Informations générales, paiements, communauté et invitations, apparence, valeurs par défaut des nouveaux membres, modèles et données et zone sensible ont des sections séparées. Les informations générales sont ouvertes au départ ; ouvrez une autre section selon votre besoin. La préparation reste au-dessus des tâches. Enregistrer reste en bas de l’écran pendant le défilement. Les sections fermées conservent leurs brouillons ; Enregistrer ouvre les champs invalides et les fait défiler à l’écran. Les pages ouvertes depuis une section gardent leur propre bouton d’enregistrement. Le menu horizontal des sections reste visible : choisissez une section pour l’ouvrir et y accéder directement. Faites défiler le formulaire selon vos besoins ; les brouillons sont conservés.
+
+**Rapports (#2301).** Dans **Facturation et paiements → Rapports**, les sections horizontales regroupent les **Rapports financiers** (registre des factures avec exports comptables et archives annuelles, situation de l’espace, TVA), les **Analyses** pour les indicateurs, les **Documents de l’espace** (configuration PDF, rapport de l’espace, cartes QR et export Excel) et les **Modèles**. Seules les actions autorisées et activées apparaissent. Les relevés personnels restent dans **Moi → Finances**, et les badges dans la fiche du membre. Les réglages conservent les sauvegardes/imports XML, la bibliothèque et un lien vers Rapports. Le titre et le raccourci de la zone de danger sont rouges.
+
 L'écran de l'espace, de haut en bas :
 
 - **Identité** — nom, pays, devise (proposée d'après le pays, modifiable), fuseau horaire, **langue de l'espace** (les invitations y sont rédigées par défaut ; *langue de l'app de l'expéditeur* est une option) et l'**adresse** postale imprimée sur les factures.
@@ -1169,7 +1195,7 @@ Quatre étapes font de « scanner le code sur la table » le flux quotidien (§4
 1. Dans l'**éditeur**, marquez une table, un bureau ou un niveau **Réservable en entier** et donnez-lui un **prix par demi-journée** — la feuille de la table ou du bureau, ou pour un niveau l'**icône calques sur sa ligne**.
 2. Activez **Réservations de table, bureau et niveau** dans **Fonctionnalités** (coupé par défaut).
 3. Accordez à chaque membre habilité **« Peut réserver une table, un bureau ou un niveau entier »** — propriétaires et admins le règlent dans la feuille de gestion du membre, jamais pour eux-mêmes. Propriétaires et admins détiennent le droit sans l'interrupteur, dans l'app comme à la **borne**.
-4. Imprimez les cartes : **Réglages de l'espace → Codes QR des espaces (PDF)** — découpez et collez chaque carte sur son espace.
+4. Imprimez les cartes : **Rapports → Documents de l’espace → Codes QR des espaces (PDF)** — découpez et collez chaque carte sur son espace.
 
 Une réservation de bureau couvre **toutes ses tables** ; une réservation de niveau couvre l'étage entier. Les deux ne sont possibles que si rien à l'intérieur n'est réservé — et apparaissent en lignes propres sur le relevé du membre.
 
@@ -1311,6 +1337,8 @@ Les badges appartiennent à **un espace** — le dialogue nomme lequel, enregist
 
 ## 9. Argent (onglet Finances)
 
+**Alertes financières.** Le compteur bleu des Finances réunit les nouvelles informations financières et les décisions financières qui vous attendent. Ouvrez Alertes financières depuis Finances pour ne voir que cette catégorie. La lecture conserve les autres nouveautés comme non lues ; les décisions en attente restent comptées jusqu’à leur résolution. Zéro est masqué ; au-delà de 99, le compteur affiche 99+.
+
 Votre compte répond à *que dois-je, que me doit-on* — et *combien puis-je encore réserver*. En portrait, le relevé du mois défile au-dessus des boutons d'action ; en paysage les actions passent dans un panneau latéral et le relevé remplit le reste. L'en-tête **‹ mois ›** parcourt n'importe quel mois ; le **bouton PDF** exporte le relevé visible (§ plus bas).
 
 **Le relevé, carte par carte :**
@@ -1343,7 +1371,7 @@ Les **carnets** (Fonctionnalités → *Carnets*, sous la facturation ; désactiv
 - **Demandes** — **Soumettre une dépense** (du café pour l'espace ? un autre admin approuve — pas d'auto-approbation — et cela crédite votre relevé), **Demander des demi-journées**, **Ajouter une consommation** (les services du propriétaire — casiers, impression… — vous confirmez ce que vous consommez).
 - **Documents** — **Factures** (les vôtres sont toujours lisibles ici : positions, solde, état — et pour les émetteurs le hub de facturation, §11), **Mes conditions** (qui rend le document intitulé *Accord financier*) et le **rapport mensuel des paiements**, en libre-service (§11).
 
-Finances a **quatre volets** en haut — **Relevé · Paiements · Factures · Documents** (§9c–9f) — qui partagent le sélecteur **‹ mois ›** et le bouton **PDF** ; le bouclier, la cloche et la roue dentée sont dans la barre d'app comme partout.
+Finances propose **cinq destinations** : **Relevé · Paiements · Factures · Usage · Documents**. Le sélecteur de mois et le PDF du relevé concernent les vues mensuelles ; **Factures couvre toutes les périodes**, sans sélecteur de mois. Les libellés complets défilent si nécessaire sur un petit écran.
 
 <!-- anchor: user.badges.nfc -->
 #### Pointage par badge NFC
@@ -1356,7 +1384,7 @@ seulement ; ailleurs le badge QR fait le même travail.
 ### 9a. Dès que le mois est facturé, c'est la facture qui décide
 
 - Votre relevé affiche une **carte facture** — numéro, état, total, déjà réglé, restant dû — et le mois passe **réglé** dès que la facture est payée, son solde annulé, ou son avoir remboursé, même si le paiement qui la solde a été enregistré un mois plus tard. Une facture **partiellement payée** laisse le mois à régler pour exactement le **restant dû** (c'est aussi ce montant que *Payer en ligne* prélève). Un mois en **avoir** montre ce que l'espace vous doit — rien à payer de votre côté.
-- **Votre compte** — dès que vous détenez un crédit disponible (un avoir, ou des paiements excédentaires d'un mois passé), l'onglet Finances affiche votre position réelle toutes périodes confondues, au-dessus du relevé : **avoir disponible**, chaque **facture ouverte** avec son restant dû, les remboursements que l'espace vous doit, et la **position nette**. Votre avoir peut solder les factures ouvertes — l'espace l'impute lors du rapprochement des paiements (imputation d'avoir, valable pour les associations comme pour les sociétés). Les mois antérieurs à votre adhésion ne doivent rien et n'affichent jamais « à régler ».
+- **Votre compte** — dès que vous détenez un crédit disponible (un avoir, ou des paiements excédentaires d'un mois passé), l'onglet Finances affiche votre position réelle toutes périodes confondues, dans le compte dépliable sous le détail mensuel : **avoir disponible**, chaque **facture ouverte** avec son restant dû, les remboursements que l'espace vous doit, et la **position nette**. Votre avoir peut solder les factures ouvertes — l'espace l'impute lors du rapprochement des paiements (imputation d'avoir, valable pour les associations comme pour les sociétés). Les mois antérieurs à votre adhésion ne doivent rien et n'affichent jamais « à régler ».
 
 ### 9b. Aperçu rapide, enregistrer, partager — chaque rapport
 
@@ -1368,11 +1396,13 @@ Chaque rapport de l'application — relevé, factures, proformas, avoirs, vos do
 
 ### 9c. Le volet Relevé
 
-**Le mois tel qu'il est.** Votre compte (la position réelle sur plusieurs mois), la carte **Ce mois-ci** (jours inclus, utilisés, restants), la carte **abonnement**, les **services consommés**, les **suppléments d'accessoires et d'espaces**, les **forfaits de jours**, les **positions ouvertes** en attente de validation, **paiements et avoirs**, la **carte de facture** du mois dès qu'il est facturé (§9a) et le **solde**. En lecture seule : rien à presser ici sauf le sélecteur **‹ mois ›**, commun à tous les volets.
+Le solde mensuel ouvre cette vue ; l’usage et les frais suivent. Les astuces viennent après le contenu et les actions.
+
+**Le mois sélectionné en premier.** Jours inclus, utilisés et restants, abonnement, services et suppléments, forfaits, postes en attente, avoirs, facture émise et solde décrivent la période choisie. Sous ce détail, développez **Votre compte** pour lire le crédit, les factures ouvertes et les remboursements de **toutes les périodes**. Sa position nette est distincte du solde mensuel. Les conditions négociées sont dans **Documents**, avec votre accord en vigueur.
 
 <p><img src="images/statement-account.jpg" width="240"></p>
 
-*Le haut du Relevé : votre compte (la position réelle sur plusieurs mois) et vos conditions négociées — le tarif à côté de vos prix, avec Qui peut voir.*
+*Exemples de compte et de conditions négociées. Développez Votre compte sous le détail mensuel ; retrouvez les conditions dans Documents.*
 
 <p><img src="images/statement-balance.jpg" width="240"></p>
 
@@ -1380,7 +1410,7 @@ Chaque rapport de l'application — relevé, factures, proformas, avoirs, vos do
 
 ### 9d. Le volet Paiements
 
-**Régler et demander.** Un **bandeau de retard** quand une facture dépasse le délai de paiement de l'espace (§11e), le **solde**, les **instructions de paiement** et **Payer en ligne** tant qu'un montant est dû, puis les actions : **Enregistrer un paiement**, **Acheter un forfait** (formules à forfaits), **Soumettre une dépense**, **Demander des demi-journées**, **Ajouter une consommation**.
+**Payer, puis demander.** La relance, le solde mensuel, les instructions et les actions de paiement forment le groupe paiement. **Demandes** regroupe séparément dépenses, dépenses programmées, demi-journées supplémentaires et consommations. Le lien vers tous vos espaces vient après ces actions.
 
 **Fournitures (#731).** Vous avez acheté des capsules de café ou des sacs d'aspirateur pour l'espace ? Dans **Soumettre une dépense**, activez *C'est une fourniture pour l'espace*, nommez l'article (ou choisissez-en un existant), la quantité et ce que coûtera une consommation (prérempli avec montant ÷ quantité). Une fois la dépense validée, vous êtes remboursé comme d'habitude **et** l'article va sur l'étagère comme service consommable avec ce stock ; ceux qui l'utilisent ajoutent une consommation et le paient, le stock décroît, et à zéro l'article ne peut plus être consommé jusqu'à la prochaine fourniture. Fonctionnalité *Fournitures via les dépenses* (nécessite Services).
 
@@ -1390,7 +1420,7 @@ Chaque rapport de l'application — relevé, factures, proformas, avoirs, vos do
 
 ### 9e. Le volet Factures
 
-**Qu'est-ce qui m'a été facturé ?** Une carte de tête — *rien d'ouvert, vous êtes à jour*, ou *N ouvertes · montant dû*, avec le nombre en retard — puis **toutes les factures qui vous ont été émises**, de la plus récente à la plus ancienne, chacune avec sa puce d'état, **échéance dans N jours** ou **en retard de N jours**, le nombre de relances, et un bouton **payer** qui saute au volet Paiements ; touchez une ligne pour la fiche détaillée avec aperçu, PDF et partage. Les émetteurs trouvent le bouton **Factures** vers le registre (§11).
+**Vos factures · Toutes les périodes.** La synthèse affiche une seule fois les montants ouverts et les retards, puis toutes vos factures de la plus récente à la plus ancienne. Le mois du relevé ne filtre pas cet historique. Développez **Outils financiers de l’espace** au-dessus de la synthèse pour le registre, la situation de l’espace et la répartition des coûts disponibles selon votre rôle et les fonctionnalités activées. Chaque facture conserve sa fiche, ses documents et son accès au paiement.
 
 **Le parcours (#812).** Chaque ligne porte aussi la **barre de parcours** de la facture — *Émise · Paiement · Confirmation · Close*, l'étape en cours cerclée — et **à vous** en une phrase : *payez X avant le date*, *vous avez déclaré X — l'espace le confirme*, *votre paiement est enregistré — l'espace le rapproche*, *payée le … — close*. **Comment ça marche** sur la carte de tête ouvre les quatre étapes avec ce que fait l'espace et ce que vous faites. Fonctionnalité *Le parcours d'une facture* (sous Factures).
 
@@ -1408,7 +1438,7 @@ Chaque rapport de l'application — relevé, factures, proformas, avoirs, vos do
 
 ### 9g. Négociations tarifaires
 
-**Le tarif est la valeur par défaut ; vos conditions sont les vôtres.** Un propriétaire ou un admin finances peut proposer une **négociation tarifaire** pour un membre — abonnement mensuel, dépassement par demi-journée, remise sur les suppléments (accessoires, réservations d'espaces entiers) — chacun optionnel, le tarif à défaut. La proposition arrive dans Événements pour les validateurs de la règle (domaine *Négociation tarifaire*, ou la règle par défaut) ; confirmée, elle s'applique dès le mois choisi et remplace les conditions précédentes. Sur votre volet **Relevé**, la carte *Mes conditions négociées* montre le tarif barré à côté de vos prix, depuis quand, et **Qui peut voir** : vous, les propriétaires et les admins finances — chaque consultation par quelqu'un d'autre est journalisée et listée là (§14). Fonctionnalité *Négociations tarifaires*.
+**Le tarif est la valeur par défaut ; vos conditions sont les vôtres.** Un propriétaire ou un admin finances peut proposer une **négociation tarifaire** pour un membre — abonnement mensuel, dépassement par demi-journée, remise sur les suppléments (accessoires, réservations d'espaces entiers) — chacun optionnel, le tarif à défaut. La proposition arrive dans Événements pour les validateurs de la règle (domaine *Négociation tarifaire*, ou la règle par défaut) ; confirmée, elle s'applique dès le mois choisi et remplace les conditions précédentes. Dans **Documents**, la carte *Mes conditions négociées* montre le tarif barré à côté de vos prix, depuis quand, et **Qui peut voir** : vous, les propriétaires et les admins finances — chaque consultation par quelqu'un d'autre est journalisée et listée là (§14). Fonctionnalité *Négociations tarifaires*.
 
 **Services, forfaits et occupation (#744).** Les conditions peuvent aussi fixer l'**occupation** — la part des jours d'ouverture incluse chaque mois, négociée avec son prix (appliquée au membre une fois validée, la valeur précédente affichée à côté) — et un **prix unitaire par service et par forfait** : une consommation ou l'achat d'un forfait est facturé au prix du membre, le prix catalogue barré dans les feuilles et sur la carte.
 
@@ -1759,7 +1789,7 @@ facture d'essai impossible à confondre avec une vraie.
 
 ### 11c. L'éditeur de rapports — chaque document, quatre modèles, cinq langues
 
-Le **Modèle de PDF de facture** (crayon dans l'en-tête Factures, ou *Réglages de l'espace*) est un outil de rapport à bandes pour chaque document imprimé. Trois **bandes** se rendent sur le PDF — en-tête, corps (les lignes de la facture), pied — et le XML de facture électronique n'est jamais touché.
+Le **Modèle de PDF de facture** (crayon dans l'en-tête Factures, ou *Rapports → Modèles*) est un outil de rapport à bandes pour chaque document imprimé. Trois **bandes** se rendent sur le PDF — en-tête, corps (les lignes de la facture), pied — et le XML de facture électronique n'est jamais touché.
 
 - **Champs et balisage, sous forme de guide (#966)** — en mode balisage, la longue liste de tous les champs a disparu. Un seul volet, *Champs et balisage*, fermé tant que vous ne l'ouvrez pas, contient : deux phrases sur le fonctionnement d'une bande ; **Insérer un champ…**, le sélecteur cherchable groupé par thème (document, client, vendeur, montants, coordonnées bancaires, mentions légales, consommation, TVA, sites, situation, boucles, vos textes) avec une signification d'une ligne sous chaque nom, cherchable aussi par cette signification ; le **balisage de ligne**, un signe par ligne avec son effet ; et trois **morceaux prêts à l'emploi** (une ligne seulement si la valeur existe, une ligne par ligne de facture, le titre qui dit facture, avoir ou proforma). Tout ce que vous touchez se place au curseur de la bande modifiée en dernier.
 
@@ -1800,7 +1830,7 @@ sur les bandes pour le type sur lequel elle est posée.
 
 - **Accord financier** — chaque prix en vigueur pour un membre : abonnement, demi-journée supplémentaire, services, forfaits, suppléments d'accessoires et les prix des espaces entiers, **tables et bureaux compris**. Propriétaires/admins l'envoient depuis la feuille de gestion d'un membre ; chaque membre consulte/télécharge/partage le sien depuis *Finances → Documents*.
 - **Rapport des paiements** — tout ce que vous avez payé, déclaré ou fait valider dans un mois : votre petit bilan, en libre-service sur la même ligne.
-- **Rapport de l'espace** — identité, comptages du plan, disponibilité, fonctionnalités et prix : *Réglages de l'espace → Rapport de l'espace*.
+- **Rapport de l'espace** — identité, comptages du plan, disponibilité, fonctionnalités et prix : *Rapports → Documents de l’espace → Rapport de l'espace*.
 - **Bibliothèque de documents** — *Réglages → Documents* : statuts, guides, états financiers et comptes rendus de l'espace, LIÉS depuis le système que vous utilisez déjà — Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud ou tout lien https (le drive garde la main sur ses accès ; l'app ne stocke jamais d'identifiants étrangers). Chaque entrée a un **rôle de visibilité** : tout membre, admins et propriétaires, ou propriétaires seuls — appliqué côté serveur. Admins et propriétaires alimentent au bouton + ; la fonctionnalité *Bibliothèque de documents* conditionne le tout.
 
 <p><img src="images/documents-library.jpg" width="240"> <img src="images/documents-add-dialog.jpg" width="240"></p>
@@ -1918,6 +1948,11 @@ La commande imprime la position de chaque zone en millimètres et conclut **CONF
 
 ## 12. Réglages et profil
 
+Le menu horizontal des sections reste visible : choisissez une section pour l’ouvrir et y accéder directement. Faites défiler le formulaire selon vos besoins ; les brouillons sont conservés.
+
+**Choisir le périmètre.** Mes réglages regroupe le lien vers votre compte, votre adhésion, les diagnostics de l’appareil, l’aide et la déconnexion. Gérer l’espace contient uniquement les outils de configuration et d’administration autorisés pour votre rôle, avec le nom de l’espace. Ouvrez les groupes selon vos besoins ; Avancé est fermé au départ. Les deux vues conservent leur position de défilement. Les membres sans outils d’administration accèdent directement à leurs réglages personnels.
+
+
 Votre écran personnel, de haut en bas :
 
 <p><img src="images/settings-personal.jpg" width="240"></p>
@@ -1959,7 +1994,7 @@ Votre écran personnel, de haut en bas :
 **Région et formats (#711).** Comment *vous* lisez ce que l'espace affiche : **nombres et dates** dans la région de votre choix (`fr_CH`, `en_GB`, `de_AT`… indépendante de la langue de l'app), l'**horloge** (24 h, 12 h, ou ce que fait cette région), et si les heures s'affichent dans le **fuseau de l'espace** — celui des réservations, par défaut — ou **celui de votre appareil**, signalé là où les deux diffèrent. Une ligne d'aperçu montre le résultat des trois choix. La devise reste celle de l'espace ; seule son écriture est la vôtre. Enregistré sur votre profil : il vous suit d'un appareil à l'autre.
 
 - **Profils** (§1) et votre **photo** (touchez pour changer — choisir ou supprimer). Sur un espace à plusieurs sites, le profil nomme aussi votre **site de rattachement** — l'adresse portée par vos documents et les étages qui sont les vôtres par défaut — et un appui dessus vous laisse changer de site vous-même (#974).
-- **Mon compte** (#1307) — qui vous êtes et comment l'app vous parle, sur tous vos espaces : votre **photo** ; **Informations personnelles** (ou **Adresse**) — votre adresse postale (imprimée sur vos factures), pays et numéro de TVA optionnel ; **WhatsApp** — votre numéro, visible des autres membres seulement si vous le renseignez (§6) ; **Région et formats** ; **Comptes liés** — attachez une connexion Google à votre compte e-mail ; **Mon badge** (§8) ; **Langue** (par défaut du système ou l'une des cinq) ; **Thème** (système / clair / sombre) ; **Navigation** (défaut de l'appareil, la barre classique du bas avec le bouton rond, ou le menu comme sur le web — sur le web le menu est la seule navigation, le choix n'y est donc pas proposé) ; et **Réafficher les astuces d'aide** — qui ramène chaque astuce contextuelle que vous avez écartée. Ces astuces sont de petits carrousels posés sur les formulaires eux-mêmes : faites défiler plusieurs *astuces* par écran, chacune avec un lien *En savoir plus* qui saute droit à la section correspondante de ce guide.
+- **Mon compte** (#1307) — qui vous êtes et comment l'app vous parle, sur tous vos espaces : votre **photo** ; **Informations personnelles** (ou **Adresse**) — votre adresse postale (imprimée sur vos factures), pays et numéro de TVA optionnel ; **WhatsApp** — votre numéro, visible des autres membres seulement si vous le renseignez (§6) ; **Région et formats** ; **Comptes liés** — attachez une connexion Google à votre compte e-mail ; **Mon badge** (§8) ; **Langue** (par défaut du système ou l'une des cinq) ; **Thème** (système / clair / sombre) ; **Navigation** (défaut de l'appareil, la barre classique du bas avec le bouton rond, ou le menu comme sur le web — sur le web, la barre latérale ou le menu compact s’adapte automatiquement, le choix n'y est donc pas proposé) ; et **Réafficher les astuces d'aide** — qui ramène chaque astuce contextuelle que vous avez écartée. Ces astuces sont de petits carrousels posés sur les formulaires eux-mêmes : faites défiler plusieurs *astuces* par écran, chacune avec un lien *En savoir plus* qui saute droit à la section correspondante de ce guide.
 - **Mon adhésion** — votre place dans *cet* espace : **Statut** — une ligne libre (40 caractères) affichée dans l'annuaire ; **Période de réservation par défaut** (la fenêtre sur laquelle s'ouvrent les feuilles de réservation, votre demi-journée ou votre de–à habituel étant déjà rempli) ; vos **Conditions de paiement** ; **Documents** — la bibliothèque de documents (§11d). L'annuaire lui-même est la destination **Membres** de la barre du bas, pas une entrée ici.
 - **Cet espace**, **Administration** et **Gouvernance** — seulement pour qui détient la permission que chaque entrée demande (§8) : le fonctionnement de l'espace, la gestion de ses membres et de ses appareils, et ce qu'est l'espace.
 - **Avancé** — cet appareil : le **serveur** auquel il parle, l'état de ses notifications push, **Scanner avec la caméra avant** (pour tablettes murales), l'interrupteur **Mode développeur** (à l'échelle de l'espace), l'écran de traces **Développeur** (§8 paiements), et le **Mode démo** (sur cet appareil, chaque nom, courriel, téléphone et adresse postale à l'écran est flouté sur place — le vrai texte, adouci jusqu'à l'illisible, la mise en page intacte — pour des captures et vidéos sans données personnelles ; rien n'est masqué et chaque formulaire reste modifiable).
@@ -2361,3 +2396,9 @@ L'ordre n'est pas celui des arrivées : c'est **ce que le retard coûte**. L'arg
 Ce qui **n'y est pas** est tout aussi voulu. L'occupation, les soldes et les messages non lus sont des nombres, pas des décisions : personne ne peut agir sur un nombre, et chacun appartient à l'écran qui le porte. Une surface qui classe tout ne classe rien. Quand rien n'attend, l'écran le dit — *Rien ne vous attend* — plutôt que d'afficher une liste vide à interpréter.
 
 La fonctionnalité reste éteinte tant que vous ne la demandez pas, et elle se place **à côté** de la cloche des alertes, sans la remplacer.
+
+**Lire les analyses (#1982).** Le taux d’utilisation correspond aux heures-sièges réservées divisées par les heures-sièges proposées, pas à la présence réelle. Les périodes passées, en cours et futures indiquent le sens des chiffres ; l’heure de calcul est celle de l’espace. Une période en cours inclut les dates futures. Les réservations futures ne sont pas une prévision de demande ; revenir dans le passé recalcule les données actuelles sans recréer les informations connues à l’époque. Une période partielle ou ancienne ne produit pas de chiffre d’évolution. Actualiser les données conserve la sélection. Les heures-sièges non réservées et bloquées sont distinctes. Une donnée absente ou invalide est indisponible, jamais égale à zéro.
+
+L’état financier de l’espace explique son sous-total : montants facturés moins avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent ; ne les additionnez pas.
+
+Dans le BI web, **Analyses** sélectionne la capacité, les montants facturés et encaissés selon vos droits et les fonctionnalités activées. Les montants facturés suivent les mois de facturation ; les montants encaissés suivent le mois d’affectation des paiements aux factures, et non la date d’un relevé bancaire. Les avoirs sont présentés séparément. **Enregistrer la vue** conserve votre sélection en privé ou, avec les droits nécessaires, pour l’équipe. Une vue par défaut recharge les données avec les droits actuels ; elle ne conserve aucune copie des chiffres.

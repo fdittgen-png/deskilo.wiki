@@ -6,6 +6,8 @@ Alles, was Mitglieder, Admins und Inhaber brauchen, um DesKilo zu nutzen. *Ander
 >
 > <img src="images/settings-language.jpg" width="200">
 
+**Meine Räume und die Karte (#2155).** Unter Ich → Start hat jeder Raum eine kompakte Zeile. **Arbeitsbereich öffnen** und **Testbereich** stehen nebeneinander; das Verlaufssymbol markiert die zuletzt genutzte Umgebung. Jede Umgebung behält ihr Menü. Auf kleinen Bildschirmen steht die Identität über den Schaltflächen. In Entdecken zentriert **Auf der Karte anzeigen** den Raum; die Zentrierschaltfläche stellt diese Ansicht wieder her. Veröffentlichte Koordinaten haben Vorrang. Fehlen sie, sucht das Öffnen der Karte für ein einzelnes Ergebnis oder dessen Auswahl die öffentliche Adresse über Photon (OpenStreetMap). Der ausdrücklich ungefähre Standort kann nur die Straße bezeichnen und ändert die Veröffentlichung nicht. Bei Fehlern erneut versuchen oder den Eigentümer um genaue Koordinaten bitten. Der Gerätestandort wird nicht abgefragt.
+
 ## 1. Erste Schritte
 
 ### Konto anlegen
@@ -49,6 +51,8 @@ Es ist eine einzige Webseite. Nichts zu installieren, kein Konto, nichts wird ir
 
 ### Profile — ein Konto, mehrere Spaces
 
+Die Raumnamen stehen in der Profilliste im Vordergrund. Öffnen Sie einen gekoppelten Raum und wählen Sie Entwicklung zum Ausprobieren oder Produktion mit fälligen Rechnungen; die aktive Umgebung ist markiert. Rollen sind ergänzender Text, weitere Plattformräume stehen in einem eigenen aufklappbaren Abschnitt (#2289).
+
 Ein Konto kann mehreren Workspaces angehören. **Einstellungen → Profile** listet alle: jede Zeile zeigt den Namen des Space, **deine Rolle dort** (Mitglied, Admin, Inhaber) und die Workspace-ID. Das **Häkchen** markiert das aktive Profil; der **Stern** dein **Standardprofil** — das, mit dem die App öffnet, auf jedem Gerät und selbst nach Neuinstallation (die Wahl ist beim Konto gespeichert). Zeile antippen zum Wechseln, **+ Profil hinzufügen** für einen weiteren Space. Alles in der App ist auf den aktiven Workspace beschränkt. Seit #996 **merkt sich die App den Wechsel**: ein Tipp auf ein anderes Profil oder die andere Seite eines Paars macht es zum Standard beim Start — der Stern folgt, und Sie landen nach einem Neustart nie wieder in einem Raum oder einer Umgebung, die Sie verlassen hatten.
 
 <p><img src="images/profiles.jpg" width="240"></p>
@@ -61,9 +65,17 @@ Die App hat bis zu fünf Ziele am unteren Rand: **Nachrichten** (§16), **Kalend
 
 **Alles bleibt live.** Was irgendjemand ändert — eine Buchung, ein neues Mitglied, eine Einstellung — wird binnen Sekunden auf jedes verbundene Gerät geschoben, auch auf das, das die Änderung machte. Kein Neustart, kein Ziehen zum Aktualisieren.
 
-**Im Web: der Menü-Knopf.** Im Browser entfallen die untere Leiste und ihr runder Reservieren-Knopf — das Fenster hat die Breite, die dem Telefon fehlt, und nichts von dessen Daumenreichweite. Das **☰-Menü** oben links öffnet eine Schublade mit jedem Ziel einen Tipp entfernt: Reservieren, die Tabs, Ereignisse, dann die Verwaltungsseiten (Space, Mitglieder & Pläne, Verfügbarkeit, Rollen, Abrechnung & Berichte, Zahlungsangaben, Online-Zahlungen, Badges, Services, Zubehör, Abrechnung, Funktionen, Space bearbeiten) und zuletzt Dokumente, Datenschutz, Einstellungen. Die ganze Höhe bleibt dem Inhalt. Telefone und Desktop-Apps behalten die Leiste.
+**Im Web: Seitenleiste oder Menü.** Breite Browserfenster zeigen die Hauptziele in einer Seitenleiste. Kleine Fenster und vergrößerte Schrift nutzen das **☰-Menü**. Beide zeigen die für deine Rolle und die aktivierten Funktionen verfügbaren Ziele, mit einer eigenen Gruppe Verwaltung und sichtbarem Zurück zu Mir. Telefone und Desktop-Apps behalten deine Navigationseinstellung.
 
 **Mehr Platz: die Leiste wegwischen (#1173).** Wischen Sie die untere Leiste **nach unten** — oder tippen Sie doppelt darauf — und die Tabs gleiten weg; der runde **Reservieren**-Knopf bleibt, wo er ist. Die Leiste folgt dabei Ihrem Finger, sodass Sie sehen, wohin sie geht: Loslassen vor der Hälfte bringt sie zurück, nach der Hälfte bleibt sie weg. Ein kurzer Ruck entscheidet für sich, egal wie weit er ging (#1265). Der Inhalt bekommt den ganzen Streifen zurück, was im Raumplan der Unterschied zwischen vier und fünf Sitzreihen ist. Drei Wege holen die Leiste zurück: **nach oben** wischen im selben Streifen, den Reservieren-Knopf **lange drücken**, oder dessen Aktion *Navigation einblenden* mit einem Screenreader. Die Wahl merkt sich dieses Gerät, und der Hinweis erscheint genau einmal. **Die Titelleiste geht mit (#1322)**, die Ansicht ist also wirklich Vollbild: Beide Leisten folgen gemeinsam Ihrem Finger und kommen gemeinsam zurück. Die Statusleiste des Telefons und der Entwicklungsstreifen bleiben. Scannen, Editor, Datenschutz und Einstellungen kehren mit den Leisten zurück, und solange eine Entscheidung auf Sie wartet, trägt der Reservieren-Knopf den Zähler der Glocke.
+
+**Persönliche Ziele und lesbare Nachrichten (#2274, #2269).** Startseite, Entdecken, Nachrichten und Profil/Einstellungen haben jeweils eine beständige Me-URL. Neuladen oder ein kopierter Link stellt das Ziel nach dem Start wieder her; Zurück/Vorwärts folgt den Zielwechseln und besuchte Tabs behalten ihren Sitzungszustand. Posteingangsvorschauen zeigen Ressourcenbezeichnungen. Endet eine Vorschau mitten in einem Verweis, erscheint die vorhandene Bezeichnung mit Auslassungspunkten oder Verknüpfte Ressource, wenn sie fehlt. Die Originalnachricht bleibt unverändert; Ressourcendetails werden für die Vorschau nicht abgerufen.
+
+**Einstieg und Orientierung (#2273, #2275, #2277).** Arbeitsbereich öffnen führt zum regulären Bereich; Testbereich öffnet die auf der Karte erklärte Übungsumgebung. Der Echt-/Testkontext bleibt im Bereich sichtbar. Profil und Konto steht in der Navigation. Die festen Verknüpfungen Profil, Datenschutz, Einstellungen und Erweitert springen zum jeweiligen Abschnitt. Einstellungen beginnt mit Sprache, Design und verfügbaren regionalen Formaten. Sichtbarkeit, öffentliches Profil und Vorschau bleiben unter Datenschutz zusammen. Breite Webansichten zeigen Ziele in einer Seitenleiste mit Zurück zu Mir und der Gruppe Verwaltung. Kleine Fenster und vergrößerte Schrift nutzen das kompakte Menü. Kalendersteuerung und Hinweise zum Grundriss lassen sich bei vergrößerter Schrift scrollen, sodass Aktivitäten und Aktionen erreichbar bleiben.
+
+**Meine Buchungen finden (#2276).** Meine Buchungen steht über den Kategorien und zeigt die eigenen Reservierungen. Die Zusammenfassung nennt Person und Kategorien; Filter zurücksetzen zeigt wieder die eigene Aktivität aller verfügbaren Kategorien bei unveränderter Datumsauswahl. Buchungszeilen nennen zugängliche Stockwerke, Ressourcen und Zustände. Fehlende Quellen behalten ihre Beschriftung oder zeigen Ressource nicht verfügbar. Jede Zeile öffnet weiterhin ihre Quelle.
+
+**Navigation im Workspace.** Alltägliche Ziele bleiben sichtbar. Die Verwaltung ist in **Mitglieder und Zugang**, **Abrechnung und Zahlungen** und **Workspace einrichten** gegliedert. Öffnen Sie eine Gruppe für die Werkzeuge Ihrer Rolle; bei der Rückkehr bleibt sie geöffnet. Zurück zu Ich und persönliche Kontoziele bleiben getrennt.
 
 ## 2. Rollen & Einladungen
 
@@ -126,6 +138,8 @@ Vom Plan aus buchen:
 **Wer heute auf diesem Platz sitzt.** Tippe auf einen Platz mit **mehr als einer Buchung** und statt der üblichen Karte öffnet sich der Tag: jede Spanne mit Uhrzeit, Person und Stand (vorbei, jetzt, später), und jede freie Spanne als etwas, das du nehmen kannst — tippe darauf und die gewohnte Buchungskarte öffnet sich genau auf diesem Fenster. Ein Platz mit einer einzigen Buchung verhält sich wie immer. Das Ganze hängt an der Funktion *Tagesverlauf eines Platzes*.
 
 ## 4. Reservierungen (Reservieren-Hub)
+
+Nach erfolgreichem Beitritt oder Anlegen wird der zurückgegebene Arbeitsbereich für die aktuelle Sitzung aktiv, ohne den gespeicherten Standard zu ändern. Eine bereits angeforderte Aufgabe behält ihren Kontext; eine verspätete Antwort ersetzt keine neuere Konto-, Instanz- oder Arbeitsbereichsauswahl. (#1654)
 
 **Erste Schritte** (#1654) ist eine freiwillige Hilfe im Reservieren-Hub. Die Karte nennt den aktiven Arbeitsbereich und seine Umgebung und schlägt anhand der verfügbaren Informationen eine Aktion vor: Zeit wählen, Mitgliedschaft ansehen oder Hilfe öffnen. Das Öffnen einer Aktion bucht nichts. **Jetzt nicht** blendet die Karte für dieses Konto, diesen Server und diesen Arbeitsbereich aus; über das Ansichtsmenü lässt sie sich wieder öffnen. Eine erfolgreiche Buchung aktualisiert die Karte anhand der zurückgegebenen Reservierung; ein Fehler gilt nicht als Abschluss. Lange Hinweise lassen sich scrollen, damit die Aktionen auch bei großer Schrift erreichbar bleiben. Das Abschalten der Hilfe lässt normale Buchungen verfügbar.
 
@@ -290,6 +304,12 @@ Downloads; im Browser: wo Ihr Browser Downloads ablegt). Sie ist eine
 ausschalten kann; sie ist standardmäßig an. Die App schreibt in keinen
 Kalender, und nichts wird synchronisiert.
 
+**Buchungszeitraum (#2270).** Die Zusammenfassung unter den Bedienelementen zeigt Wochentag, vollständiges Datum, gegebenenfalls Heute oder Morgen, den gewählten Zeitraum und genaue Arbeitsbereichszeiten mit Zeitzone. Bei abweichender persönlicher Zeitzone erscheint auch Ihre Ortszeit. Änderungen des Zeitraums oder individueller Zeiten aktualisieren sie vor der Platzauswahl. Breite Bildschirme benennen die Optionen; auf schmalen bleibt der gewählte Zeitraum in der Zusammenfassung lesbar.
+
+**Den Plan lesen (#2271).** Der gewählte Stockwerksname bleibt auf dem Plan sichtbar, auch bei nur einem Stockwerk; das Menü zeigt vollständige Namen. Plätze tragen ein deckendes Namensschild und ein Symbol aus der Legende: offener Kreis für frei, Schloss für reserviert, Haken für anwesend, Stern für den eigenen Platz und Sperrsymbol für blockiert. Bei dichten Plänen vergrößern Sie die Ansicht, um Namen zu lesen. Screenreader behalten vollständige Namen und Zustände bei jeder Zoomstufe. In der Listenansicht steht die Stockwerksauswahl über den Zeilen und verdeckt keine Buchungsaktion.
+
+**Vor Bestätigung prüfen (#2272).** Das Formular nennt Arbeitsbereich, Etage/Ressource, Person, vollständiges Datum, genaue Zeiten, Zeitzone und Wiederholung vor der Buchungsentscheidung. Es zeigt an, wenn endgültige Kosten und Kontingentberechnung nicht verfügbar sind. Reservieren behält den Zeitraum; Jetzt einchecken nutzt den aktuellen Zeitraum und meldet Anwesenheit. Der separate Schalter ergänzt eine aktuelle Reservierung um Anwesenheit. Die Bestätigung bleibt beim Scrollen sichtbar. Favoriten und Bewertungen folgen den Buchungsoptionen; Wartung steht für berechtigte Personen unter Ressource verwalten. In der Platzliste öffnet Reservieren das Formular; Bewertungen haben eine eigene Aktion (#2268).
+
 ## 5. Kalender (Kalender-Tab)
 
 Der Monat auf einen Blick, mit zwei Reichweiten und zwei Formen:
@@ -332,6 +352,8 @@ Sieh, wer zur Community gehört:
 *Das Verzeichnis: Foto oder Initiale, Rollen-Chip, Status, online/zuletzt gesehen und die nächste Reservierung auf jeder Karte.*
 
 ## 7. Ereignisse & Bestätigungen (Nachrichten → Ereignisse)
+
+**Blaue Zähler.** Meldungen zählt neue Workspace-Meldungen (einschließlich Rechnungen, Erinnerungen und Änderungen), ungelesene Rundnachrichten und ausstehende Entscheidungen, jeden Eintrag genau einmal. Beim Öffnen werden neue Meldungen als gesehen markiert; Entscheidungen bleiben bis zur Erledigung sichtbar. Dieses Gerät merkt sich Meldungen getrennt nach Person, Server und Workspace. In Ich zählt Nachrichten ungelesene Nachrichten der verbundenen Server; stummgeschaltete oder archivierte Gespräche bleiben ohne Zähler. Bei null verschwindet er; über 99 erscheint **99+**.
 
 **Wo es liegt.** Der Feed ist die zweite Fläche des Tabs **Nachrichten**, und die **Glocke** in jeder Kopfzeile führt direkt dorthin, mit dem Zähler dessen, was auf dich wartet. Ein Ort hält die Meldungen — dort eine lesen heißt, sie überall gelesen zu haben. Mit den überarbeiteten Nachrichten heißt der Tab **Hinweise** und markiert sich nur als gelesen, solange er die sichtbare Fläche ist — hinüberzuwechseln ist Lesen, ihn hinter den Chats zu haben nicht.
 
@@ -918,6 +940,10 @@ was man für etwas Eingestelltes will, nicht für etwas Falsches.
 
 ### Workspace-Einstellungen (Coworking-Space)
 
+**Nach Aufgabe einrichten.** Allgemeine Angaben, Zahlungen, Gemeinschaft und Einladungen, Darstellung, Vorgaben für neue Mitglieder, Vorlagen und Daten sowie der Gefahrenbereich haben eigene Abschnitte. Allgemeine Angaben ist zunächst geöffnet; öffnen Sie weitere Abschnitte nach Bedarf. Der Einrichtungsstand bleibt darüber. Speichern bleibt beim Scrollen unten sichtbar. Geschlossene Abschnitte behalten ihre Entwürfe; Speichern öffnet ungültige Felder und scrollt zu ihnen. Von hier geöffnete Seiten behalten ihre eigenen Speicheraktionen. Das horizontale Abschnittsmenü bleibt sichtbar: Wählen Sie einen Abschnitt, um ihn zu öffnen und direkt dorthin zu gelangen. Scrollen Sie bei Bedarf im Formular; Entwürfe bleiben erhalten.
+
+**Berichte (#2301).** Unter **Abrechnung und Zahlungen → Berichte** führen horizontale Abschnitte zu **Finanzberichten** (Rechnungsregister mit Buchhaltungsexport und Jahresarchiv, Workspace-Status, Umsatzsteuer), **Business Analytics**, **Workspace-Dokumenten** (Konfigurations-PDF, Workspace-Bericht, QR-Karten und Excel-Export) und **Vorlagen**. Nur erlaubte, aktivierte Aktionen erscheinen. Persönliche Auszüge bleiben unter **Ich → Finanzen**, Mitgliedsausweise beim Mitglied. Die Workspace-Einstellungen behalten XML-Sicherung/-Import, Bibliothek und einen Link zu Berichten. Titel und Verknüpfung des Gefahrenbereichs sind rot.
+
 Der Bildschirm des Space, von oben nach unten:
 
 - **Identität** — Name, Land, Währung (aus dem Land vorgeschlagen, änderbar), Zeitzone, **Sprache des Arbeitsbereichs** (Einladungen standardmäßig darin; *App-Sprache des Absenders* ist eine Option) und die **Postadresse** auf den Rechnungen.
@@ -1142,7 +1168,7 @@ Vier Schritte machen „scann die Karte am Tisch" zum Alltag (§4a):
 1. Im **Editor** Büro oder Etage **als Ganzes buchbar** markieren, **Preis je Halbtag** setzen.
 2. **Büro- & Etagenreservierungen** in **Funktionen** aktivieren (standardmäßig aus).
 3. Jedem berechtigten Mitglied **„Darf einen ganzen Tisch, ein Büro oder eine Etage reservieren"** gewähren — im Verwaltungsblatt, nie für sich selbst. Inhaber und Admins halten das Recht auch ohne Schalter, in der App wie am **Kiosk**.
-4. Karten drucken: **Workspace-Einstellungen → Raum-QR-Codes (PDF)** — ausschneiden, aufkleben.
+4. Karten drucken: **Berichte → Workspace-Dokumente → Raum-QR-Codes (PDF)** — ausschneiden, aufkleben.
 
 Eine Büro-Reservierung deckt **alle Tische darin**; eine Etagen-Reservierung die ganze Etage. Beide nur, solange nichts darin gebucht ist — als eigene Zeilen auf der Abrechnung.
 
@@ -1265,6 +1291,8 @@ Badges gehören **einem Workspace** — der Dialog nennt welchem. Dieselbe physi
 
 ## 9. Geld (Finanzen-Tab)
 
+**Finanzmeldungen.** Der blaue Finanzzähler umfasst neue Finanzmeldungen und ausstehende Finanzentscheidungen. Öffnen Sie Finanzmeldungen unter Finanzen, um nur diese Kategorie zu sehen. Andere Neuigkeiten bleiben ungelesen; ausstehende Entscheidungen bleiben bis zur Erledigung gezählt. Null wird ausgeblendet, über 99 erscheint 99+.
+
 Dein Konto beantwortet *was schulde ich, was schuldet man mir* — und *wie viel kann ich noch buchen*. Hochkant scrollt die Monatsabrechnung über den Aktionsknöpfen; quer wandern die Aktionen ins Seitenpanel. Die Kopfzeile **‹ Monat ›** blättert jeden Monat an; der **PDF-Knopf** exportiert die sichtbare Abrechnung.
 
 **Die Abrechnung, Karte für Karte:**
@@ -1297,7 +1325,7 @@ Ein Mitglied kann auch **kein Abo** haben — ein gelegentlicher Besucher (#1279
 - **Anträge** — **Ausgabe einreichen** (Kaffee für den Space? ein anderer Admin genehmigt — keine Selbst-Genehmigung), **Extra-Halbtage beantragen**, **Konsumation hinzufügen**.
 - **Dokumente** — **Rechnungen** (deine sind hier immer lesbar; für Aussteller der Rechnungs-Hub, §11), **Meine Konditionen** (rendert das Dokument mit dem Titel *Finanzvereinbarung*) und der **monatliche Zahlungsbericht**, Selbstbedienung (§11).
 
-Finanzen hat oben **vier Ansichten** — **Abrechnung · Zahlungen · Rechnungen · Dokumente** (§9c–9f) —, die sich den **‹ Monat ›**-Wähler und die **PDF**-Taste teilen; Schild, Glocke und Zahnrad sitzen wie überall in der App-Leiste.
+Finanzen hat **fünf Ziele**: **Abrechnung · Zahlungen · Rechnungen · Nutzung · Dokumente**. Monatsauswahl und Abrechnungs-PDF gehören zu den Monatsansichten; **Rechnungen umfasst alle Zeiträume** und hat keine Monatsauswahl. Auf kleinen Bildschirmen lassen sich die vollständigen Tabnamen bei Bedarf scrollen.
 
 <!-- anchor: user.badges.nfc -->
 #### Einchecken per NFC-Ausweis
@@ -1310,7 +1338,7 @@ Android; anderswo leistet der QR-Ausweis dasselbe.
 ### 9a. Sobald der Monat fakturiert ist, entscheidet die Rechnung
 
 - Deine Abrechnung zeigt eine **Rechnungskarte** — Nummer, Status, Betrag, bereits bezahlt, Restbetrag — und der Monat gilt als **beglichen**, sobald die Rechnung bezahlt, ihr Rest erlassen oder ihre Gutschrift erstattet ist — auch wenn die Zahlung erst in einem späteren Monat erfasst wurde. Eine **teilweise bezahlte** Rechnung hält den Monat offen, genau um den **Restbetrag** (den zieht auch *Online zahlen* ein). Ein **Gutschrift**-Monat zeigt, was der Space dir schuldet — du musst nichts zahlen.
-- **Dein Konto** — sobald du freies Guthaben hältst (eine Gutschrift oder überzählige Zahlungen eines vergangenen Monats), zeigt der Finanzen-Tab deine echte monatsübergreifende Position über der Abrechnung: **Guthaben auf dem Konto**, jede **offene Rechnung** mit Restbetrag, ausstehende Erstattungen und die **Nettoposition**. Dein Guthaben kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen an. Monate vor Beginn deiner Mitgliedschaft schulden nichts.
+- **Dein Konto** — sobald du freies Guthaben hältst (eine Gutschrift oder überzählige Zahlungen eines vergangenen Monats), zeigt der Finanzen-Tab deine echte monatsübergreifende Position im aufklappbaren Konto unter der Monatsübersicht: **Guthaben auf dem Konto**, jede **offene Rechnung** mit Restbetrag, ausstehende Erstattungen und die **Nettoposition**. Dein Guthaben kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen an. Monate vor Beginn deiner Mitgliedschaft schulden nichts.
 
 ### 9b. Schnellansicht, Speichern, Teilen — jeder Bericht
 
@@ -1322,11 +1350,13 @@ Jeder Bericht der App — Abrechnung, Rechnungen, Proformas, Gutschriften, deine
 
 ### 9c. Die Ansicht Abrechnung
 
-**Der Monat, wie er steht.** Ihr Konto (die echte monatsübergreifende Position), die Karte **Dieser Monat** (enthaltene, genutzte, verbleibende Tage), die **Abonnement**-Karte, **genutzte Leistungen**, **Zubehör- und Raumzuschläge**, **Tagespakete**, **offene Posten** in Prüfung, **Zahlungen & Gutschriften**, die **Rechnungskarte** des Monats, sobald er fakturiert ist (§9a), und der **Saldo**. Nur lesen: nichts zu drücken außer der **‹ Monat ›**-Auswahl, die alle Ansichten teilen.
+Der Monatssaldo steht zuerst; Nutzung und Kosten folgen. Hilfetipps stehen nach den Inhalten und Aktionen.
+
+**Der gewählte Monat zuerst.** Enthaltene, genutzte und verbleibende Tage, Abonnement, Leistungen und Zuschläge, Pakete, offene Posten, Gutschriften, Rechnung und Saldo beschreiben den gewählten Zeitraum. Darunter öffnet **Ihr Konto** Guthaben, offene Rechnungen und Erstattungen aus **allen Zeiträumen**. Die Nettoposition ist vom Monatssaldo getrennt. Verhandelte Preise stehen unter **Dokumente** bei Ihrer aktuellen Vereinbarung.
 
 <p><img src="images/statement-account.jpg" width="240"></p>
 
-*Der obere Teil der Abrechnung: Ihr Konto (die echte monatsübergreifende Position) und Ihre verhandelten Konditionen — der Tarif neben Ihren Preisen, mit Wer darf sehen.*
+*Beispiele für Kontodetails und verhandelte Preise. Öffnen Sie Ihr Konto unter der Monatsübersicht; verhandelte Preise stehen unter Dokumente.*
 
 <p><img src="images/statement-balance.jpg" width="240"></p>
 
@@ -1334,7 +1364,7 @@ Jeder Bericht der App — Abrechnung, Rechnungen, Proformas, Gutschriften, deine
 
 ### 9d. Die Ansicht Zahlungen
 
-**Begleichen und anfragen.** Ein **Überfällig-Streifen**, wenn eine Rechnung die Zahlungsfrist des Workspace überschritten hat (§11e), der **Saldo**, die **Zahlungshinweise** und **Online zahlen**, solange etwas offen ist, dann die Aktionen: **Zahlung erfassen**, **Paket kaufen** (Pakettarife), **Ausgabe einreichen**, **Halbe Tage anfragen**, **Verbrauch hinzufügen**.
+**Zahlen, dann anfragen.** Überfällige Rechnungen, Monatssaldo, Zahlungsanweisungen und Zahlungsaktionen bilden die Zahlungsgruppe. **Anfragen** gruppiert Ausgaben, geplante Ausgaben, zusätzliche halbe Tage und Verbrauch getrennt. Der Link zu allen Workspaces folgt diesen Aktionen.
 
 **Vorräte (#731).** Kaffeekapseln oder Staubsaugerbeutel für den Raum gekauft? In **Ausgabe einreichen** schalten Sie *Das ist ein Vorrat für den Raum* ein, benennen den Artikel (oder wählen einen bestehenden), die Menge und was ein Verbrauch kosten soll (vorbelegt mit Betrag ÷ Menge). Nach der Genehmigung werden Sie wie gewohnt erstattet **und** der Artikel steht mit diesem Bestand als verbrauchbare Leistung im Regal; wer ihn nutzt, trägt einen Verbrauch ein und zahlt, der Bestand sinkt, und bei null kann der Artikel bis zum nächsten Vorrat nicht verbraucht werden. Funktion *Vorräte aus Ausgaben* (braucht Leistungen).
 
@@ -1344,7 +1374,7 @@ Jeder Bericht der App — Abrechnung, Rechnungen, Proformas, Gutschriften, deine
 
 ### 9e. Die Ansicht Rechnungen
 
-**Was wurde mir in Rechnung gestellt?** Eine Kopfkarte — *nichts offen, Sie sind auf dem Laufenden*, oder *N offen · fälliger Betrag*, mit der Zahl der überfälligen — dann **jede an Sie gestellte Rechnung**, neueste zuerst, je mit Status-Chip, **fällig in N Tagen** oder **überfällig seit N Tagen**, Zahl der Mahnungen und einem **Zahlen**-Knopf, der zur Ansicht Zahlungen springt; Zeile antippen für das Detailblatt mit Schnellansicht, PDF und Teilen. Rechnungssteller finden den Button **Rechnungen** zum Register (§11).
+**Ihre Rechnungen · Alle Zeiträume.** Die Zusammenfassung zeigt offene Beträge und überfällige Rechnungen einmal, dann alle Ihre Rechnungen, neueste zuerst. Der Abrechnungsmonat filtert dieses Archiv nicht. Öffnen Sie **Finanzverwaltung des Workspaces** über der Zusammenfassung für Rechnungsregister, Workspace-Status und Kostenteilung gemäß Ihrer Rolle und den aktivierten Funktionen. Rechnungszeilen öffnen weiterhin Details, Dokumente und Zahlungen.
 
 **Der Weg (#812).** Jede Zeile trägt außerdem die **Verlaufsleiste** der Rechnung — *Ausgestellt · Zahlung · Bestätigung · Abgeschlossen*, der aktuelle Schritt umringt — und **Sie sind dran** in einem Satz: *X bis Datum zahlen*, *Sie haben X gemeldet — der Space bestätigt es*, *Ihre Zahlung ist verbucht — der Space ordnet sie zu*, *bezahlt am … — abgeschlossen*. **So funktioniert es** auf der Kopfkarte öffnet die vier Schritte mit dem, was der Space tut und was Sie tun. Funktion *Der Weg einer Rechnung* (unter Rechnungen).
 
@@ -1362,7 +1392,7 @@ Jeder Bericht der App — Abrechnung, Rechnungen, Proformas, Gutschriften, deine
 
 ### 9g. Preisverhandlungen
 
-**Der Tarif ist der Standard; Ihre Konditionen sind Ihre.** Ein Inhaber oder Finanz-Admin kann für ein Mitglied eine **Preisverhandlung** vorschlagen — Monatsbeitrag, Überschreitungssatz je halben Tag, Rabatt auf Zuschläge (Zubehör, Ganzraum-Reservierungen) — je optional, sonst der Tarif. Der Vorschlag landet unter Ereignisse bei den Prüfern der Regel (Domäne *Preisverhandlung* oder Standardregel); bestätigt, gilt er ab dem gewählten Monat und ersetzt die vorigen Konditionen. Auf Ihrer Ansicht **Abrechnung** zeigt die Karte *Meine verhandelten Preise* den durchgestrichenen Tarif neben Ihren Preisen, seit wann, und **Wer das sehen kann**: Sie, die Inhaber und die Finanz-Admins — jeder Zugriff durch andere wird protokolliert und dort aufgeführt (§14). Funktion *Preisverhandlungen*.
+**Der Tarif ist der Standard; Ihre Konditionen sind Ihre.** Ein Inhaber oder Finanz-Admin kann für ein Mitglied eine **Preisverhandlung** vorschlagen — Monatsbeitrag, Überschreitungssatz je halben Tag, Rabatt auf Zuschläge (Zubehör, Ganzraum-Reservierungen) — je optional, sonst der Tarif. Der Vorschlag landet unter Ereignisse bei den Prüfern der Regel (Domäne *Preisverhandlung* oder Standardregel); bestätigt, gilt er ab dem gewählten Monat und ersetzt die vorigen Konditionen. Unter **Dokumente** zeigt die Karte *Meine verhandelten Preise* den durchgestrichenen Tarif neben Ihren Preisen, seit wann, und **Wer das sehen kann**: Sie, die Inhaber und die Finanz-Admins — jeder Zugriff durch andere wird protokolliert und dort aufgeführt (§14). Funktion *Preisverhandlungen*.
 
 **Leistungen, Pakete und Auslastung (#744).** Die Konditionen können auch die **Auslastung** festlegen — den Anteil der Öffnungstage, der monatlich enthalten ist, verhandelt mit seinem Preis (nach Prüfung auf das Mitglied angewendet, der vorige Wert daneben) — und einen **Stückpreis je Leistung und je Paket**: ein Verbrauch oder ein Paketkauf wird zum Preis des Mitglieds berechnet, der Katalogpreis durchgestrichen in den Blättern und auf der Karte.
 
@@ -1712,7 +1742,7 @@ unverwechselbar macht.
 
 ### 11c. Der Report-Editor — jedes Dokument, vier Vorlagen, fünf Sprachen
 
-Die **Rechnungs-PDF-Vorlage** (Stift in der Kopfzeile, oder *Workspace-Einstellungen*) ist ein Banden-Reporting für jedes gedruckte Dokument. Drei **Banden** rendern aufs PDF — Kopf, Körper (die Rechnungszeilen), Fuß — das E-Rechnungs-XML bleibt unberührt.
+Die **Rechnungs-PDF-Vorlage** (Stift in der Kopfzeile, oder *Berichte → Vorlagen*) ist ein Banden-Reporting für jedes gedruckte Dokument. Drei **Banden** rendern aufs PDF — Kopf, Körper (die Rechnungszeilen), Fuß — das E-Rechnungs-XML bleibt unberührt.
 
 - **Platzhalter und Markup als Leitfaden (#966)** — im Markup-Modus ist die endlose Reihe aller Felder verschwunden. Ein einziger Aufklapper, *Platzhalter und Markup*, geschlossen, bis Sie ihn öffnen, enthält: zwei Sätze dazu, wie ein Band funktioniert; **Feld einfügen…**, den durchsuchbaren Wähler nach Thema (Dokument, Kunde, Verkäufer, Beträge, Bankverbindung, rechtliche Hinweise, Verbrauch, MwSt., Standorte, Status, Schleifen, Ihre Texte) mit einer einzeiligen Bedeutung unter jedem Namen, auch nach dieser Bedeutung durchsuchbar; das **Zeilen-Markup**, ein Zeichen je Zeile mit seiner Wirkung; und drei **fertige Bausteine** (eine Zeile nur, wenn der Wert existiert, eine Zeile je Rechnungsposition, der Titel Rechnung, Gutschrift oder Proforma). Alles, was Sie antippen, landet an der Einfügemarke des zuletzt bearbeiteten Bands.
 
@@ -1753,7 +1783,7 @@ gewinnt gegen die Bänder für die Art, auf der es gesetzt ist.
 
 - **Finanzvereinbarung** — jeder für ein Mitglied geltende Preis: Abo, Extra-Halbtag, Services, Pakete, Zubehör-Aufpreise und die Ganzraum-Preise, **Tische und Schreibtische eingeschlossen**. Inhaber/Admins senden sie vom Verwaltungsblatt; jedes Mitglied holt seine unter *Finanzen → Dokumente*.
 - **Zahlungsbericht** — alles, was du in einem Monat gezahlt, erklärt oder validiert bekommen hast: deine kleine Bilanz, Selbstbedienung.
-- **Space-Bericht** — Identität, Plan-Zählungen, Verfügbarkeit, Funktionen und Preise: *Workspace-Einstellungen → Space-Bericht*.
+- **Space-Bericht** — Identität, Plan-Zählungen, Verfügbarkeit, Funktionen und Preise: *Berichte → Workspace-Dokumente → Space-Bericht*.
 - **Dokumentbibliothek** — *Einstellungen → Dokumente*: Satzung, Leitfäden, Abschlüsse, Protokolle — VERLINKT aus dem System, das du schon nutzt: Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud oder jeder https-Link (der Drive verwaltet seine Zugriffe; die App speichert nie fremde Zugangsdaten). Jeder Eintrag hat eine **Sichtbarkeitsrolle**: jedes Mitglied, Admins & Inhaber, nur Inhaber — serverseitig erzwungen. Kuratiert per + ; die Funktion *Dokumentbibliothek* schaltet alles.
 
 <p><img src="images/documents-library.jpg" width="240"> <img src="images/documents-add-dialog.jpg" width="240"></p>
@@ -1872,6 +1902,11 @@ Der Befehl druckt jede Zone in Millimetern und schließt mit **CONFORMS** oder l
 
 ## 12. Einstellungen & Profil
 
+Das horizontale Abschnittsmenü bleibt sichtbar: Wählen Sie einen Abschnitt, um ihn zu öffnen und direkt dorthin zu gelangen. Scrollen Sie bei Bedarf im Formular; Entwürfe bleiben erhalten.
+
+**Den Bereich wählen.** Meine Einstellungen enthält den Kontolink, Ihre Mitgliedschaft, Gerätediagnose, Hilfe und Abmelden. Workspace verwalten zeigt nur die für Ihre Rolle erlaubten Einrichtungs- und Verwaltungswerkzeuge mit dem Namen des Workspace. Öffnen Sie Aufgabengruppen bei Bedarf; Erweitert ist zunächst geschlossen. Beide Ansichten behalten ihre Scrollposition. Mitglieder ohne Verwaltungswerkzeuge sehen direkt ihre persönlichen Einstellungen.
+
+
 Dein persönlicher Bildschirm, von oben nach unten:
 
 <p><img src="images/settings-personal.jpg" width="240"></p>
@@ -1913,7 +1948,7 @@ Dein persönlicher Bildschirm, von oben nach unten:
 **Region & Formate (#711).** Wie *du* liest, was der Bereich zeigt: **Zahlen & Daten** in einer Region deiner Wahl (`de_CH`, `en_GB`, `de_AT` … unabhängig von der App-Sprache), die **Uhr** (24 h, 12 h oder was die Region tut) und ob Zeiten in der **Zone des Bereichs** erscheinen — der, in der gebucht wird, und der Standard — oder in **deiner Gerätezone**, gekennzeichnet, wo beide abweichen. Eine Vorschauzeile zeigt, was die drei Wahlen ergeben. Die Währung bleibt die des Bereichs; nur ihre Schreibweise ist deine. Auf deinem Profil gespeichert, also auf jedem Gerät gleich.
 
 - **Profile** (§1) und dein **Foto** (antippen — wählen oder entfernen). In einem Raum mit mehreren Standorten nennt das Profil auch Ihren **Heimatstandort** — die Adresse auf Ihren Dokumenten und die Ebenen, die standardmäßig Ihre sind — und ein Tipp darauf lässt Sie den Standort selbst wechseln (#974).
-- **Mein Konto** (#1307) — wer du bist und wie die App mit dir spricht, in jedem Space: dein **Foto**; **Persönliche Angaben** (oder **Adresse**) — deine Postadresse (auf deinen Rechnungen), Land und optionale USt-IdNr.; **WhatsApp** — deine Nummer, nur sichtbar, wenn du sie einträgst (§6); **Region & Formate**; **Verknüpfte Konten** — Google-Anmeldung ans E-Mail-Konto hängen; **Mein Badge** (§8); **Sprache** (Systemstandard oder eine von fünf); **Thema** (System / Hell / Dunkel); **Navigation** (Standard des Geräts, die klassische untere Leiste mit dem runden Knopf oder das Menü wie im Web — im Web ist das Menü die einzige Navigation, die Wahl erscheint dort nicht); und **Hilfe-Hinweise wieder anzeigen** — das holt jeden ausgeblendeten Kontext-Tipp zurück. Diese Tipps sind kleine Karussells auf den Formularen selbst: mehrere Hinweise je Bildschirm, vor- und zurückwischbar, jeder mit einem *Mehr erfahren*-Link, der direkt in den passenden Abschnitt dieses Handbuchs springt.
+- **Mein Konto** (#1307) — wer du bist und wie die App mit dir spricht, in jedem Space: dein **Foto**; **Persönliche Angaben** (oder **Adresse**) — deine Postadresse (auf deinen Rechnungen), Land und optionale USt-IdNr.; **WhatsApp** — deine Nummer, nur sichtbar, wenn du sie einträgst (§6); **Region & Formate**; **Verknüpfte Konten** — Google-Anmeldung ans E-Mail-Konto hängen; **Mein Badge** (§8); **Sprache** (Systemstandard oder eine von fünf); **Thema** (System / Hell / Dunkel); **Navigation** (Standard des Geräts, die klassische untere Leiste mit dem runden Knopf oder das Menü wie im Web — im Web passen sich Seitenleiste oder kompaktes Menü automatisch an, die Wahl erscheint dort nicht); und **Hilfe-Hinweise wieder anzeigen** — das holt jeden ausgeblendeten Kontext-Tipp zurück. Diese Tipps sind kleine Karussells auf den Formularen selbst: mehrere Hinweise je Bildschirm, vor- und zurückwischbar, jeder mit einem *Mehr erfahren*-Link, der direkt in den passenden Abschnitt dieses Handbuchs springt.
 - **Meine Mitgliedschaft** — deine Stellung in *diesem* Space: **Status** — eine freie Zeile (40 Zeichen) im Verzeichnis; **Standard-Buchungszeitraum** (das Fenster, mit dem die Buchungsblätter öffnen, damit dein üblicher Halbtag oder dein Von–Bis schon eingetragen ist); deine **Zahlungsbedingungen**; **Dokumente** — die Dokumentbibliothek (§11d). Das Verzeichnis selbst ist das Ziel **Mitglieder** der unteren Leiste, kein Eintrag hier.
 - **Dieser Space**, **Verwaltung** und **Governance** — nur für die, die die Berechtigung halten, die jeder Eintrag verlangt (§8): wie der Space funktioniert, seine Mitglieder und Geräte, und was der Space ist.
 - **Erweitert** — dieses Gerät: der **Server**, mit dem es spricht, sein Push-Status, **Mit der Frontkamera scannen** (für Wandtablets), der workspace-weite **Entwicklermodus**, der **Entwickler**-Trace-Bildschirm (§8 Zahlungen) und der **Demomodus** (auf diesem Gerät wird jeder Name, jede E-Mail, Telefonnummer und Postadresse auf dem Bildschirm an Ort und Stelle unscharf — der echte Text, bis zur Unlesbarkeit weichgezeichnet, das Layout unverändert — damit Screenshots und Aufnahmen keine persönlichen Daten tragen; nichts wird verborgen und jedes Formular bleibt bearbeitbar).
@@ -2314,3 +2349,9 @@ Die Reihenfolge ist nicht die des Eintreffens, sondern das, **was die Verzögeru
 Was **nicht** darauf steht, ist ebenso gewollt. Belegung, Salden und ungelesene Nachrichten sind Zahlen, keine Entscheidungen: auf eine Zahl kann niemand handeln, und jede gehört dem Bildschirm, der sie führt. Eine Fläche, die alles ordnet, ordnet nichts. Wartet nichts, sagt der Bildschirm es — *Nichts wartet auf Sie* — statt eine leere Liste zu zeigen, die Sie deuten müssen.
 
 Die Funktion bleibt aus, bis Sie sie verlangen, und sie steht **neben** der Glocke, nicht an ihrer Stelle.
+
+**Analysen lesen (#1982).** Die Auslastung ist reservierte Sitzzeit geteilt durch angebotene Sitzzeit, nicht gemessene Anwesenheit. Vergangene, laufende und zukünftige Zeiträume erklären die Bedeutung ihrer Zahlen; der Berechnungszeitpunkt verwendet die Workspace-Zeit. Laufende Zeiträume enthalten zukünftige Tage. Zukünftige Buchungen sind keine Nachfrageprognose; vergangene Zeiträume werden aus heutigen Daten neu berechnet, nicht mit dem damaligen Wissensstand. Unvollständige oder veraltete Zeiträume liefern keine Leistungsänderung. Daten aktualisieren behält die Auswahl. Nicht reservierte und gesperrte Sitzstunden bleiben getrennt. Fehlende oder ungültige Daten sind nicht verfügbar, niemals null.
+
+Der Finanzstatus erklärt seine Zwischensumme: Rechnungsbeträge abzüglich Gutschriften, Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich; sie dürfen nicht addiert werden.
+
+Im Web-BI wählt **Analysen** je nach Berechtigung und aktivierten Funktionen Kapazität, fakturierte und vereinnahmte Beträge. Fakturierte Beträge folgen den Rechnungsmonaten; vereinnahmte Beträge dem Monat der Zahlungszuordnung zur Rechnung, nicht dem Datum eines Kontoauszugs. Gutschriften erscheinen gesondert. **Ansicht speichern** behält die Auswahl privat oder mit entsprechenden Rechten für das Team. Eine Standardansicht lädt aktuelle Daten mit den aktuellen Berechtigungen; sie speichert keine Kopie der Zahlen.

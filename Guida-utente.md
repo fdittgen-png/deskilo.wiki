@@ -6,6 +6,8 @@ Tutto ciò che un membro, un admin o un proprietario deve sapere per usare DesKi
 >
 > <img src="images/settings-language.jpg" width="200">
 
+**I miei spazi e la mappa (#2155).** In Io → Home, ogni spazio occupa una riga compatta. **Apri spazio** e **Spazio di prova** sono affiancati; il simbolo della cronologia indica l’ultimo ambiente usato. Ogni ambiente conserva il proprio menu. Sugli schermi piccoli, l’identità appare sopra i pulsanti. In Scopri, **Localizza sulla mappa** centra lo spazio; il pulsante di centratura ripristina la vista. Le coordinate pubblicate hanno priorità. Se mancano, aprire la mappa per un unico risultato o localizzare un risultato cerca l’indirizzo pubblico tramite Photon (OpenStreetMap). La posizione è dichiarata approssimativa, può indicare solo la strada e non modifica la pagina pubblicata. In caso di errore, riprovare o chiedere al proprietario di pubblicare le coordinate. Non viene richiesta la posizione del dispositivo.
+
 ## 1. Primi passi
 
 ### Creare un account
@@ -49,6 +51,8 @@ Creare uno spazio significa decine di decisioni sparse in una decina di schermat
 
 ### Profili — un account, più spazi
 
+I nomi degli spazi sono in primo piano nell’elenco dei profili. Apri uno spazio abbinato per scegliere Sviluppo per le prove o Produzione con fatture dovute; l’ambiente attivo è indicato. I ruoli sono testo secondario e gli altri spazi della piattaforma sono in una sezione espandibile separata (#2289).
+
 Un account può appartenere a più spazi. **Impostazioni → Profili** li elenca tutti: ogni riga mostra il nome dello spazio, **il tuo ruolo lì** (Membro, Admin, Proprietario) e il suo ID. Il **segno di spunta** indica il profilo in cui ti trovi adesso; la **stella** indica quello **predefinito** — il profilo con cui l'app si apre, su ogni dispositivo e anche dopo una reinstallazione (la scelta è salvata con il tuo account). Tocca una riga per cambiare, **+ Aggiungi un profilo** per unirti a un altro spazio ancora. Tutto nell'app è riferito allo spazio attivo. Dal #996 **il cambio viene ricordato**: toccare un altro profilo, o l'altro lato di una coppia, lo rende predefinito all'avvio — la stella lo segue, e dopo un riavvio non torni mai in uno spazio o in un ambiente che avevi lasciato.
 
 <p><img src="images/profiles.jpg" width="240"></p>
@@ -61,9 +65,17 @@ L'app ha fino a cinque destinazioni lungo il bordo inferiore: **Messaggi** (§16
 
 **Tutto resta dal vivo.** Qualunque cosa qualcuno cambi — una prenotazione, un nuovo membro, un'impostazione — viene inviata in pochi secondi a ogni dispositivo connesso, compreso quello che ha fatto la modifica. Nessun riavvio, nessun trascinare-per-aggiornare.
 
-**Sul web: il pulsante menu.** In un browser spariscono la barra in basso e il suo pulsante rotondo Prenota — la finestra ha la larghezza che manca al telefono e nulla della sua portata del pollice. Il **menu ☰** in alto a sinistra apre un cassetto con ogni destinazione a un tocco: Prenota, le schede, Eventi, poi le schermate di amministrazione (Spazio, Membri e piani, Disponibilità, Ruoli, Fatturazione e report, Coordinate di pagamento, Pagamenti online, Badge, Servizi, Accessori, Fatturazione, Funzionalità, Modifica spazio) e, per ultimi, Documenti, Privacy e dati, Impostazioni. Tutta l'altezza resta al contenuto. Telefoni e app desktop mantengono la barra.
+**Sul web: barra laterale o menu.** Le finestre ampie mostrano le destinazioni principali in una barra laterale. Le finestre strette e il testo ingrandito usano il **menu ☰**. Entrambi presentano le destinazioni disponibili per il tuo ruolo e le funzionalità attive, con Amministrazione separata e Torna a Me visibile. Telefoni e applicazioni desktop mantengono la tua preferenza di navigazione.
 
 **Più spazio: scorri via la barra (#1173).** Scorri la barra in basso **verso il basso** — o toccala due volte — e le schede si spostano, lasciando il pulsante rotondo **Prenota** dov'è. La barra segue il dito mentre tiri, così vedi dove sta andando: lasciala prima di metà e torna, oltre metà e resta via. Un colpetto deciso sceglie da solo, per quanto poco abbia viaggiato (#1265). Il contenuto riprende tutta la fascia, che sulla piantina è la differenza fra quattro file di posti e cinque. Tre modi la riportano: scorrere **verso l'alto** nella stessa fascia, **tenere premuto** il pulsante Prenota, o usare la sua azione *Mostra navigazione* con uno screen reader. La scelta è ricordata su questo dispositivo, e il suggerimento compare una volta sola. **La barra del titolo va via con lei (#1322)**, quindi la vista è davvero a schermo intero: le due barre seguono insieme il dito e tornano insieme. La barra di stato del telefono e la striscia di sviluppo restano. Scansione, editor, Privacy e Impostazioni tornano con le barre, e finché una decisione ti aspetta il pulsante Prenota porta il contatore della campanella.
+
+**Destinazioni personali e messaggi leggibili (#2274, #2269).** Home, Scopri, Messaggi e profilo/impostazioni hanno un URL personale stabile. Ricaricare o aprire un link copiato ripristina la destinazione dopo l’avvio; Indietro/Avanti segue i cambiamenti e le schede visitate mantengono lo stato della sessione. Le anteprime mostrano i nomi delle risorse collegate. Se un riferimento è troncato, compare il nome disponibile con puntini di sospensione, oppure Risorsa collegata se manca. Il messaggio originale resta intatto e l’anteprima non cerca dettagli della risorsa.
+
+**Ingresso e orientamento (#2273, #2275, #2277).** Apri spazio entra nello spazio abituale; Spazio di prova apre l’ambiente di esercitazione spiegato sulla scheda. Il contesto reale/di prova resta visibile. Profilo e account compare nella navigazione. I collegamenti fissi Profilo, Privacy, Preferenze e Avanzate portano alle sezioni corrispondenti. Preferenze inizia con lingua, tema e formati disponibili. Pubblico, profilo pubblico e anteprima restano insieme in Privacy. Le finestre web ampie mostrano le destinazioni in una barra laterale, con Torna a Me e Amministrazione. Le finestre strette e il testo ingrandito usano il menu compatto. I controlli del calendario e le indicazioni della pianta scorrono se il testo ingrandito richiede più altezza, mantenendo accessibili attività e azioni.
+
+**Trovare le mie prenotazioni (#2276).** Le mie prenotazioni è visibile sopra le categorie e torna alle prenotazioni personali. Il riepilogo indica persona e categorie; Reimposta filtri torna all’attività personale di tutte le categorie disponibili e conserva le date. Le righe mostrano piano, risorsa e stato autorizzati quando disponibili. Le fonti mancanti mantengono l’etichetta o mostrano Risorsa non disponibile. Ogni riga apre ancora la propria fonte.
+
+**Navigazione dello spazio.** Le destinazioni quotidiane restano visibili. L’amministrazione è organizzata in **Membri e accesso**, **Fatturazione e pagamenti** e **Configurazione dello spazio**. Apri un gruppo per vedere gli strumenti del tuo ruolo; al ritorno da uno strumento, il gruppo resta aperto. Torna a Me e le destinazioni personali rimangono separate.
 
 ## 2. Ruoli e inviti
 
@@ -126,6 +138,8 @@ Prenotare dalla piantina:
 **Chi occupa oggi questa postazione.** Tocca una postazione con **più di una prenotazione** e si apre la giornata al posto della scheda abituale: ogni fascia con l'orario, la persona e lo stato (finito, ora, più tardi), e ogni fascia libera come qualcosa da prendere — toccala e la scheda di prenotazione si apre esattamente su quella finestra. Una postazione con una sola prenotazione si comporta come sempre. Il tutto dipende dalla funzionalità *La giornata di una postazione*.
 
 ## 4. Prenotazioni (hub Prenota)
+
+Dopo un accesso a uno spazio o una creazione riusciti, lo spazio restituito diventa attivo per la sessione corrente senza cambiare la scelta predefinita salvata. Un’attività già richiesta mantiene il proprio contesto; una risposta tardiva non sostituisce una scelta successiva di account, istanza o spazio. (#1654)
 
 **Primi passi** (#1654) è un aiuto facoltativo nell’hub Prenota. La scheda indica lo spazio attivo e il suo ambiente e propone un’azione in base alle informazioni disponibili: scegliere un orario, consultare l’iscrizione o aprire la guida. Aprire un’azione non crea prenotazioni. **Non ora** nasconde la scheda per questo account, server e spazio; il menu di visualizzazione permette di riaprirla. Una prenotazione riuscita aggiorna la scheda dal risultato ricevuto; un errore non segna l’attività come completata. I testi lunghi scorrono per mantenere accessibili le azioni con caratteri grandi. Disattivare questo aiuto lascia disponibili le normali prenotazioni.
 
@@ -290,6 +304,12 @@ Download; in un browser: dove il browser mette i download). È una
 Funzionalità*; è attiva per impostazione predefinita. L'app non scrive in
 alcun calendario e nulla si sincronizza.
 
+**Intervallo di prenotazione (#2270).** Il riepilogo sotto i controlli mostra giorno, data completa, Oggi o Domani quando pertinente, periodo scelto e ore esatte con il fuso dello spazio. Se il fuso personale differisce, compare anche la tua ora. Cambiare periodo o un’ora personalizzata aggiorna il riepilogo prima della scelta del posto. Gli schermi ampi mostrano i nomi dei periodi; su quelli stretti il periodo scelto resta leggibile nel riepilogo.
+
+**Leggere la planimetria (#2271).** Il nome del piano selezionato resta visibile anche quando ce n’è uno solo; il menu mostra i nomi completi. Ogni posto ha un’etichetta opaca e un simbolo della legenda: cerchio vuoto per libero, lucchetto per prenotato, spunta per presente, stella per il proprio posto e blocco per non disponibile. Ingrandisci una planimetria densa per leggere i nomi. I lettori di schermo mantengono nome completo e stato a ogni zoom. Nella lista, il selettore del piano resta sopra le righe senza coprire le azioni di prenotazione.
+
+**Verificare prima di confermare (#2272).** Il modulo indica spazio, piano/risorsa, persona, data completa, ore esatte, fuso e ripetizione prima della decisione. Specifica quando importo finale e calcolo del piano non sono disponibili. Prenotare mantiene l’intervallo; Registrarsi ora usa quello attuale e indica la presenza. L’interruttore separato aggiunge la presenza a una prenotazione attuale. La conferma resta visibile durante lo scorrimento. Preferiti e valutazioni seguono le opzioni; la manutenzione è in Gestisci risorsa per operatori autorizzati. Nell’elenco, Prenota apre il modulo e le valutazioni hanno un’azione propria (#2268).
+
 ## 5. Calendario (scheda Calendario)
 
 Il mese a colpo d'occhio, con due ambiti e due forme:
@@ -332,6 +352,8 @@ Guarda chi fa parte della tua comunità:
 *L'elenco: foto o iniziale, chip di ruolo, stato, online/ultimo accesso e la prossima prenotazione su ogni scheda.*
 
 ## 7. Eventi e conferme (Messaggi → Eventi)
+
+**Contatori blu.** Avvisi conta novità dello spazio (fatture, promemoria e modifiche inclusi), annunci non letti e decisioni in attesa, una sola volta per elemento. Aprire Avvisi segna le novità come viste; le decisioni restano fino alla risoluzione. Questo dispositivo ricorda le novità separatamente per persona, server e spazio. In Io, Messaggi conta i messaggi non letti dei server collegati; le conversazioni silenziate o archiviate non contribuiscono. A zero il contatore scompare; oltre 99 mostra **99+**.
 
 **Dove si trova.** Il flusso è la seconda faccia della scheda **Messaggi**, e la **campanella** in ogni barra dell'app porta dritto lì, con il conteggio di ciò che ti aspetta. Un solo posto tiene gli avvisi: leggerne uno lì è averlo letto ovunque. Con la messaggistica rinnovata la scheda si chiama **Avvisi** e si segna come letta solo finché è la faccia sullo schermo: passarci è leggerla; averla dietro le chat, no.
 
@@ -921,6 +943,10 @@ vuole per qualcosa di dismesso, non per qualcosa di sbagliato.
 
 ### Impostazioni dello spazio (Spazio di coworking)
 
+**Configura per attività.** Informazioni generali, pagamenti, comunità e inviti, aspetto, valori per nuovi membri, modelli e dati e zona di rischio hanno sezioni separate. Informazioni generali si apre per prima; apri le altre quando servono. Lo stato di preparazione rimane sopra. Salva resta visibile in basso durante lo scorrimento. Le sezioni chiuse conservano le bozze; Salva apre i campi non validi e li mostra. Le pagine aperte da una sezione mantengono i propri comandi di salvataggio. Il menu orizzontale delle sezioni resta visibile: scegli una sezione per aprirla e raggiungerla direttamente. Scorri il modulo quando serve; le bozze vengono conservate.
+
+**Report (#2301).** In **Fatturazione e pagamenti → Report**, le sezioni orizzontali raggruppano **Report finanziari** (registro fatture con esportazioni contabili e archivio annuale, situazione dello spazio, IVA), **Analisi**, **Documenti dello spazio** (configurazione PDF, report dello spazio, schede QR ed Excel) e **Modelli**. Appaiono solo azioni attive e autorizzate. Gli estratti personali restano in **Io → Finanze** e i badge nella scheda del membro. Le impostazioni mantengono backup/importazione XML, biblioteca e collegamento ai Report. Titolo e collegamento della zona di pericolo sono rossi.
+
 La schermata propria dello spazio, dall'alto in basso:
 
 - **Identità** — nome, paese, valuta (proposta dal paese, modificabile), fuso orario, **lingua dello spazio** (gli inviti la usano per impostazione predefinita; *lingua dell'app del mittente* è un'opzione) e l'**indirizzo** postale stampato sulle fatture.
@@ -1144,7 +1170,7 @@ Quattro passi trasformano «scansiona il codice sul tavolo» nel flusso di preno
 1. Nell'**editor**, marca un ufficio o un piano come **Prenotabile per intero** e assegnagli un **prezzo per mezza giornata** — la scheda proprietà dell'ufficio, o per un piano l'**icona livelli direttamente sulla sua riga**.
 2. Attiva **Prenotazioni di tavolo, ufficio e piano** in **Funzionalità** (disattivata per impostazione predefinita).
 3. Concedi a ogni membro autorizzato **«Può prenotare un tavolo, ufficio o piano intero»** — proprietari e admin lo impostano nella scheda di gestione del membro, mai per se stessi. Proprietari e admin hanno il diritto anche senza l'interruttore, nell'app come al **chiosco**.
-4. Stampa le schede: **Impostazioni dello spazio → Codici QR degli spazi (PDF)** — ritagliale e attacca ogni scheda sul suo spazio.
+4. Stampa le schede: **Report → Documenti dello spazio → Codici QR degli spazi (PDF)** — ritagliale e attacca ogni scheda sul suo spazio.
 
 Una prenotazione di ufficio copre **tutti i tavoli al suo interno**; una prenotazione di piano copre l'intero piano. Entrambe sono possibili solo finché nulla all'interno è prenotato — e compaiono come righe a sé sulla fattura del membro.
 
@@ -1286,6 +1312,8 @@ I badge appartengono a **un solo spazio** — la finestra indica in quale stai r
 
 ## 9. Denaro (scheda Finanze)
 
+**Avvisi finanziari.** Il contatore blu di Finanze riunisce le novità finanziarie e le decisioni finanziarie in attesa. Apri Avvisi finanziari da Finanze per vedere solo questa categoria. Le altre novità restano non lette; le decisioni in sospeso restano conteggiate fino alla risoluzione. Lo zero è nascosto; oltre 99 viene mostrato 99+.
+
 Il tuo conto risponde a *quanto devo, quanto mi devono* — e *quanto posso ancora prenotare*. In verticale l'estratto del mese scorre sopra i pulsanti d'azione; in orizzontale le azioni passano in un pannello laterale e l'estratto riempie il resto. L'intestazione **‹ mese ›** sfoglia qualsiasi mese; il **pulsante PDF** esporta l'estratto visibile (§ sotto).
 
 **L'estratto, scheda per scheda:**
@@ -1318,7 +1346,7 @@ I **carnet** (Funzioni → *Carnet*, sotto la fatturazione; disattivati per impo
 - **Richieste** — **Invia una spesa** (hai comprato il caffè per lo spazio? un altro admin la approva — niente auto-approvazione — e viene accreditata sul tuo estratto), **Richiedi mezze giornate extra**, **Aggiungi un consumo** (servizi definiti dal proprietario — armadietti, stampe… — confermi ciò che hai consumato).
 - **Documenti** — **Fatture** (le tue restano sempre leggibili qui: posizioni, saldo, stato — e per chi emette, l'hub di fatturazione, §11), **Le mie condizioni** (che stampa il documento intitolato *Accordo finanziario*) e il **report mensile dei pagamenti**, self-service (§11).
 
-Finanze ha **quattro viste** in alto — **Estratto · Pagamenti · Fatture · Documenti** (§9c–9f) — che condividono il selettore **‹ mese ›** e il pulsante **PDF**; lo scudo, la campana e l'ingranaggio stanno nella barra dell'app come ovunque.
+Finanze ha **cinque destinazioni**: **Estratto · Pagamenti · Fatture · Uso · Documenti**. Il selettore del mese e il PDF dell’estratto appartengono alle viste mensili; **Fatture comprende tutti i periodi**, senza selettore del mese. Sugli schermi piccoli le etichette complete scorrono quando necessario.
 
 <!-- anchor: user.badges.nfc -->
 #### Registrazione con badge NFC
@@ -1331,7 +1359,7 @@ badge QR fa lo stesso lavoro.
 ### 9a. Una volta fatturato il mese, decide la fattura
 
 - Il tuo estratto mostra una **scheda fattura** — numero, stato, totale, già pagato, residuo — e il mese risulta **saldato** non appena la fattura è pagata, il suo saldo annullato o la sua nota di credito rimborsata, anche se il pagamento che la salda è stato registrato un mese dopo. Una fattura **parzialmente pagata** lascia il mese aperto esattamente per l'**importo residuo** (è anche quanto addebita *Paga online*). Un mese con **nota di credito** mostra ciò che lo spazio ti deve — nulla da pagare da parte tua.
-- **Il tuo conto** — quando possiedi credito disponibile (un avoir, o pagamenti in eccesso di un mese passato), la scheda Finanze mostra la tua posizione reale tra i mesi, sopra l'estratto: **credito disponibile**, ogni **fattura aperta** con il residuo, i rimborsi che lo spazio ti deve e la **posizione netta** risultante. Il tuo credito può saldare le fatture aperte — lo spazio lo applica durante la riconciliazione dei pagamenti (imputazione). I mesi precedenti alla tua adesione non devono nulla e non risultano mai aperti.
+- **Il tuo conto** — quando possiedi credito disponibile (un avoir, o pagamenti in eccesso di un mese passato), la scheda Finanze mostra la tua posizione reale tra i mesi, nel conto espandibile sotto il dettaglio mensile: **credito disponibile**, ogni **fattura aperta** con il residuo, i rimborsi che lo spazio ti deve e la **posizione netta** risultante. Il tuo credito può saldare le fatture aperte — lo spazio lo applica durante la riconciliazione dei pagamenti (imputazione). I mesi precedenti alla tua adesione non devono nulla e non risultano mai aperti.
 
 ### 9b. Anteprima rapida, scarica, condividi — ogni report
 
@@ -1343,11 +1371,13 @@ Ogni report dell'app — l'estratto, le fatture, le proforma, le note di credito
 
 ### 9c. La vista Estratto
 
-**Il mese così com'è.** Il tuo conto (la posizione reale su più mesi), la scheda **Questo mese** (giorni inclusi, usati, rimasti), la scheda **abbonamento**, **servizi consumati**, **supplementi di accessori e spazi**, **pacchetti di giorni**, **posizioni aperte** in attesa di convalida, **pagamenti e crediti**, la **scheda fattura** del mese appena è fatturato (§9a) e il **saldo**. Sola lettura: nulla da premere tranne il selettore **‹ mese ›**, comune a tutte le viste.
+Il saldo mensile apre questa vista; seguono l’utilizzo e gli addebiti. I suggerimenti vengono dopo i contenuti e le azioni.
+
+**Prima il mese selezionato.** Giorni inclusi, usati e rimasti, abbonamento, servizi e supplementi, pacchetti, posizioni in attesa, crediti, fattura e saldo descrivono il periodo scelto. Sotto, espandi **Il tuo conto** per credito, fatture aperte e rimborsi di **tutti i periodi**. La posizione netta è distinta dal saldo mensile. I prezzi negoziati sono in **Documenti**, accanto all’accordo attuale.
 
 <p><img src="images/statement-account.jpg" width="240"></p>
 
-*La parte alta dell'Estratto: il tuo conto (la posizione reale su più mesi) e le tue condizioni negoziate — la tariffa accanto ai tuoi prezzi, con Chi può vedere.*
+*Esempi di conto e prezzi negoziati. Espandi Il tuo conto sotto il dettaglio mensile; i prezzi negoziati sono in Documenti.*
 
 <p><img src="images/statement-balance.jpg" width="240"></p>
 
@@ -1355,7 +1385,7 @@ Ogni report dell'app — l'estratto, le fatture, le proforma, le note di credito
 
 ### 9d. La vista Pagamenti
 
-**Regolare e chiedere.** Una **striscia di scaduto** quando una fattura supera il termine di pagamento dello spazio (§11e), il **saldo**, le **istruzioni di pagamento** e **Paga online** finché qualcosa è dovuto, poi le azioni: **Registra un pagamento**, **Compra un pacchetto** (piani a pacchetti), **Invia una spesa**, **Chiedi mezze giornate extra**, **Aggiungi un consumo**.
+**Pagare, poi richiedere.** Avvisi di ritardo, saldo mensile, istruzioni e azioni di pagamento formano il gruppo pagamenti. **Richieste** raggruppa separatamente spese, spese programmate, mezze giornate aggiuntive e consumi. Il collegamento a tutti gli spazi segue queste azioni.
 
 **Scorte (#731).** Hai comprato capsule di caffè o sacchetti per aspirapolvere per lo spazio? In **Invia una spesa**, attiva *È una scorta per lo spazio*, indica l'articolo (o scegline uno esistente), la quantità e quanto costerà un consumo (precompilato con importo ÷ quantità). Convalidata la spesa, vieni rimborsato come sempre **e** l'articolo va sullo scaffale come servizio consumabile con quella scorta; chi lo usa aggiunge un consumo e lo paga, la scorta scende, e a zero l'articolo non si può consumare fino alla prossima scorta. Funzionalità *Scorte dalle spese* (richiede Servizi).
 
@@ -1365,7 +1395,7 @@ Ogni report dell'app — l'estratto, le fatture, le proforma, le note di credito
 
 ### 9e. La vista Fatture
 
-**Cosa mi è stato fatturato?** Una scheda di testa — *niente di aperto, sei in regola*, o *N aperte · importo dovuto*, con il numero delle scadute — poi **ogni fattura emessa a tuo nome**, dalla più recente, ciascuna con il suo chip di stato, **scade tra N giorni** o **scaduta da N giorni**, quante volte è stata sollecitata, e un pulsante **paga** che salta alla vista Pagamenti; tocca una riga per la scheda di dettaglio con anteprima, PDF e condivisione. Chi emette trova il pulsante **Fatture** verso il registro (§11).
+**Le tue fatture · Tutti i periodi.** Il riepilogo mostra una sola volta importi aperti e ritardi, poi tutte le tue fatture, dalle più recenti. Il mese dell’estratto non filtra questo archivio. Espandi **Strumenti finanziari dello spazio** sopra il riepilogo per registro, situazione dello spazio e ripartizione dei costi disponibili secondo il ruolo e le funzionalità attive. Le righe aprono ancora dettagli, documenti e pagamento.
 
 **Il percorso (#812).** Ogni riga porta anche la **barra del percorso** della fattura — *Emessa · Pagamento · Conferma · Chiusa*, il passo corrente cerchiato — e **tocca a te** in una frase: *paga X entro il data*, *hai dichiarato X — lo spazio lo sta confermando*, *il tuo pagamento è registrato — lo spazio lo abbina*, *pagata il … — chiusa*. **Come funziona** sulla scheda di testa apre i quattro passi con ciò che fa lo spazio e ciò che fai tu. Funzione *Il percorso di una fattura* (sotto Fatture).
 
@@ -1383,7 +1413,7 @@ Ogni report dell'app — l'estratto, le fatture, le proforma, le note di credito
 
 ### 9g. Negoziazioni di prezzo
 
-**La tariffa è il valore predefinito; le tue condizioni sono tue.** Un proprietario o un admin finanze può proporre una **negoziazione di prezzo** per un membro — quota mensile, eccedenza per mezza giornata, sconto sui supplementi (accessori, prenotazioni di spazi interi) — ciascuno opzionale, la tariffa se assente. La proposta arriva in Eventi ai convalidatori della regola (dominio *Negoziazione di prezzo*, o la regola predefinita); confermata, si applica dal mese scelto e sostituisce le condizioni precedenti. Nella tua vista **Estratto**, la scheda *I miei prezzi negoziati* mostra la tariffa barrata accanto ai tuoi prezzi, da quando, e **Chi può vederlo**: tu, i proprietari e gli admin finanze — ogni lettura da parte di altri è registrata ed elencata lì (§14). Funzionalità *Negoziazioni di prezzo*.
+**La tariffa è il valore predefinito; le tue condizioni sono tue.** Un proprietario o un admin finanze può proporre una **negoziazione di prezzo** per un membro — quota mensile, eccedenza per mezza giornata, sconto sui supplementi (accessori, prenotazioni di spazi interi) — ciascuno opzionale, la tariffa se assente. La proposta arriva in Eventi ai convalidatori della regola (dominio *Negoziazione di prezzo*, o la regola predefinita); confermata, si applica dal mese scelto e sostituisce le condizioni precedenti. In **Documenti**, la scheda *I miei prezzi negoziati* mostra la tariffa barrata accanto ai tuoi prezzi, da quando, e **Chi può vederlo**: tu, i proprietari e gli admin finanze — ogni lettura da parte di altri è registrata ed elencata lì (§14). Funzionalità *Negoziazioni di prezzo*.
 
 **Servizi, pacchetti e occupazione (#744).** Le condizioni possono fissare anche l'**occupazione** — la quota di giorni di apertura inclusa ogni mese, negoziata con il suo prezzo (applicata al membro una volta convalidata, il valore precedente accanto) — e un **prezzo unitario per servizio e per pacchetto**: un consumo o l'acquisto di un pacchetto è addebitato al prezzo del membro, il prezzo di catalogo barrato nelle schede e sulla carta.
 
@@ -1731,7 +1761,7 @@ impossibile da confondere con una reale.
 
 ### 11c. L'editor di report — ogni documento, quattro modelli, cinque lingue
 
-Il **Modello PDF della fattura** (icona matita nell'intestazione Fatture, o *Impostazioni dello spazio*) è uno strumento di reporting a bande per ogni documento che l'app stampa. Tre **bande** di report vengono rese sul PDF — intestazione, corpo (le righe della fattura), piè di pagina — mentre l'XML della fattura elettronica non viene mai toccato.
+Il **Modello PDF della fattura** (icona matita nell'intestazione Fatture, o *Report → Modelli*) è uno strumento di reporting a bande per ogni documento che l'app stampa. Tre **bande** di report vengono rese sul PDF — intestazione, corpo (le righe della fattura), piè di pagina — mentre l'XML della fattura elettronica non viene mai toccato.
 
 - **Campi e marcatura, come guida (#966)** — in modalità marcatura la lunga fila di tutti i campi è sparita. Un solo pannello, *Campi e marcatura*, chiuso finché non lo aprite, contiene: due frasi su come funziona una banda; **Inserisci un campo…**, il selettore con ricerca raggruppato per tema (documento, cliente, venditore, importi, coordinate bancarie, diciture legali, consumo, IVA, sedi, situazione, cicli, i vostri testi) con un significato di una riga sotto ogni nome, ricercabile anche per quel significato; la **marcatura di riga**, un segno per riga con il suo effetto; e tre **pezzi pronti** (una riga solo se il valore esiste, una riga per ogni riga di fattura, il titolo che dice fattura, nota di credito o proforma). Tutto ciò che toccate finisce al cursore della banda modificata per ultima.
 
@@ -1772,7 +1802,7 @@ per il tipo su cui è impostato.
 
 - **Accordo finanziario** — ogni prezzo in vigore che si applica a un membro: abbonamento, mezza giornata extra, servizi, pacchetti, supplementi accessori e i prezzi degli spazi interi, **tavoli compresi**. Proprietari/admin lo inviano dalla scheda azioni di un membro; ogni membro può vedere in anteprima/scaricare/condividere il proprio da *Finanze → Documenti*.
 - **Report dei pagamenti** — tutto ciò che hai pagato, dichiarato o fatto convalidare in un mese: il tuo piccolo bilancio, self-service sulla stessa riga.
-- **Report dello spazio** — identità, conteggi della piantina, disponibilità, funzionalità e prezzi: *Impostazioni dello spazio → Report dello spazio*.
+- **Report dello spazio** — identità, conteggi della piantina, disponibilità, funzionalità e prezzi: *Report → Documenti dello spazio → Report dello spazio*.
 - **Biblioteca documenti** — *Impostazioni → Documenti*: lo statuto dello spazio, le guide, i bilanci e i verbali, COLLEGATI dal sistema che già usi — Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud o qualsiasi link https (il drive continua a gestire i propri permessi; l'app non conserva mai credenziali altrui). Ogni voce ha un **ruolo di visibilità**: tutti i membri, admin e proprietari, o solo proprietari — applicato lato server, così un membro non scarica nemmeno un elenco che contiene documenti del consiglio. Admin e proprietari curano con il pulsante +; l'interruttore della funzionalità *Biblioteca documenti* attiva il tutto.
 
 <p><img src="images/documents-library.jpg" width="240"> <img src="images/documents-add-dialog.jpg" width="240"></p>
@@ -1889,6 +1919,11 @@ Il comando stampa la posizione di ogni zona in millimetri e conclude con **CONFO
 
 ## 12. Impostazioni e profilo
 
+Il menu orizzontale delle sezioni resta visibile: scegli una sezione per aprirla e raggiungerla direttamente. Scorri il modulo quando serve; le bozze vengono conservate.
+
+**Scegli l’ambito.** Le mie impostazioni raccoglie il collegamento all’account, la tua adesione, la diagnostica del dispositivo, l’aiuto e l’uscita. Gestisci spazio contiene solo gli strumenti di configurazione e amministrazione consentiti al tuo ruolo, con il nome dello spazio. Apri i gruppi quando servono; Avanzate parte chiuso. Entrambe le viste mantengono la posizione di scorrimento. I membri senza strumenti di amministrazione vedono direttamente le proprie impostazioni.
+
+
 La tua schermata personale, dall'alto in basso:
 
 <p><img src="images/settings-personal.jpg" width="240"></p>
@@ -1930,7 +1965,7 @@ La tua schermata personale, dall'alto in basso:
 **Regione e formati (#711).** Come *tu* leggi ciò che lo spazio mostra: **numeri e date** nella regione che scegli (`it_CH`, `en_GB`, `de_AT`… indipendente dalla lingua dell'app), l'**orologio** (24 h, 12 h o ciò che fa quella regione) e se gli orari appaiono nel **fuso dello spazio** — quello delle prenotazioni, il predefinito — o **nel tuo**, segnalato dove i due differiscono. Una riga di anteprima mostra la somma delle tre scelte. La valuta resta quella dello spazio; solo la sua scrittura è tua. Salvato sul tuo profilo: ti segue da un dispositivo all'altro.
 
 - **Profili** (§1) e la tua **foto** (tocca per cambiare — scegli o rimuovi). In uno spazio con più sedi, il profilo indica anche la vostra **sede di riferimento** — l'indirizzo che portano i vostri documenti e i piani che sono vostri per impostazione predefinita — e un tocco su di essa vi lascia cambiare sede da soli (#974).
-- **Il mio account** (#1307) — chi sei e come l'app ti parla, in tutti i tuoi spazi: la tua **foto**; **Informazioni personali** (o **Indirizzo**) — il tuo indirizzo postale (stampato sulle tue fatture), il paese e la partita IVA facoltativa; **WhatsApp** — il tuo numero, visibile agli altri membri solo se lo imposti (§6); **Regione e formati**; **Account collegati** — collega un accesso Google al tuo account email; **Il mio badge** (§8); **Lingua** (predefinita di sistema o una delle cinque); **Tema** (sistema / chiaro / scuro); **Navigazione** (predefinito del dispositivo, la barra inferiore classica con il pulsante rotondo, o il menu come sul web — sul web il menu è l'unica navigazione, quindi la scelta non è offerta lì); e **Mostra di nuovo i suggerimenti di aiuto**, che riporta indietro ogni suggerimento contestuale che avevi chiuso. Quei suggerimenti sono piccoli caroselli sui moduli stessi: scorri avanti e indietro tra più suggerimenti per schermata, ognuno con un collegamento *Scopri di più* che salta direttamente alla sezione corrispondente di questa guida.
+- **Il mio account** (#1307) — chi sei e come l'app ti parla, in tutti i tuoi spazi: la tua **foto**; **Informazioni personali** (o **Indirizzo**) — il tuo indirizzo postale (stampato sulle tue fatture), il paese e la partita IVA facoltativa; **WhatsApp** — il tuo numero, visibile agli altri membri solo se lo imposti (§6); **Regione e formati**; **Account collegati** — collega un accesso Google al tuo account email; **Il mio badge** (§8); **Lingua** (predefinita di sistema o una delle cinque); **Tema** (sistema / chiaro / scuro); **Navigazione** (predefinito del dispositivo, la barra inferiore classica con il pulsante rotondo, o il menu come sul web — sul web, la barra laterale o il menu compatto si adatta automaticamente, quindi la scelta non è offerta lì); e **Mostra di nuovo i suggerimenti di aiuto**, che riporta indietro ogni suggerimento contestuale che avevi chiuso. Quei suggerimenti sono piccoli caroselli sui moduli stessi: scorri avanti e indietro tra più suggerimenti per schermata, ognuno con un collegamento *Scopri di più* che salta direttamente alla sezione corrispondente di questa guida.
 - **La mia iscrizione** — il tuo posto in *questo* spazio: **Stato** — una riga libera (40 caratteri) mostrata nell'elenco; **Periodo di prenotazione predefinito** (la finestra su cui si aprono le schede di prenotazione, così la tua solita mezza giornata o il tuo solito da–a è già compilato); le tue **Condizioni di pagamento**; **Documenti** — la biblioteca documenti dello spazio (§11d). L'elenco è la destinazione **Membri** della barra inferiore, non una voce qui.
 - **Questo spazio**, **Amministrazione** e **Governance** — solo per chi detiene il permesso che ogni voce richiede (§8): come funziona lo spazio, la gestione dei suoi membri e dispositivi, e che cosa è lo spazio.
 - **Avanzate** — questo dispositivo: il **server** con cui parla, lo stato delle sue notifiche push, **Scansiona con la fotocamera frontale** (per i tablet a parete), l'interruttore della **Modalità sviluppatore** a livello di spazio, la schermata delle tracce **Sviluppatore** (§8 pagamenti).
@@ -2329,3 +2364,9 @@ L'ordine non è quello degli arrivi: è **quanto costa il ritardo**. Prima il de
 Ciò che **non** c'è è altrettanto voluto. Occupazione, saldi e messaggi non letti sono numeri, non decisioni: su un numero nessuno può agire, e ciascuno appartiene alla schermata che lo tiene. Una superficie che ordina tutto non ordina nulla. Quando nulla attende, la schermata lo dice — *Nulla vi attende* — invece di mostrare un elenco vuoto da interpretare.
 
 La funzionalità resta spenta finché non la chiedete, e si colloca **accanto** alla campanella degli avvisi, senza sostituirla.
+
+**Leggere le analisi (#1982).** L’utilizzo è il tempo dei posti prenotati diviso per quello offerto, non la presenza misurata. I periodi passati, attuali e futuri spiegano il significato dei valori; l’ora di calcolo è quella dello spazio. I periodi attuali includono date future. Le prenotazioni future non sono previsioni della domanda; tornare al passato ricalcola i dati attuali senza ricostruire quelli conosciuti allora. I periodi parziali o non aggiornati non producono una variazione delle prestazioni. Aggiorna i dati mantiene la selezione. Le ore-posto non prenotate e bloccate sono distinte. I dati assenti o invalidi non sono disponibili, mai zero.
+
+Lo stato finanziario spiega il subtotale: importi fatturati meno note di credito, rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono; non vanno sommati.
+
+Nel BI web, **Analisi** seleziona capacità, importi fatturati e incassati in base ai permessi e alle funzionalità attive. Gli importi fatturati seguono i mesi di fatturazione; quelli incassati seguono il mese di abbinamento del pagamento alla fattura, non la data dell’estratto conto. Le note di credito sono mostrate separatamente. **Salva vista** conserva la selezione privatamente o, con i permessi necessari, per il team. Una vista predefinita carica dati aggiornati con i permessi attuali; non salva una copia delle cifre.
