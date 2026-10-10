@@ -39,7 +39,7 @@ an e-invoice carries because a machine cannot split one line reliably;
 and the eight invoice mentions.
 
 Every one of those fields is documented, field by field, in the
-[user guide](User-Guide#11a-legal-identity-vat--mentions) — the help
+[user guide](https://fdittgen-png.github.io/deskilo/guide/en.html#user.money.legal.identity) — the help
 symbol beside each opens exactly its paragraph.
 
 **Payment instructions** (the bank block a document prints) are a
@@ -66,12 +66,23 @@ out of scope. A service, a tariff, an accessory and a package each
 carry a group, not a percentage, so a country's rate table can change
 underneath them without touching the catalogue.
 
-**Treatments** are what the counterparty makes of it: domestic,
-intra-EU business (reverse charge, the customer self-assesses under
-art. 196), intra-EU consumer, export. A customer's country and VAT
-number decide which applies, and the e-invoice check refuses to send a
-reverse-charge document until that VAT number is present, because it is
-what proves the tax is theirs.
+**Where a supply is taxed** comes first (#2354). A desk, an office or a
+room is a service connected with the building: it carries your VAT
+wherever the customer lives, business or consumer (art. 47 of the VAT
+Directive). A catalogue service says whether it is **Connected with the
+premises** (the default) or a **General service (not connected with the
+premises)**, such as mail handling or a virtual office, and each charge
+keeps that choice.
+
+**Treatments** are what the counterparty makes of a general service:
+domestic VAT, reverse charge for a business in another EU country (the
+customer self-assesses under art. 196), or outside the scope for a
+business outside the EU. The customer's stated capacity (business or
+consumer) and country decide which applies, never the mere presence of a
+VAT number; a consumer, at home or abroad, pays your VAT, so there is no
+separate intra-EU consumer treatment. The e-invoice check refuses to send
+a reverse-charge document until the customer's VAT number is present,
+because it is what proves the tax is theirs.
 
 **When VAT falls due** is a workspace setting: *on invoices* (due when
 you issue) or *on receipts* (due the day the customer pays). France
@@ -84,8 +95,11 @@ goes to the widest rate so the total matches what was received exactly.
 **Declarations** are built for a period from the documents (or the
 payments) it contains, mapped to the boxes your country's form uses —
 CA3 in France, UStVA in Germany — and produced as PDF and XML. A
-declaration goes draft → submitted, and a submitted one is never
-recomputed.
+declaration's figures are computed by the server (`compute_vat_return`,
+#2357), never sent by the app; it goes prepared → filed, filed by the
+owner with the tax authority's receipt reference, and a filed one never
+changes. The app transmits no return: France files through EDI-TVA or
+impots.gouv, Germany through ELSTER.
 
 A country's full rate catalogue ships with the app (EU27, CH, NO, CA);
 keeping it current when a government changes a rate is yours.
@@ -169,6 +183,22 @@ against a stale app.
 **Opening days and hours** define the working day and, with the
 granularity, what a half-day is. **Closure days** are dates the space
 is shut: a booking touching one is refused with that reason named.
+
+**Public holidays** can be generated a year at a time instead of added
+one date at a time (#1274). Pick the year, read the list the server
+proposes, and confirm — generation is never automatic and never silent.
+Re-running a year adds nothing, so it is safe to repeat.
+
+A month that already carries an invoice is **skipped and named on
+screen**. A closure day there would change how many half-days that month
+included, and so a bill that was already issued; the rule is enforced in
+the database rather than the screen (ADR 0025). Correcting an invoiced
+month stays a deliberate act: add the day by hand and deal with the
+invoice.
+
+The dates come from the server, so the same list drives a template that
+configures a whole space. Switch on *Public holidays* to see the action;
+it is off until you ask for it.
 
 **Granularity** is what a booking may be — a half day, a full day, or a
 slot on a grid of N minutes. A booking that does not sit on the grid is

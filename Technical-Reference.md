@@ -11,13 +11,13 @@ contribute).
 
 | | |
 |---|---|
-| Flutter | **3.44.9**, pinned in every workflow (`FLUTTER_VERSION`) and enforced by `flutter_pin_test` |
-| Dart SDK | `^3.11.5` |
+| Flutter | **3.47.5**, pinned in every workflow (`FLUTTER_VERSION`) and enforced by `flutter_pin_test` |
+| Dart SDK | `^3.13.0` |
 | Android | `minSdk`/`targetSdk`/`compileSdk` follow the Flutter defaults of that pin |
 | iOS / iPadOS | **15.0** floor (`ios/Podfile`) |
 | Desktop | macOS (DMG) and Windows (MSI) |
 | Web | Flutter web, published to GitHub Pages on demand |
-| Licence | **AGPL-3.0-or-later** with an attribution term (credit the author) and an app-store exception — the app, its assets and its migrations; the embedded Roboto faces are Apache-2.0 |
+| Licence | **AGPL-3.0-or-later** — the app, its assets and its migrations; the embedded Roboto faces are Apache-2.0. An app-store exception keeps the iOS build lawful, and a commercial licence exists for a company that would rather not publish its changes (ADR 0031) |
 | Size of the thing | 190 migrations · 98 feature flags · 59 routes · 369 test files |
 
 ## The stack, and why each piece is there
@@ -28,7 +28,7 @@ contribute).
 |---|---|
 | `flutter_riverpod` 3 · `riverpod_annotation` · `riverpod_generator` | every provider is generated from an annotated function; no global singletons, and a widget test overrides any seam |
 | `freezed` · `json_serializable` | immutable domain models with value equality; a model is never mutated, only copied |
-| `go_router` 17 | one route registry, pinned by `route_registry_test`; every gated route redirects on its feature flag |
+| `go_router` 17 | one route registry, checked against the live router by `route_registry_test`; every gated route redirects on its feature flag |
 | `flex_color_scheme` | the theme, light and dark, from one seed |
 
 **Backend and transport**
@@ -78,7 +78,7 @@ table of contents honest in tests.
   for its whole life, with a `requires` graph; the registry is pinned.
 - **Five languages**, always: `lib/l10n/_fragments/<topic>_<lang>.arb`
   merged by `tool/build_arb.dart`; English is canonical; a bare string
-  literal in a widget fails `no_hardcoded_strings_test`.
+  literal in a widget fails `l10n_audit_test`.
 
 ## The server
 
@@ -123,7 +123,7 @@ table of contents honest in tests.
 | Gate | Promise |
 |---|---|
 | `feature_registry` · `route_registry` · `report_kind_registry` · `help_anchor` · `system_columns` | a registry and the code that reads it cannot drift |
-| `l10n_completeness` · `no_hardcoded_strings` | five languages, no bare literal |
+| `arb_key_parity` · `l10n_audit` | five languages, no bare literal |
 | `layering` · `file_length` · `no_inline_border_radius` | the shape of the code |
 | `no_silent_catch` · `no_wall_clock` | an exception is always traced; time is always injected |
 | `spdx_headers` · `adr_format` | provenance and decisions |
@@ -137,7 +137,7 @@ with coverage (**a floor that may only go up**), and a build.
 
 ## Release
 
-`release-train.yml -f track=beta` fans out to every platform at once:
+`release-train.yml -f track=alpha` fans out to every platform at once:
 Play closed track, TestFlight external, the web build, the macOS DMG and
 the Windows MSI, plus a report job. The web publish is opt-in
 (`web.yml -f deploy=true`). F-Droid builds from a frozen recipe with a

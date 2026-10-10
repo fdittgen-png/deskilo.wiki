@@ -16,7 +16,9 @@ eso. Cada documento que imprime lleva la **marca de agua de
 desarrollo**, sus facturas electrónicas van al punto de prueba, y nada
 de lo que produce puede confundirse con un documento real.
 
-<!-- image: env-pair-profiles -->
+<p><img src="images/env-pair-profiles.jpg" width="240"></p>
+
+*La pantalla Perfiles: un espacio emparejado lleva DEV y PROD en una sola fila — un espacio, dos entornos, y la marca indica en cuál estás.*
 
 <!-- anchor: env.pair.create -->
 ## Crear la pareja
@@ -67,12 +69,14 @@ electrónica se niega a alcanzar una plataforma gubernamental.
 <!-- anchor: env.deploy.screen -->
 ## Desplegar
 
-*Ajustes → Administración → Despliegue*, en el lado que quiere
+*Ajustes → Gobernanza → Despliegue*, en el lado que quiere
 **escribir**. Un despliegue va siempre **al lado en el que está**: en el
 lado de producción el botón dice *Traer de DEV*, en el de desarrollo
 *Traer de PROD*. Nada puede empujarse al otro lado por error.
 
-<!-- image: env-deploy-screen -->
+<p><img src="images/env-deploy-screen.jpg" width="240"></p>
+
+*La pantalla Despliegue desde el lado de desarrollo: la frase de arriba nombra el sentido, y lo que marcas se trae del gemelo de producción — tras una vista previa.*
 
 <!-- anchor: env.deploy.entities -->
 ### Lo que viaja, entidad por entidad

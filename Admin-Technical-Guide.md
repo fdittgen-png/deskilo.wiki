@@ -4,7 +4,7 @@ For whoever keeps a DesKilo space running: the documents it prints, the
 files it exchanges, the services it talks to, and the database under it.
 The everyday configuration is in the
 [configuration guide](Admin-Configuration-Guide); what a member sees is
-in the [user guide](User-Guide).
+in the [user guide](https://fdittgen-png.github.io/deskilo/guide/en.html).
 
 *A slot marked `<!-- image: … -->` is a screenshot the pipeline has not
 been given yet.*
@@ -18,15 +18,20 @@ engine. A **report kind** names the document; a **design** says how it
 looks; the **data** the app hands it is a fixed vocabulary of
 placeholders.
 
-<!-- image: admin-reports-editor -->
+<p><img src="images/admin-reports-editor.jpg" width="240"></p>
+
+*The report editor: the language and document pickers on top, the Markup / Visual and Design / Preview switches under them, and the invoice's bands — header, body, footer — below.*
+
+Badge and space-QR covers use the same page engine as letters. They load images from the workspace library, repeat the continuation band when a cover spans several pages, and keep its footer at the bottom. The printable card grids keep their existing dimensions and QR payloads.
+
+Business analytics PDF exports use the report designer for headers, introductory text, footers and shared images. The dashboard figures, charts and estimate explanations are retained in both banded and positioned designs.
 
 <!-- anchor: admin.reports.kinds -->
-### The kinds, and the four presets
+### Report types and templates
 
-Each kind (invoice, credit note, proforma, statement, agreement,
-payments, usage, VAT, workspace) starts from one of four presets —
-*Simple*, *Classic*, *Verbose*, *Formal* — which differ only in how much
-they say, never in what is legally required.
+Every report offers a **Professional** template alongside the existing choices (#1994). It keeps the complete report-specific sections; payment summaries keep confirmed and pending amounts separate, and consumption reports keep their usage records. Management reports do not request late-payment penalties. Existing custom designs stay in place until you explicitly replace them.
+
+The automatic letter layout follows the workspace country (France: right window; Germany: left window) unless you selected an address-window override. Document language is separate from country. Templates display the supplied legal facts; appearance and translation alone do not establish legal compliance or satisfy electronic-invoicing obligations.
 
 <!-- anchor: admin.reports.bands -->
 ### Bands: header, body, continuation, footer
@@ -60,6 +65,14 @@ meaning too — and three ready-made pieces: a line that prints only when
 its value exists, one row per invoice line, and the title that says
 invoice, credit note or proforma. Whatever you tap lands at the caret of
 the band you last edited.
+
+Headers and body flow from the top down. The footer keeps a fixed bottom position on every page; additional footer lines grow upward. Only page one prints the full letterhead and addresses. Later pages use the continuation band and page numbers. The VAT declaration preparation PDF also uses these editable templates, retaining the saved amounts and filing status.
+
+Use **Insert an image** to upload a logo, signature or other picture once to the workspace library, then select it in any report template. Images can be placed in any band with `![name]` or in a positioned layout with `<image name="name"/>`. Uploading the same file name replaces that library image for future renders of every template that references it; previously saved PDFs remain unchanged.
+
+Monthly bills use the shared page engine. Quick view retains services, packages, pending items and confirmed credits separately. Development-workspace bills carry the development watermark.
+
+The workspace configuration PDF is also an editable report type. Its default template retains the overview, members and their roles, enabled features, availability, invitation settings, and level/office/desk/seat hierarchy. It can reuse workspace-library images and prints the development watermark when applicable.
 
 <!-- anchor: admin.reports.layouts -->
 ### Positioned layouts
@@ -282,7 +295,7 @@ again after a correction.
 | Integration | What it does | Without it |
 |---|---|---|
 | **Payment provider** | takes a payment against an invoice | payments are recorded by hand; nothing else changes |
-| **WhatsApp channel** | sends a reminder or a notice on WhatsApp | the message stays in the app's own inbox |
+| **WhatsApp** | opens WhatsApp on the device: the space's group link and the number a member chooses to share; the server sends nothing to WhatsApp ([0136](https://github.com/fdittgen-png/deskilo/blob/master/supabase/migrations/0136_remove_whatsapp_mirror.sql)) | no WhatsApp button is shown |
 | **Push** | delivers notifications to a device | notifications appear when the app is opened |
 | **E-invoicing platform** | transmits the structured invoice | the PDF is produced and sent by other means |
 
@@ -291,6 +304,8 @@ in a table the space file and every deployment skip, so no export ever
 carries a key. And **an unconfigured integration degrades, it does not
 break**: the feature that needs it is switched off, the screen says so,
 and nothing throws.
+
+**There is no e-mail integration.** DesKilo sends no e-mail of its own: the only e-mails are the account e-mails of the server's sign-in service (sign-up confirmation, password reset, a sign-in code). Everything else reaches a person in the app: the events feed and the bell, push when Firebase is configured, and, in the installed app (not in the browser), a local check-in reminder 15 minutes before a booking ([the reminder](https://github.com/fdittgen-png/deskilo/blob/master/lib/features/reservations/domain/check_in_reminders.dart)).
 
 <!-- anchor: admin.instances.overview -->
 ## Instances
@@ -310,6 +325,15 @@ Create an instance from the app's wizard or from
 database and stamp which migration it stands at. A later migration
 reaches an existing instance the same way — applied in order from the
 stamp forward, never re-run.
+
+The version is a number the schema carries itself:
+`select public.deskilo_schema_version();` answers the last migration
+applied, and every migration writes it in its own transaction (#1312).
+An app older than its server keeps working. An app **newer** than its
+server stops on *This server needs an update* — whoever runs the server
+applies the missing migrations; everyone else can still open the Server
+screen from there and point the device elsewhere. Without a network the
+check simply does not happen, and nothing is blocked.
 
 Configuration and master data travel between instances through the
 **space file**, since a deployment needs one database and an instance is
