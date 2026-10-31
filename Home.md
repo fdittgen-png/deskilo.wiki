@@ -15,6 +15,7 @@ Every feature serves at least one of four goals (the *feature filter*):
 |---|---|---|
 | [Architecture](Architecture) | Developers | Stack, feature-first layout, state management, the Supabase data model, security (RLS + RPCs), feature flags, online payments, i18n, platforms |
 | [Technical reference](Technical-Reference) | Developers | Versions and floors, every dependency and why, the architecture, the server, the patterns, all 31 quality gates, the release trains, the standards implemented, the ADR index |
+| [CI and automation](CI-and-Automation) | Developers / maintainers | Merge gates, test shards, database verification, native and format validation, schedules, publishing, artifacts, and troubleshooting |
 | [Configuring the space](Admin-Configuration-Guide) | Owners | Every parameter the questionnaire asks, the master data, the floor plan — including how to turn photographs of the room into a plan image with an AI |
 | [Configurer l'espace](Admin-Configuration-Guide.fr) | Propriétaires | Le guide de configuration en français : chaque paramètre du questionnaire, les données de référence, le plan des locaux |
 | [Den Bereich einrichten](Admin-Configuration-Guide.de) | Inhaberinnen | Der Konfigurationsleitfaden auf Deutsch: jeder Parameter des Fragebogens, die Stammdaten, der Raumplan |
