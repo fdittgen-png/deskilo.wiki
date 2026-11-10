@@ -1,8 +1,10 @@
 # CI and automation
 
-This page explains what DesKilo's GitHub Actions workflows run, which results block a merge, what they publish, and how to diagnose a failure. Start with the [Actions dashboard](https://github.com/fdittgen-png/deskilo/actions) for a particular run.
+This page explains what DesKilo's GitHub Actions workflows run, how their results inform merge readiness, what they publish, and how to diagnose a failure. Start with the [Actions dashboard](https://github.com/fdittgen-png/deskilo/actions) for a particular run.
 
-**Verified on 31 October 2026**, against [master at `5db10f44bf`](https://github.com/fdittgen-png/deskilo/tree/5db10f44bf6e1c0550a2c56ccdfa2a88c906bba8/.github/workflows) and the live `master` branch-protection API. The linked source files are the authority when the implementation changes. Cron times below are **UTC**, so their local time changes with daylight saving.
+**Historical baseline: 31 October 2026**, against [master at `5db10f44bf`](https://github.com/fdittgen-png/deskilo/tree/5db10f44bf6e1c0550a2c56ccdfa2a88c906bba8/.github/workflows) and the then-live `master` branch-protection API. The linked source files are the authority when the implementation changes. Cron times below are **UTC**, so their local time changes with daylight saving.
+
+**Scoped recheck on 6 November 2026:** the [branch API](https://api.github.com/repos/fdittgen-png/deskilo/branches/master) returned `protected: false`, with protection-summary `enforcement_level: off` and an empty required-context list. The [quality workflow at `ab9d42c3c4`](https://github.com/fdittgen-png/deskilo/blob/ab9d42c3c4c3dd821e52a5343685071c3ecd0222/.github/workflows/quality.yml) defines six test shards. The merge-enforcement and shard descriptions below reflect this recheck; the remaining inventory retains its historical baseline.
 
 ## Contents
 
@@ -29,17 +31,17 @@ GitHub displays **workflow names** in the Actions sidebar and **job names** as s
 | `Status` | Operational inspection; some workflows also offer explicit write options |
 | `Tools` | Manually dispatched utilities |
 
-The live required checks on `master` are:
+**Project policy requires all three contexts below to finish successfully for the exact candidate before any merge.** The observed branch settings above do not establish GitHub enforcement of that policy; the person or agent merging must still satisfy it.
 
-| Required status-check context | What must succeed |
+| Workflow result | What must succeed for that result to pass |
 | --- | --- |
-| `analyze · l10n gate · test · coverage` | Preconditions, all four test shards, complete and consistent test evidence, and coverage floors |
+| `analyze · l10n gate · test · coverage` | Preconditions, all six test shards, complete and consistent test evidence, and coverage floors |
 | `quality · database` | The database disciplines, or an independently recorded classifier verdict that they do not apply |
 | `quality · report` | The complete quality table, its inputs, and all required upstream jobs |
 
-The verified setting is `strict: false`: branch protection does not itself require a branch to be up to date with `master`. That setting does not prove a candidate remains compatible with newly merged migrations. Readiness still requires the correct migration sequence and regenerated outputs.
+The earlier `strict: false` observation is historical, not the current enforcement claim. Repository policy still requires successful checks for the exact candidate before merging; source-controlled workflow logic alone cannot force that wait. Readiness also requires the correct migration sequence and regenerated outputs when the target changes.
 
-The individual shard names and other workflows are not in that verified required-context list. A green required aggregate includes the shard verdicts; renaming a protected aggregate requires a coordinated protection change. Additional native and format checks remain useful evidence even when branch protection does not require them.
+A green code aggregate includes the shard verdicts. Additional native and format checks remain useful evidence. If platform protection is configured to require these results, changes to their names must be coordinated with those settings.
 
 [Protection verification script](https://github.com/fdittgen-png/deskilo/blob/master/scripts/branch_protection.sh) distinguishes `verified-match`, `verified-drift`, and `unverified-access`. Its advisory CI invocation can be green without having permission to inspect settings. Use a successful authenticated settings read to establish the actual requirements.
 
@@ -49,22 +51,20 @@ The individual shard names and other workflows are not in that verified required
 
 ```mermaid
 flowchart TD
-    E[PR, master push, schedule or dispatch] --> C[Classify change]
-    E --> G[Gate shard and preconditions]
-    E --> M[Money and reservations shard]
-    E --> W[Workspace, me, events and auth shard]
-    E --> R[Other features, app and a11y shard]
-    C --> D[Database verification or evidenced stand-down]
-    G --> A[Required code aggregate and coverage]
+    E["PR, master push, schedule or dispatch"] --> C["Classify change"]
+    E --> G["Gate and core shards"]
+    E --> M["Two money shards"]
+    E --> F["Workspace and other feature shards"]
+    C --> D["Database checks or evidenced stand-down"]
+    G --> A["Code aggregate and coverage"]
     M --> A
-    W --> A
-    R --> A
-    C --> Q[Required final quality report]
+    F --> A
+    C --> Q["Final quality report"]
     A --> Q
     D --> Q
 ```
 
-The four test jobs run independently on Ubuntu runners. The database job starts after classification and runs beside them. The final report waits for classification, every shard, the code aggregate, and database verification.
+Each shard box groups two independent jobs; the table below names all six. They run independently on Ubuntu runners. The database job starts after classification and runs beside them. The final report waits for classification, every shard, the code aggregate, and database verification.
 
 ### Change classification
 
@@ -84,14 +84,21 @@ The assignment comes from [`tool/quality_rows/selection.dart`](https://github.co
 
 | Shard ID | Job name | Selection | Job timeout |
 | --- | --- | --- | --- |
-| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/app/` and `test/a11y/`; includes lint, tool, i18n, UX, perf, and core tests | 30 min |
-| `money` | `quality · test · money and reservations` | `test/features/money/` and `test/features/reservations/` | 45 min |
-| `workspace` | `quality · test · workspace, me, events and auth` | `test/features/workspace/`, `me/`, `events/`, and `auth/` | 45 min |
-| `rest` | `quality · test · other features, app and a11y` | All remaining feature tests, plus `test/app/` and `test/a11y/` | 45 min |
+| `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the secret scan, the l10n and codegen drift gates, the package suites, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
+| `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/` and `test/a11y/`; includes lint, tool, i18n, UX and perf tests | 30 min |
+| `money` | `quality · test · money a-m and reservations` | `test/features/money/` files whose path under it sorts before `n`, and `test/features/reservations/` | 30 min |
+| `money2` | `quality · test · money n-z, me and auth` | `test/features/money/` files from `n` on, `test/features/me/` and `auth/` | 30 min |
+| `workspace` | `quality · test · workspace` | `test/features/workspace/` | 30 min |
+| `rest` | `quality · test · other features` | All remaining feature tests, including `events/` | 30 min |
+| `core` | `quality · test · core, app, profile and a11y` | `test/core/`, `test/app/`, `test/a11y/` and `test/features/profile/` | 30 min |
+
+The split follows measured file times (#3166): each feature shard carries about 11-12 minutes of tests, so a job takes about 13-14 minutes with setup against the 30-minute cap. The gate keeps the fewest tests because the same job also runs the analysis and the codegen gate. Money is the one folder split inside, by the first character of the file's path under it.
 
 A new root test directory defaults to `gate`; a new feature directory defaults to `rest`. The aggregate independently walks the test tree and proves that every required file is assigned exactly once. Database-backed topology execution additionally runs in the database job with its stack configuration.
 
 Before its selected tests, `gate` also:
+
+The first check installs Gitleaks 8.30.1 from a versioned archive with a committed SHA-256, then scans the current source tree and every commit in the PR range. A credential introduced and removed within the same PR still fails. Findings are redacted. `.gitleaks.toml` extends the default rules; its fixture exceptions require both the exact path and synthetic value. It does not exempt whole test folders.
 
 1. Resolves dependencies with the pinned SDK and lockfile-keyed package cache.
 2. Runs `dart run tool/build_arb.dart` and `flutter gen-l10n`, rejecting uncommitted localization drift.
@@ -138,7 +145,7 @@ The normal stack starts once. `supabase start` replays the migrations from an em
 | Restore drill | Seed, dump, restore into a fresh database, compare counts, and reconcile |
 | MCP races | Concurrent booking, void, subscription, and member decisions preserve their idempotency and authorization rules |
 | Instance lifecycle | Empty installation, interruption/resume, upgrade, foreign-table refusal, migration markers, and doctor isolation |
-| Archive preservation | Upgrade a populated historical instance while preserving signed fields, hashes, postings, and the unverifiable state of legacy material; catch a destructive control |
+| Archive preservation | Upgrade a populated historical instance while preserving signed fields, hashes, postings, and the unverifiable state of legacy material; catch a destructive control. A second run stages the archive at 0689 with a prepared e-invoice attempt and an accepted one with its receipt in flight, and upgrades 0690..tip over them (#3338 row 8) |
 | Physical topology | Real P, W-A, and W-B instances exercise account/profile and workspace paths over signed HTTP, including outages and late answers |
 | MCP coverage evidence | Required pgTAP files actually ran and passed for this candidate, according to the MCP evidence map |
 
@@ -222,7 +229,7 @@ Validation should be understood separately from delivery configuration. The work
 | F-Droid publishing | `FDROID_KEYSTORE_BASE64`, `FDROID_KEYSTORE_PASSWORD`, and expected certificate input |
 | Release failure email | `SMTP_*`, `NOTIFY_EMAIL_TO`; the issue/report remains the other notification channel |
 
-Most validation workflows grant `contents: read`. Dictionary refresh needs repository/PR/action writes; Pages requires `pages: write` and OIDC; release and hosting steps have their own scoped write permissions. Consult job-level permissions too, since they can differ from the workflow default.
+All workflows declare default permissions; validation defaults to `contents: read`. Dictionary refresh grants repository/PR/action writes only to its refresh job; Pages requires `pages: write` and OIDC; release and hosting jobs retain their scoped writes. Third-party actions are pinned by full commit SHA, with grouped weekly Dependabot updates for minor and patch versions; a major version of an action is never proposed, it is read and pinned by hand. Workflow inputs reach shell scripts through environment variables. Windows PR builds never load the signing certificate, and certificate/keystore cleanup runs even after failure. The public doctor's summary contains only public stdout; stderr stays in the runner log.
 
 Concurrency groups normally cancel only a superseded **pull-request** run. Scheduled, dispatched, and release operations generally queue rather than being interrupted midway. Some utilities have no explicit concurrency group; check their YAML before assuming serialization.
 
@@ -304,6 +311,6 @@ For database changes, prove the actual RLS/RPC/trigger behavior with pgTAP or th
 
 Measure performance from comparable run samples: queue time, executing job time, setup overhead, and the slowest parallel shard. Do not sum parallel wall clocks or present a proposed shard balance as a measured speedup. [`scripts/ci_timings.sh`](https://github.com/fdittgen-png/deskilo/blob/master/scripts/ci_timings.sh) and the timing artifacts help locate the critical path. [`docs/ci/CI_BASELINE.md`](https://github.com/fdittgen-png/deskilo/blob/master/docs/ci/CI_BASELINE.md) contains dated historical samples; its old layouts and protection snapshots are not current settings evidence.
 
-When changing CI, update its producers, consumers, `needs` graph, artifact names, retry behavior, quality manifest, and workflow tests together. Preserve the protected job names unless repository settings change in lockstep. Keep this page and its repository source, `docs/wiki/CI-and-Automation.md`, in step when publishing the wiki.
+When changing CI, update its producers, consumers, `needs` graph, artifact names, retry behavior, quality manifest, and workflow tests together. Coordinate job-name changes with their report consumers and any configured protection. Keep this page and its repository source, `docs/wiki/CI-and-Automation.md`, in step when publishing the wiki.
 
-Related documentation: [Implementation](Implementation), [Technical reference](Technical-Reference), [Environments: dev and prod](Environments-Guide), [workflow conventions](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/README.md), and [contribution rules](https://github.com/fdittgen-png/deskilo/blob/master/CONTRIBUTING.md).
+Related documentation: [Implementation](Implementation), [Technical reference](Technical-Reference), [Environments: dev and prod](https://fdittgen-png.github.io/deskilo/guide/en.html#user.advanced.environments), [workflow conventions](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/README.md), and [contribution rules](https://github.com/fdittgen-png/deskilo/blob/master/CONTRIBUTING.md).
