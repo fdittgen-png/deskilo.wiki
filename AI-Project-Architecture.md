@@ -56,7 +56,7 @@ flowchart TD
 
 *Development tools act under session and repository permissions. The product's assistant/MCP endpoint acts under its runtime token and server authorization. Neither inherits the other's authority.* The [product MCP implementation](https://github.com/fdittgen-png/deskilo/tree/master/lib/features/mcp) and [endpoint](https://github.com/fdittgen-png/deskilo/tree/master/supabase/functions/deskilo-mcp) are application features, not a development-agent control plane.
 
-The real coordination layer also includes the retained [orchestration knowledge base](https://github.com/fdittgen-png/deskilo/blob/coord/cloud-codex/orchestrator/README.md). Its [operating instructions](https://github.com/fdittgen-png/deskilo/blob/coord/cloud-codex/orchestrator/OPERATING.md) describe ownership, takeovers, evidence and efficiency. These November 2 records are a dated reference: **[#2596](https://github.com/fdittgen-png/deskilo/issues/2596) remains the live dispatch queue**, and later owner direction, source and receipts supersede stale snapshots. The coordination branch stays separate from application source. Do not revive historical sessions, watchers or assignments from it.
+The real coordination layer also includes the retained [orchestration knowledge base](https://github.com/fdittgen-png/deskilo/blob/coord/cloud-codex/orchestrator/README.md). Its [operating instructions](https://github.com/fdittgen-png/deskilo/blob/coord/cloud-codex/orchestrator/OPERATING.md) describe ownership, takeovers, evidence and efficiency. These November 2 records are a dated reference: **[#3542](https://github.com/fdittgen-png/deskilo/issues/3542) is the live v2 dispatch queue**; v1's #2596 and #1447 are closed. Later owner direction, source and receipts supersede stale snapshots. The coordination branch stays separate from application source. Do not revive historical sessions, watchers or assignments from it.
 
 ## 2. Authority, actors and trust
 
@@ -197,6 +197,8 @@ Reserve producer and consumer together, implement prerequisites before dependent
 Keep PRs **under 400 lines excluding generated files**. Do not proactively merge every unrelated change from master: update only for the actual conflict, newer migration or relevant shared generated/registry condition prescribed by project rules. **Never rebase.** Run implicated generators before the final analyzer, lint and affected tests; the full suite belongs in CI. Tool or worktree readiness is not test success.
 
 At a handoff, preserve issue revision, scope, base/head/tree, dirty state, owned resources, decisions, completed acceptance, evidence, remaining blocker and next trigger. Stop blind retries when the same failure or conflict returns; diagnose its cause and change approach within scope. If a write's result is unknown, read back authoritative state before repeating it. Stop at the checkpoint's Done condition; track unrelated discoveries separately while fixing regressions caused by this change.
+
+How these principles run day to day, with a Lead, three lanes, integration branches and an automatic batch pipeline, is the [delivery pipeline](Delivery-Pipeline). It is written so any session can be restarted and continue.
 
 ## 7. Review, CI and the current target
 
