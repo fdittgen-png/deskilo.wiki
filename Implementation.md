@@ -91,7 +91,6 @@ The how-to behind each rule lives in `.claude/skills/`. Each skill points to the
 | `deskilo-supabase-migration` | you touch a migration, RPC, policy or pgTAP file |
 | `deskilo-widget-test-gotchas` | a widget test fails for a reason that is not your code |
 | `deskilo-reports` | you change anything that is printed |
-| `deskilo-ci-release` | your PR is open, a check is red, or you deploy |
 | `deskilo-documentation` | you touch the guides, help anchors or screenshots |
 | `deskilo-forms` | you build or change a form |
 | `project-evolution-playbook` | you apply this method to another repository |
@@ -208,7 +207,7 @@ A failure says **which discipline** regressed, because the run summary is one ta
 
 > **A workflow name is free to change; a job name is not.** A job name is a required status-check context. Renaming `analyze · l10n gate · test · coverage` would make every PR unmergeable until branch protection is updated in lockstep. Workflows are named `<Group> · <what it does>`; the table is in [`.github/workflows/README.md`](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/README.md).
 
-- **Verify effective branch protection.** `scripts/branch_protection.sh` (verify, apply, show) describes the intended configuration; inspect the live setting before relying on enforcement. The checks above are required by project policy even when GitHub protection is absent. Serialise merges and wait for current-candidate success before any merge command.
+- **Verify effective branch protection.** `docs/ci/master-ruleset.json` holds the intended rules; `scripts/branch_protection.sh verify` says whether GitHub enforces them, and the daily instance doctor runs it. The checks above are required by project policy even when GitHub protection is absent. Serialise merges and wait for current-candidate success before any merge command.
 - **Platform builds run on PRs that touch them:** *Release · macOS DMG*, *Release · Windows MSI*, *Publish · Web app* and *CI · F-Droid no-GMS audit*.
 - **Retries.** Diagnose the first producer failure and the candidate/attempt. For a genuinely transient failure on an unchanged Quality candidate, rerun the whole workflow once; do not combine artifacts from failed-job-only reruns. Follow [CI and automation](CI-and-Automation#diagnosing-and-retrying-a-failed-run).
 - **A red `quality · database` holds a PR open.** The usual cause is a stale `contract.txt`.
